@@ -325,9 +325,19 @@ sqrt(1+x^2)<=1+|x|，这个确实不会。
 
 我的想法是，对于前者，上下同时乘一个 e^x 然后洛，前者就可以无损推后者，而后者因为是洛出来的东西无法推前者。
 
+答案使用做差法推出其差为 0，进而一次性证明充分必要条件。
+
+![5 解](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCqlq_vP8AAE0yYItH6sshuoGjZ82MmgAAuAYaxtWhPhXYMjftzqx1YgBAAMCAAN3AAM9BA)
+
 ![15](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCqhq_scNVQ9YYzaJ-ykuy93zNGB8SgACjxhrG1aE-FdnWkep9nGnLQEAAwIAA3cAAz0E)
 
 物理应用。在那里一直用 m 讨论，纠结于 m 正负，结果忽略了其实可以直接：(R-m)(R+m)
+
+![19](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCqpq_vQZsSPX4esSVWzjydxZJk2irAAC4hhrG1aE-FdsBveksw8VlgEAAwIAA3cAAz0E)
+
+感觉没什么好说的，先过，这道题有点难度。
+
+不过第一问一眼看出来是柯西积分不等式，第二问则是利用第一问的结论，在 x0，也就是取 M 处展开。
 
 ![20](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCqVq_sC653A26ONnZ6PzPaXPWq0f3QACfhhrG1aE-Ff6VrQKc73rxgEAAwIAA3cAAz0E)
 
@@ -487,6 +497,22 @@ sqrt(1+x^2)<=1+|x|，这个确实不会。
 
 尤其是线代选择题，准备穿插写一下 660 的线代选择。
 
-## 27 张 8 复盘
+## 27 张 8 最后一次复盘
 
 - 完成时间：20261119
+
+卷 1 复盘一下，感觉全都是无畏错误，计算量确实有点大，但是也就那样，认真下来好好算就可以了。
+
+卷 2 的话，概念题以及一些比较新的没见过的题都可以注意一下。
+
+卷 3 就是纯概念题了，以及敢不敢做，和去根号的问题。
+
+卷 4 是秩不等式，以及开根号与否的问题（当然这类问题可以直接通过奇偶性规避）
+
+卷 5 刚写的
+
+卷 6 主要是秩不等式相关问题。
+
+卷 7 主要是一些小技巧。
+
+卷 8 就是一个需要注意的低级错误。
