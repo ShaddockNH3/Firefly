@@ -1,0 +1,33 @@
+---
+import TopicIndex from "@/components/pages/topic/TopicIndex.astro";
+import { siteConfig } from "@/config";
+import { type TopicConfig, topics } from "@/config/topics";
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
+
+export function getStaticPaths() {
+	return topics
+		.filter((topic) => siteConfig.pages[topic.pageKey])
+		.map((topic) => ({
+			params: { topic: topic.slug },
+			props: { topic },
+		}));
+}
+
+interface Props {
+	topic: TopicConfig;
+}
+
+const { topic } = Astro.props;
+---
+
+<MainGridLayout title={topic.title} description={topic.description}>
+	<TopicIndex
+		series={topic.series}
+		order={topic.order}
+		ungrouped={topic.ungrouped}
+		heading={topic.heading}
+		description={topic.description}
+		icon={topic.icon}
+		placeholder={topic.placeholder}
+	/>
+</MainGridLayout>

@@ -1,8 +1,11 @@
 ---
 // 长线专题的通用目录页：读 frontmatter 的 track / subject 分组，
-// 考研（/npee/）和算法（/algo/）共用这一套，避免两处各写一遍再慢慢写歪。
+// 复用主题自带的 common.css 页头、Badge 与系列列表视觉风格。
 import { getCollection } from "astro:content";
 import { Icon } from "astro-icon/components";
+import Badge from "@/components/common/Badge.astro";
+import "@/styles/pages/common.css";
+import { getPostUrlBySlug } from "@/utils/url-utils";
 
 interface Props {
 	/** 系列名，对应 frontmatter 的 series */
@@ -13,21 +16,37 @@ interface Props {
 	ungrouped: string;
 	/** 卡片里的大标题 */
 	heading: string;
+	/** 页面副标题 */
+	description?: string;
+	/** 页头图标 */
+	icon?: string;
+	/** 占位状态（如「筹备中」） */
+	placeholder?: string;
 }
 
-const { series, order, ungrouped, heading } = Astro.props;
+const {
+	series,
+	order,
+	ungrouped,
+	heading,
+	description = "",
+	icon = "material-symbols:timeline",
+	placeholder = "",
+} = Astro.props;
 
 type Item = { id: string; title: string };
 type Subject = { name: string; items: Item[] };
 
-const entries = (await getCollection("posts"))
-	.filter((e) => e.data.series?.trim() === series && !e.data.draft)
-	// 排序号相同再按标题兜底，避免依赖文件读取顺序
-	.sort(
-		(a, b) =>
-			(a.data.seriesOrder ?? 0) - (b.data.seriesOrder ?? 0) ||
-			a.data.title.localeCompare(b.data.title, "zh"),
-	);
+const entries = series
+	? (await getCollection("posts"))
+			.filter((e) => e.data.series?.trim() === series && !e.data.draft)
+			// 排序号相同再按标题兜底，避免依赖文件读取顺序
+			.sort(
+				(a, b) =>
+					(a.data.seriesOrder ?? 0) - (b.data.seriesOrder ?? 0) ||
+					a.data.title.localeCompare(b.data.title, "zh"),
+			)
+	: [];
 
 // 排序号重复时静默乱序，很难发现，这里直接告警
 const orderSeen = new Map<number, string>();
@@ -69,24 +88,37 @@ const sections = orderedTracks
 	.filter((s) => s.count > 0);
 
 const total = entries.length;
-// 是 track × subject 的分组数，不是科目数（同一个科目可能落在两组里）
 const groupCount = sections.reduce((n, s) => n + s.subjects.length, 0);
 ---
 
-<div class="card-base px-4 py-5 sm:px-6 sm:py-7 md:px-9">
-	<div class="mb-6 flex flex-wrap items-baseline gap-3">
-		<h2 class="text-(--deep-text) m-0 text-[1.4rem] font-bold">{heading}</h2>
-		<span
-			class="text-(--btn-content) rounded-full bg-(--btn-regular-bg) px-2 py-0.5 text-[0.85rem] font-semibold tabular-nums"
-		>
-			{total} 篇
-		</span>
-		<span class="text-(--content-meta) text-[0.85rem]">{groupCount} 个分组</span>
+<div class="card-base px-6 md:px-9 py-6">
+	<div class="mb-6">
+		<div class="page-heading">
+			<div class="page-icon" aria-hidden="true">
+				<Icon name={icon} />
+			</div>
+			<div>
+				<div class="flex flex-wrap items-center gap-2.5">
+					<h2>{heading}</h2>
+					{placeholder ? (
+						<Badge>{placeholder}</Badge>
+					) : (
+						<Badge class="tabular-nums">{total} 篇</Badge>
+					)}
+				</div>
+				{description && (
+					<p>
+						{description}
+						{!placeholder && groupCount > 0 ? ` · ${groupCount} 个分组` : ""}
+					</p>
+				)}
+			</div>
+		</div>
 	</div>
 
 	{
-		total === 0 && (
-			<p class="text-(--content-meta) m-0">
+		!placeholder && total === 0 && (
+			<p class="m-0 text-sm text-50">
 				还没有可显示的文章。检查 frontmatter 里的 series 是否为「{series}」、draft 是否为 false。
 			</p>
 		)
@@ -95,65 +127,68 @@ const groupCount = sections.reduce((n, s) => n + s.subjects.length, 0);
 	{
 		sections.map((sec) => (
 			<section class="mb-7 last:mb-0">
-				<div class="border-(--line-divider) mb-3 flex items-baseline gap-2 border-b pb-2">
-					<h3 class="text-(--deep-text) m-0 text-[1.15rem] font-bold">{sec.track}</h3>
-					<span class="text-(--content-meta) text-[0.85rem]">{sec.count} 篇</span>
+				<div class="mb-3 flex items-baseline gap-2 border-b border-(--line-divider) pb-2">
+					<h3 class="m-0 text-lg font-bold text-90">{sec.track}</h3>
+					<span class="text-xs text-50 tabular-nums">{sec.count} 篇</span>
 				</div>
 
-				{sec.subjects.map((s) =>
-					s.items.length === 1 ? (
-						<a
-							href={`/posts/${s.items[0].id}/`}
-							class="group hover:bg-(--btn-regular-bg) flex items-center gap-2.5 rounded-lg px-2 py-2.5 no-underline"
-						>
-							<Icon
-								name="material-symbols:chevron-right-rounded"
-								class="text-(--content-meta) shrink-0 text-[1.15rem]"
-							/>
-							<span class="text-(--deep-text) group-hover:text-(--primary) text-[1.05rem] font-semibold">
-								{s.name}
-							</span>
-							<span class="text-(--content-meta) text-[0.85rem] tabular-nums">{s.items.length} 篇</span>
-						</a>
-					) : (
-						<details class="topic-subject" open>
-							<summary class="hover:bg-(--btn-regular-bg) flex cursor-pointer list-none items-center gap-2.5 rounded-lg px-2 py-2.5">
+				<div class="flex flex-col gap-1">
+					{sec.subjects.map((s) =>
+						s.items.length === 1 ? (
+							<a
+								href={getPostUrlBySlug(s.items[0].id)}
+								class="group flex items-center gap-2.5 rounded-lg px-2.5 py-2.5 no-underline transition hover:bg-black/5 dark:hover:bg-white/5"
+							>
 								<Icon
 									name="material-symbols:chevron-right-rounded"
-									class="topic-caret text-(--content-meta) shrink-0 text-[1.15rem]"
+									class="shrink-0 text-lg text-30 transition group-hover:translate-x-0.5 group-hover:text-(--primary)"
 								/>
-								<span class="text-(--deep-text) text-[1.05rem] font-semibold">{s.name}</span>
-								<span class="text-(--content-meta) text-[0.85rem] tabular-nums">{s.items.length} 篇</span>
-							</summary>
-							<div class="pl-8">
-								{s.items.map((it, i) => (
-									<a
-										href={`/posts/${it.id}/`}
-										class="group hover:bg-(--btn-regular-bg) flex items-center gap-3 rounded-lg px-2 py-2 no-underline"
-									>
-										<span class="text-(--content-meta) w-7 shrink-0 text-[0.82rem] tabular-nums">
-											{String(i + 1).padStart(2, "0")}
-										</span>
-										<span class="text-(--deep-text) group-hover:text-(--primary) text-[1rem]">{it.title}</span>
-									</a>
-								))}
-							</div>
-						</details>
-					),
-				)}
+								<span class="font-semibold text-90 transition group-hover:text-(--primary)">
+									{s.name}
+								</span>
+								<span class="ml-auto text-xs text-50 tabular-nums">{s.items.length} 篇</span>
+							</a>
+						) : (
+							<details class="group/sub" open>
+								<summary class="flex cursor-pointer list-none items-center gap-2.5 rounded-lg px-2.5 py-2.5 transition hover:bg-black/5 dark:hover:bg-white/5 [&::-webkit-details-marker]:hidden">
+									<Icon
+										name="material-symbols:chevron-right-rounded"
+										class="shrink-0 text-lg text-30 transition-transform duration-200 group-open/sub:rotate-90"
+									/>
+									<span class="font-semibold text-90">{s.name}</span>
+									<span class="ml-auto text-xs text-50 tabular-nums">{s.items.length} 篇</span>
+								</summary>
+								<ol class="flex flex-col pl-7 pt-0.5 pb-1">
+									{s.items.map((it, i) => (
+										<li>
+											<a
+												href={getPostUrlBySlug(it.id)}
+												class:list={[
+													"group flex items-center gap-3 rounded-lg px-2.5 py-2 no-underline transition hover:bg-black/5 dark:hover:bg-white/5 active:scale-[0.99]",
+													i < s.items.length - 1 &&
+														"border-b border-dashed border-(--line-divider)",
+												]}
+											>
+												<span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-(--enter-btn-bg) text-xs font-bold text-(--primary) tabular-nums">
+													{i + 1}
+												</span>
+												<span class="min-w-0 flex-1 truncate text-sm font-medium text-75 transition group-hover:text-(--primary)">
+													{it.title}
+												</span>
+												<Icon
+													name="material-symbols:chevron-right-rounded"
+													aria-hidden="true"
+													class="shrink-0 text-lg text-black/15 transition group-hover:translate-x-0.5 group-hover:text-(--primary) dark:text-white/15"
+												/>
+											</a>
+										</li>
+									))}
+								</ol>
+							</details>
+						),
+					)}
+				</div>
 			</section>
 		))
 	}
 </div>
-
-<style>
-	.topic-subject > summary::-webkit-details-marker {
-		display: none;
-	}
-	.topic-subject .topic-caret {
-		transition: transform 0.15s ease;
-	}
-	.topic-subject[open] .topic-caret {
-		transform: rotate(90deg);
-	}
-</style>
