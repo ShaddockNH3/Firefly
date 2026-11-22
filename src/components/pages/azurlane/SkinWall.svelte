@@ -1,4 +1,5 @@
 <script lang="ts">
+import { onMount } from "svelte";
 import Icon from "@/components/common/Icon.svelte";
 import MediaFilters from "../media/MediaFilters.svelte";
 
@@ -13,6 +14,8 @@ interface Skin {
 	i: string;
 	t?: string;
 	full?: string;
+	w?: number;
+	h?: number;
 }
 
 interface Props {
@@ -21,7 +24,7 @@ interface Props {
 	perGroup?: number;
 }
 
-let { skins, owned = [], perGroup = 10 }: Props = $props();
+const { skins, owned = [], perGroup = 10 }: Props = $props();
 
 const ownSet = $derived(new Set(owned));
 const hasRecord = $derived(owned.length > 0);
@@ -30,13 +33,6 @@ let own = $state("全部");
 let type = $state("全部");
 let q = $state("");
 let open = $state<string[]>([]);
-let zoom = $state<{ src: string; w?: number; h?: number } | null>(null);
-let dlg = $state<HTMLDialogElement | null>(null);
-
-$effect(() => {
-	if (zoom && dlg && !dlg.open) dlg.showModal();
-	else if (!zoom && dlg?.open) dlg.close();
-});
 
 const LIMIT = perGroup;
 
@@ -73,7 +69,6 @@ const groups = $derived.by(() => {
 		if (bucket) bucket.push(k);
 		else m.set(g, [k]);
 	}
-	// 组内：上线日期新的在前（精确到天），同一天按名字排；没有日期的（改造）沉底
 	for (const arr of m.values()) {
 		arr.sort((a, b) => {
 			const da = a.d || "";
@@ -101,15 +96,6 @@ const countType = $derived({
 	oath: skins.filter((k) => k.th === "誓约" && matchQ(k)).length,
 });
 
-function setOwn(v: string) {
-	own = v;
-	open = [];
-}
-function setType(v: string) {
-	type = v;
-	open = [];
-}
-// 筛选行交给主题的 FilterControls（经 MediaFilters 包一层标签）
 const frows = $derived([
 	{
 		key: "own",
@@ -133,13 +119,19 @@ const frows = $derived([
 ]);
 const fvalues = $derived({ own, type });
 function pickFilter(key: string, v: string) {
-	if (key === "own") setOwn(v);
-	else setType(v);
+	if (key === "own") own = v;
+	else type = v;
+	open = [];
 }
 
 function toggle(th: string) {
 	open = open.includes(th) ? open.filter((x) => x !== th) : [...open, th];
 }
+
+// 通知官方全局 FancyboxManager 绑定 [data-fancybox] 灯箱
+onMount(() => {
+	document.dispatchEvent(new CustomEvent("dynamic-gallery:ready"));
+});
 </script>
 
 <div class="mb-3 flex flex-col gap-3">
@@ -149,7 +141,7 @@ function toggle(th: string) {
 		<Icon icon="material-symbols:search" class="shrink-0 text-[1rem]" />
 		<input
 			type="search"
-			class="w-full bg-transparent text-sm text-(--deep-text) outline-none placeholder:text-(--content-meta)"
+			class="w-full bg-transparent text-sm text-90 outline-none placeholder:text-(--content-meta)"
 			placeholder="搜船名 / 皮肤名"
 			bind:value={q}
 		/>
@@ -158,312 +150,100 @@ function toggle(th: string) {
 </div>
 
 {#if hasRecord}
-	<div class="sw-total">
+	<div class="mb-5 flex items-center gap-2.5 text-xs text-50 tabular-nums">
 		<span>已拥有 {owned.length} / {skins.length} 套</span>
-		<span class="sw-pbar"><i style={`width:${((owned.length / skins.length) * 100).toFixed(1)}%`}></i></span>
+		<span class="h-1 flex-1 max-w-44 overflow-hidden rounded-full bg-(--line-divider)">
+			<i
+				class="block h-full rounded-full bg-(--primary)"
+				style={`width:${((owned.length / skins.length) * 100).toFixed(1)}%`}
+			></i>
+		</span>
 	</div>
 {/if}
 
 {#if groups.length === 0}
-	<p class="sw-empty">这个条件下没有皮肤。</p>
+	<p class="py-12 text-center text-sm text-50">这个条件下没有皮肤。</p>
 {/if}
 
 {#each groups as [th, arr] (th)}
-	<section class="sw-sec">
-		<div class="sw-sec-h">
-			<b>{th}</b>
-			<span>{arr.length} 套</span>
+	<section class="mb-7 last:mb-0">
+		<div class="mb-3 flex items-baseline gap-2 border-b border-(--line-divider) pb-2">
+			<b class="text-sm font-bold text-90">{th}</b>
+			<span class="text-xs text-50 tabular-nums">{arr.length} 套</span>
 			{#if hasRecord}
-				<span class="sw-sec-own">已有 {arr.filter((k) => ownSet.has(k.n)).length}</span>
+				<span class="text-xs text-50 tabular-nums">
+					已有 {arr.filter((k) => ownSet.has(k.n)).length}
+				</span>
 			{/if}
 			{#if open.includes(th)}
-				<button class="sw-collapse" onclick={() => toggle(th)}>收起 ↑</button>
+				<button
+					type="button"
+					class="ml-auto cursor-pointer border-0 bg-transparent p-0 text-xs text-50 transition hover:text-(--primary)"
+					onclick={() => toggle(th)}
+				>
+					收起 ↑
+				</button>
 			{/if}
 		</div>
-		<div class="sw-grid">
+
+		<div class="grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-[repeat(auto-fill,minmax(138px,1fr))]">
 			{#each (open.includes(th) ? arr : arr.slice(0, LIMIT)) as k (k.i)}
-				<div class="sw-i" title={k.n} onclick={() => (zoom = { src: k.full || k.i, w: k.w, h: k.h })}>
-					<div class="sw-cv" data-off={hasRecord && !ownSet.has(k.n)}>
-						<img src={k.t || k.i} alt={k.n} loading="lazy" referrerpolicy="no-referrer" />
+				{@const unowned = hasRecord && !ownSet.has(k.n)}
+				<a
+					href={k.full || k.i}
+					data-fancybox={`azurlane-skins-${th}`}
+					data-src={k.full || k.i}
+					title={k.n}
+					class="group block min-w-0 cursor-zoom-in no-underline"
+				>
+					<div
+						class="relative aspect-3/4 overflow-hidden rounded-xl bg-(--btn-regular-bg) shadow-xs transition duration-200 group-hover:-translate-y-0.5 group-hover:shadow-md {unowned
+							? 'border border-dashed border-black/25 dark:border-white/30'
+							: ''}"
+					>
+						<img
+							src={k.t || k.i}
+							alt={k.n}
+							loading="lazy"
+							decoding="async"
+							referrerpolicy="no-referrer"
+							class="absolute inset-0 h-full w-full object-cover {unowned
+								? 'opacity-90 saturate-50'
+								: ''}"
+						/>
 						{#if k.k === "L2D"}
-							<span class="sw-tag l2d">L2D</span>
+							<span class="absolute top-1.5 left-1.5 rounded bg-white/90 px-1.5 py-0.5 text-[0.6rem] font-bold text-amber-700 dark:bg-black/60 dark:text-amber-300">
+								L2D
+							</span>
 						{:else if k.k === "改造"}
-							<span class="sw-tag refit">改造</span>
+							<span class="absolute top-1.5 left-1.5 rounded bg-white/90 px-1.5 py-0.5 text-[0.6rem] font-bold text-sky-700 dark:bg-black/60 dark:text-sky-300">
+								改造
+							</span>
 						{/if}
-						{#if hasRecord && !ownSet.has(k.n)}
-							<span class="sw-tag off">未拥有</span>
+						{#if unowned}
+							<span class="absolute top-1.5 right-1.5 rounded bg-white/95 px-1.5 py-0.5 text-[0.6rem] font-bold text-neutral-600 shadow-xs dark:bg-black/60 dark:text-white/80">
+								未拥有
+							</span>
 						{/if}
 					</div>
-					<div class="sw-nm">{k.n}</div>
-					<div class="sw-sub">{[k.s, k.y].filter(Boolean).join(" · ")}</div>
-				</div>
+					<div class="mt-1.5 truncate text-xs font-semibold text-90 transition group-hover:text-(--primary)">
+						{k.n}
+					</div>
+					<div class="truncate text-[0.68rem] text-50">
+						{[k.s, k.y].filter(Boolean).join(" · ")}
+					</div>
+				</a>
 			{/each}
 		</div>
+
 		{#if arr.length > LIMIT}
-			<button class="sw-more" onclick={() => toggle(th)}>
+			<button
+				type="button"
+				onclick={() => toggle(th)}
+				class="mt-3 block w-full cursor-pointer rounded-xl border border-dashed border-(--line-divider) bg-transparent py-2 text-xs text-50 transition hover:border-(--primary) hover:text-(--primary)"
+			>
 				{open.includes(th) ? "收起" : `展开全部 ${arr.length} 套`}
 			</button>
 		{/if}
 	</section>
 {/each}
-
-<dialog bind:this={dlg} class="sw-zoom" onclick={() => (zoom = null)}>
-	{#if zoom}
-		<figure class="sw-zoom-fig">
-			<img
-				src={zoom.src}
-				alt=""
-				referrerpolicy="no-referrer"
-				style={zoom.w && zoom.w < 700 ? `height:auto;max-width:min(90vw, ${Math.round(zoom.w * 1.4)}px)` : ""}
-			/>
-			{#if zoom.w && zoom.w < 700}
-				<figcaption>原图 {zoom.w} × {zoom.h}</figcaption>
-			{/if}
-		</figure>
-	{/if}
-</dialog>
-
-<style>
-
-	.sw-total {
-		display: flex;
-		align-items: center;
-		gap: 10px;
-		margin-bottom: 18px;
-		font-size: 0.74rem;
-		color: var(--content-meta);
-	}
-	.sw-pbar {
-		flex: 1;
-		max-width: 180px;
-		height: 4px;
-		border-radius: 2px;
-		background: var(--line-divider);
-		overflow: hidden;
-	}
-	.sw-pbar i {
-		display: block;
-		height: 100%;
-		background: var(--primary);
-		border-radius: 2px;
-	}
-
-	.sw-empty {
-		padding: 50px 0;
-		text-align: center;
-		font-size: 0.84rem;
-		color: var(--content-meta);
-	}
-
-	.sw-sec {
-		margin-bottom: 26px;
-	}
-	.sw-sec-h {
-		display: flex;
-		align-items: baseline;
-		gap: 8px;
-		padding-bottom: 7px;
-		margin-bottom: 12px;
-		border-bottom: 1px solid var(--line-divider);
-		font-size: 0.84rem;
-		color: var(--deep-text);
-	}
-	.sw-sec-h b {
-		font-weight: 700;
-	}
-	.sw-sec-h span {
-		font-size: 0.7rem;
-		color: var(--content-meta);
-	}
-	.sw-sec-own {
-		font-size: 0.7rem;
-		color: var(--content-meta);
-	}
-	.sw-collapse {
-		margin-left: auto;
-		padding: 0;
-		border: none;
-		background: none;
-		color: var(--content-meta);
-		font-size: 0.72rem;
-		font-family: inherit;
-		cursor: pointer;
-		flex: none;
-		opacity: 0.75;
-		transition: opacity 0.15s, color 0.15s;
-	}
-	.sw-collapse:hover {
-		color: var(--primary);
-		opacity: 1;
-	}
-
-
-	.sw-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
-		gap: 16px 12px;
-	}
-	@media (max-width: 480px) {
-		.sw-grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			gap: 14px 10px;
-		}
-	}
-	.sw-zoom {
-		position: fixed;
-		inset: 0;
-		width: 100vw;
-		height: 100vh;
-		max-width: none;
-		max-height: none;
-		margin: 0;
-		padding: 24px;
-		border: none;
-		background: rgb(0 0 0 / 0.86);
-		cursor: zoom-out;
-		display: none;
-	}
-	.sw-zoom[open] {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-	}
-	.sw-zoom::backdrop {
-		background: rgb(0 0 0 / 0.5);
-	}
-	.sw-zoom-fig {
-		margin: 0;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 10px;
-	}
-	.sw-zoom-fig figcaption {
-		font-size: 0.72rem;
-		color: rgb(255 255 255 / 0.6);
-		letter-spacing: 0.02em;
-	}
-	.sw-zoom img {
-		height: 88vh;
-		width: auto;
-		max-width: 90vw;
-		object-fit: contain;
-		border-radius: 10px;
-		box-shadow: 0 12px 48px rgb(0 0 0 / 0.4);
-	}
-	.sw-i {
-		display: block;
-		cursor: zoom-in;
-		text-align: left;
-		padding: 0;
-		border: none;
-		background: none;
-		cursor: pointer;
-		min-width: 0;
-	}
-	.sw-cv {
-		position: relative;
-		aspect-ratio: 3 / 4;
-		border-radius: 14px;
-		overflow: hidden;
-		background: #f1f1f5;
-		box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
-		transition: transform 0.18s, box-shadow 0.18s;
-	}
-	:global(.dark) .sw-cv {
-		background: oklch(0.28 0.015 var(--hue));
-	}
-	.sw-cv img {
-		position: absolute;
-		inset: 0;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-	}
-	.sw-i:hover .sw-cv {
-		transform: translateY(-2px);
-		box-shadow: 0 8px 20px rgb(0 0 0 / 0.1);
-	}
-	.sw-cv[data-off="true"] {
-		border: 1.5px dashed rgb(0 0 0 / 0.22);
-	}
-	:global(.dark) .sw-cv[data-off="true"] {
-		border-color: rgb(255 255 255 / 0.28);
-	}
-	.sw-cv[data-off="true"] img {
-		filter: saturate(0.5);
-		opacity: 0.9;
-	}
-	.sw-tag {
-		position: absolute;
-		top: 6px;
-		font-size: 0.6rem;
-		font-weight: 700;
-		padding: 1px 6px;
-		border-radius: 5px;
-		letter-spacing: 0.02em;
-	}
-	.sw-tag.l2d {
-		left: 6px;
-		background: rgb(255 255 255 / 0.92);
-		color: #b8681f;
-	}
-	.sw-tag.refit {
-		left: 6px;
-		background: rgb(255 255 255 / 0.92);
-		color: #3c7fc0;
-	}
-	.sw-tag.off {
-		right: 6px;
-		background: rgb(255 255 255 / 0.95);
-		color: var(--content-meta);
-		box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
-	}
-	:global(.dark) .sw-tag {
-		background: rgb(0 0 0 / 0.6);
-		box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
-	}
-	:global(.dark) .sw-tag.l2d {
-		color: #f0b374;
-	}
-	:global(.dark) .sw-tag.refit {
-		color: #8fc2f0;
-	}
-	:global(.dark) .sw-tag.off {
-		color: rgb(255 255 255 / 0.82);
-	}
-	.sw-nm {
-		margin-top: 6px;
-		font-size: 0.78rem;
-		font-weight: 600;
-		color: var(--deep-text);
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-	}
-	.sw-sub {
-		font-size: 0.68rem;
-		color: var(--content-meta);
-		opacity: 0.85;
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-	}
-	.sw-more {
-		display: block;
-		width: 100%;
-		margin-top: 12px;
-		padding: 8px;
-		border-radius: 10px;
-		border: 1px dashed var(--line-divider);
-		background: transparent;
-		color: var(--content-meta);
-		font-size: 0.76rem;
-		font-family: inherit;
-		cursor: pointer;
-	}
-	.sw-more:hover {
-		color: var(--primary);
-		border-color: var(--primary);
-	}
-</style>

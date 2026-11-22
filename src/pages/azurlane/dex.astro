@@ -1,5 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
+import Badge from "@/components/common/Badge.astro";
 import DexGrid from "@/components/pages/azurlane/DexGrid.svelte";
 import PageTabs from "@/components/pages/media/PageTabs.astro";
 import { siteConfig } from "@/config";
@@ -7,6 +8,7 @@ import mine from "@/data/azurlane/mine.json";
 import profile from "@/data/azurlane/profile.json";
 import shipsData from "@/data/azurlane/ships.json";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
+import "@/styles/pages/common.css";
 
 if (!siteConfig.pages.azurlane) {
 	return Astro.redirect("/404/");
@@ -14,18 +16,26 @@ if (!siteConfig.pages.azurlane) {
 ---
 
 <MainGridLayout title="舰船图鉴" description="碧蓝航线舰船图鉴">
-	<div class="card-base px-4 sm:px-6 md:px-9 py-5 sm:py-7">
+	<div class="card-base px-6 md:px-9 py-6">
 		<PageTabs group="azurlane" active="dex" />
 
-		<div class="flex items-center gap-3 flex-wrap mb-4">
-			<h2 class="text-lg font-bold text-(--deep-text) m-0">舰船图鉴</h2>
-			<span class="text-[0.72rem] font-semibold px-2 py-0.5 rounded-full bg-(--btn-regular-bg) text-(--btn-content) tabular-nums">
-				{shipsData.length} 艘
-			</span>
-			<span class="ml-auto inline-flex items-center gap-1 text-[0.7rem] text-(--content-meta)">
-				<Icon name="material-symbols:schedule" class="text-[0.9rem]" />
-				更新于 {profile.updated}
-			</span>
+		<div class="mb-5">
+			<div class="page-heading">
+				<div class="page-icon" aria-hidden="true">
+					<Icon name="material-symbols:sailing" />
+				</div>
+				<div>
+					<div class="flex flex-wrap items-center gap-2.5">
+						<h2>舰船图鉴</h2>
+						<Badge class="tabular-nums">{shipsData.length} 艘</Badge>
+					</div>
+					<p>已记录拥有 {mine.owned.length} 艘</p>
+				</div>
+				<span class="page-updated">
+					<span>更新于</span>
+					<span>{profile.updated}</span>
+				</span>
+			</div>
 		</div>
 
 		<DexGrid client:load ships={shipsData} owned={mine.owned} />

@@ -1,5 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
+import Badge from "@/components/common/Badge.astro";
 import PageTabs from "@/components/pages/media/PageTabs.astro";
 import { siteConfig } from "@/config";
 import mine from "@/data/azurlane/mine.json";
@@ -53,76 +54,72 @@ const kpis = [
 ---
 
 <MainGridLayout title="碧蓝航线" description="凉柚NH3 的碧蓝航线档案">
-	<div class="card-base px-4 sm:px-6 md:px-9 py-5 sm:py-7">
+	<div class="card-base px-6 md:px-9 py-6">
 		<PageTabs group="azurlane" active="profile" />
 
 		<!-- 档案头 -->
-		<div class="flex items-center gap-4 sm:gap-6 flex-wrap">
-			<div
-				class="w-18 h-18 sm:w-20 sm:h-20 rounded-full shrink-0 flex items-center justify-center bg-(--btn-regular-bg) text-(--primary)"
-			>
+		<div class="flex flex-wrap items-center gap-4 sm:gap-6">
+			<div class="flex h-18 w-18 shrink-0 items-center justify-center rounded-full bg-(--btn-regular-bg) text-(--primary) sm:h-20 sm:w-20">
 				<Icon name="material-symbols:sailing" class="text-[2rem]" />
 			</div>
 			<div class="min-w-0 flex-1">
-				<div class="flex items-center gap-2 flex-wrap">
-					<span class="text-xl font-bold text-(--deep-text)">{profile.name}</span>
-					<span class="text-[0.7rem] font-semibold px-2 py-0.5 rounded-full bg-(--primary)/12 text-(--primary)">
-						{profile.server}
-					</span>
+				<div class="flex flex-wrap items-center gap-2">
+					<span class="text-xl font-bold text-90">{profile.name}</span>
+					<Badge>{profile.server}</Badge>
 				</div>
-				<div class="flex items-center gap-3 mt-1 text-[0.78rem] text-(--content-meta) flex-wrap">
+				<div class="mt-1 flex flex-wrap items-center gap-3 text-xs text-50">
 					<span class="inline-flex items-center gap-1">
-						<Icon name="material-symbols:calendar-month" class="text-[0.95rem] opacity-70" />
+						<Icon name="material-symbols:calendar-month" class="text-sm opacity-70" />
 						{profile.joined} 入坑
 					</span>
 					<span class="inline-flex items-center gap-1">
-						<Icon name="material-symbols:verified" class="text-[0.95rem] opacity-70" />
+						<Icon name="material-symbols:verified" class="text-sm opacity-70" />
 						安卓服
 					</span>
 				</div>
-				<div class="flex items-center gap-2.5 mt-2">
-					<div class="w-44 h-1.5 rounded-full bg-(--btn-regular-bg) overflow-hidden">
+				<div class="mt-2 flex items-center gap-2.5">
+					<div class="h-1.5 w-44 overflow-hidden rounded-full bg-(--btn-regular-bg)">
 						<div
 							class="h-full rounded-full bg-(--primary)"
 							style={`width:${(profile.level / profile.levelMax) * 100}%`}
 						></div>
 					</div>
-					<span class="text-[0.7rem] text-(--content-meta) tabular-nums">
+					<span class="text-xs text-50 tabular-nums">
 						Lv.{profile.level} / {profile.levelMax}
 					</span>
 				</div>
 			</div>
-			<span class="text-[0.7rem] text-(--content-meta) inline-flex items-center gap-1 ml-auto">
-				<Icon name="material-symbols:schedule" class="text-[0.9rem]" />
+			<span class="ml-auto inline-flex items-center gap-1 text-xs text-50">
+				<Icon name="material-symbols:schedule" class="text-sm" />
 				更新于 {profile.updated}
 			</span>
 		</div>
 
 		<!-- 指标 -->
-		<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mt-5">
+		<div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
 			{kpis.map((k) => (
 				<div class="rounded-xl border border-(--line-divider) bg-(--card-bg) px-4 py-3">
-					<div class="flex items-center gap-1.5 text-[0.72rem] text-(--content-meta)">
-						<Icon name={k.icon} class="text-[0.95rem] opacity-65" />
+					<div class="flex items-center gap-1.5 text-xs text-50">
+						<Icon name={k.icon} class="text-sm opacity-65" />
 						{k.label}
 					</div>
 					<div class="mt-1 flex items-baseline gap-1">
-						<span class:list={["text-[1.3rem] font-bold tabular-nums", k.hi ? "text-(--primary)" : "text-(--deep-text)"]}>
+						<span class:list={["text-xl font-bold tabular-nums", k.hi ? "text-(--primary)" : "text-90"]}>
 							{k.value}
 						</span>
-						{k.unit && <span class="text-[0.72rem] text-(--content-meta)">{k.unit}</span>}
+						{k.unit && <span class="text-xs text-50">{k.unit}</span>}
 					</div>
 				</div>
 			))}
 		</div>
 
 		<!-- 收录概况 -->
-		<div class="mt-5 rounded-xl border border-(--line-divider) px-4 py-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.78rem] text-(--content-meta)">
-			<span>舰船 <b class="text-(--deep-text) tabular-nums">{total.toLocaleString("en-US")}</b> 艘</span>
-			<span>换装 <b class="text-(--deep-text) tabular-nums">{skinsTotal.toLocaleString("en-US")}</b> 套</span>
-			<span>其中 L2D <b class="text-(--deep-text) tabular-nums">{l2d}</b> 套</span>
+		<div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-xl border border-(--line-divider) px-4 py-3 text-xs text-50">
+			<span>舰船 <b class="text-90 tabular-nums">{total.toLocaleString("en-US")}</b> 艘</span>
+			<span>换装 <b class="text-90 tabular-nums">{skinsTotal.toLocaleString("en-US")}</b> 套</span>
+			<span>其中 L2D <b class="text-90 tabular-nums">{l2d}</b> 套</span>
 			<span class="ml-auto inline-flex items-center gap-1.5">
-				<Icon name="material-symbols:check-circle" class="text-[0.95rem] opacity-70" />
+				<Icon name="material-symbols:check-circle" class="text-sm opacity-70" />
 				已记录 {mine.owned.length} 艘 · {mine.skins.length} 套换装
 			</span>
 		</div>

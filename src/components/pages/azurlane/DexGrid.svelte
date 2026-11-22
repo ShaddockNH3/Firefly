@@ -1,4 +1,5 @@
 <script lang="ts">
+import ClientPagination from "@/components/common/ClientPagination.svelte";
 import Icon from "@/components/common/Icon.svelte";
 import MediaFilters from "../media/MediaFilters.svelte";
 
@@ -18,7 +19,7 @@ interface Props {
 	perPage?: number;
 }
 
-let { ships, owned = [], perPage = 96 }: Props = $props();
+const { ships, owned = [], perPage = 96 }: Props = $props();
 
 const RARITY_COLOR: Record<string, string> = {
 	普通: "#b9bec6",
@@ -91,10 +92,8 @@ const filtered = $derived(
 		}),
 );
 
-const pages = $derived(Math.max(1, Math.ceil(filtered.length / perPage)));
 const view = $derived(filtered.slice((page - 1) * perPage, page * perPage));
 
-// 筛选行交给主题的 FilterControls（经 MediaFilters 包一层标签）
 const frows = $derived([
 	...(hasRecord
 		? [
@@ -115,28 +114,22 @@ const frows = $derived([
 ]);
 const fvalues = $derived({ st, grp, rar, fac });
 function pickFilter(key: string, v: string) {
-	pick((val) => {
-		if (key === "st") st = val;
-		else if (key === "grp") grp = val;
-		else if (key === "rar") rar = val;
-		else fac = val;
-	}, v);
-}
-
-function pick(setter: (v: string) => void, v: string) {
-	setter(v);
+	if (key === "st") st = v;
+	else if (key === "grp") grp = v;
+	else if (key === "rar") rar = v;
+	else fac = v;
 	page = 1;
 }
 </script>
 
-<div class="al-filters">
+<div class="mb-3.5 flex flex-col gap-2.5">
 	<label
 		class="flex h-9 w-full max-w-60 items-center gap-2 rounded-full border border-(--line-divider) bg-(--card-bg) px-3 text-(--content-meta)"
 	>
 		<Icon icon="material-symbols:search" class="shrink-0 text-[1rem]" />
 		<input
 			type="search"
-			class="w-full bg-transparent text-sm text-(--deep-text) outline-none placeholder:text-(--content-meta)"
+			class="w-full bg-transparent text-sm text-90 outline-none placeholder:text-(--content-meta)"
 			placeholder="搜舰船名"
 			bind:value={q}
 			oninput={() => (page = 1)}
@@ -146,122 +139,42 @@ function pick(setter: (v: string) => void, v: string) {
 	<MediaFilters rows={frows} values={fvalues} onpick={pickFilter} />
 </div>
 
-{#if view.length}
-	<div class="al-dex">
+{#if view.length > 0}
+	<div class="grid grid-cols-4 gap-2.5 sm:grid-cols-6 md:grid-cols-8">
 		{#each view as s (s.n + s.i + s.r)}
-			<a class="al-dex-i" href={`/azurlane/ship/${encodeURIComponent(s.n)}/`} title={s.n}>
+			<a
+				href={`/azurlane/ship/${encodeURIComponent(s.n)}/`}
+				title={s.n}
+				class="group block min-w-0 text-center no-underline"
+			>
 				<div
-					class="al-dex-cv"
+					class="relative aspect-square overflow-hidden rounded-xl border-2 bg-(--card-bg) shadow-xs transition duration-200 group-hover:-translate-y-0.5 group-hover:shadow-md"
 					style={`border-color:${RARITY_COLOR[s.r] ?? "transparent"}`}
-					data-off={hasRecord && !ownSet.has(s.n)}
 				>
-					<img src={s.av} alt={s.n} loading="lazy" referrerpolicy="no-referrer" />
+					<img
+						src={s.av}
+						alt={s.n}
+						loading="lazy"
+						decoding="async"
+						referrerpolicy="no-referrer"
+						class="absolute inset-0 h-full w-full object-cover {hasRecord && !ownSet.has(s.n)
+							? 'opacity-40 grayscale'
+							: ''}"
+					/>
 				</div>
-				<div class="al-dex-nm">{s.n}</div>
+				<div class="mt-1 truncate text-xs text-90 transition group-hover:text-(--primary)">
+					{s.n}
+				</div>
 			</a>
 		{/each}
 	</div>
 
-	{#if pages > 1}
-		<div class="al-pager">
-			<button disabled={page === 1} onclick={() => (page -= 1)}>上一页</button>
-			<span>{page} / {pages}</span>
-			<button disabled={page === pages} onclick={() => (page += 1)}>下一页</button>
-		</div>
-	{/if}
+	<ClientPagination
+		totalItems={filtered.length}
+		itemsPerPage={perPage}
+		currentPage={page}
+		onPageChange={(p) => (page = p)}
+	/>
 {:else}
-	<p class="al-empty">没有符合条件的舰船。</p>
+	<p class="py-10 text-center text-sm text-50">没有符合条件的舰船。</p>
 {/if}
-
-<style>
-	.al-filters {
-		display: flex;
-		flex-direction: column;
-		gap: 8px;
-		margin-bottom: 14px;
-	}
-
-	.al-dex {
-		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: 10px;
-	}
-	@media (min-width: 640px) {
-		.al-dex { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-	}
-	@media (min-width: 900px) {
-		.al-dex { grid-template-columns: repeat(8, minmax(0, 1fr)); }
-	}
-	.al-dex-i {
-		display: block;
-		text-align: center;
-		text-decoration: none;
-		min-width: 0;
-	}
-	.al-dex-cv {
-		position: relative;
-		aspect-ratio: 1 / 1;
-		border-radius: 12px;
-		overflow: hidden;
-		background: var(--card-bg);
-		border: 2px solid transparent;
-		box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
-	}
-	.al-dex-cv img {
-		position: absolute;
-		inset: 0;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-	}
-	.al-dex-cv[data-off="true"] img {
-		filter: grayscale(1);
-		opacity: 0.4;
-	}
-	.al-dex-i:hover .al-dex-cv {
-		transform: translateY(-2px);
-		box-shadow: 0 6px 16px rgb(0 0 0 / 0.1);
-	}
-	.al-dex-cv {
-		transition: transform 0.18s, box-shadow 0.18s;
-	}
-	.al-dex-nm {
-		margin-top: 5px;
-		font-size: 0.72rem;
-		color: var(--deep-text);
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-	}
-	.al-dex-i:hover .al-dex-nm {
-		color: var(--primary);
-	}
-
-	.al-pager {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: 12px;
-		margin-top: 18px;
-		font-size: 0.78rem;
-		color: var(--content-meta);
-	}
-	.al-pager button {
-		padding: 5px 12px;
-		border-radius: 999px;
-		border: 1px solid var(--line-divider);
-		background: var(--card-bg);
-		color: var(--content-meta);
-		cursor: pointer;
-	}
-	.al-pager button:disabled {
-		opacity: 0.4;
-		cursor: default;
-	}
-	.al-empty {
-		padding: 40px 0;
-		text-align: center;
-		font-size: 0.85rem;
-		color: var(--content-meta);
-	}
-</style>
