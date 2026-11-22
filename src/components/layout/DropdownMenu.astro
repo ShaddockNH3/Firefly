@@ -39,9 +39,6 @@ const hasChildren = processedLink.children && processedLink.children.length > 0;
 		<div class="dropdown-menu" data-dropdown-menu>
 			<DropdownPanel class="dropdown-content">
 				{processedLink.children?.map((child, index) => (
-					child.type === "caption" ? (
-						<div class="dropdown-caption">{child.name}</div>
-					) : (
 					<DropdownItem
 						href={child.external ? child.url : url(child.url)}
 						target={child.external ? "_blank" : undefined}
@@ -54,7 +51,6 @@ const hasChildren = processedLink.children && processedLink.children.length > 0;
 							<Icon name="fa7-solid:arrow-up-right-from-square" class="text-[0.75rem] text-black/25 dark:text-white/25 ml-auto" />
 						)}
 					</DropdownItem>
-					)
 				))}
 			</DropdownPanel>
 		</div>
@@ -100,32 +96,6 @@ const hasChildren = processedLink.children && processedLink.children.length > 0;
 		.dropdown-container {
 			@apply hidden;
 		}
-	}
-
-	/* 分组小标题：只做分区，不可点 */
-	.dropdown-caption {
-		display: flex;
-		align-items: center;
-		gap: 7px;
-		padding: 9px 14px 3px;
-		font-size: 0.7rem;
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		color: var(--content-meta);
-		user-select: none;
-		white-space: nowrap;
-	}
-	.dropdown-caption:first-child {
-		padding-top: 2px;
-	}
-	.dropdown-caption::before {
-		content: "";
-		width: 3px;
-		height: 9px;
-		border-radius: 2px;
-		background: currentColor;
-		opacity: 0.4;
-		flex-shrink: 0;
 	}
 </style>
 
