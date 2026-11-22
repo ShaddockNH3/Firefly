@@ -3,7 +3,7 @@
 // 否则构建时会直接报错，避免目录名打错导致条目静悄悄不显示。
 
 export type GameMeta = {
-	/** 目录名，也是 URL 段 */
+	/** 目录名，也是 URL 段和 hash key */
 	key: string;
 	/** tab 上显示的名字 */
 	name: string;
@@ -20,9 +20,6 @@ export const games: GameMeta[] = [
 
 export const gameKeys = games.map((g) => g.key);
 
-/** 第一个游戏单独占 /games/，其余走 /games/<key>/ */
-export const firstGameKey = games[0].key;
-
 export function isGameKey(key: string): boolean {
 	return gameKeys.includes(key);
 }
@@ -31,14 +28,7 @@ export function gameMeta(key: string): GameMeta | undefined {
 	return games.find((g) => g.key === key);
 }
 
-/** 某个游戏的列表页地址 */
+/** 某个游戏的列表页地址（单页 TabNav 走 hash 定位） */
 export function gameListHref(key: string): string {
-	return key === firstGameKey ? "/games/" : `/games/${key}/`;
-}
-
-/** 顶部 tab 列表，直接丢给 PageTabs */
-export function gameTabs(): { key: string; label: string; href: string }[] {
-	return [...games]
-		.sort((a, b) => a.order - b.order)
-		.map((g) => ({ key: g.key, label: g.name, href: gameListHref(g.key) }));
+	return `/games/#${key}`;
 }

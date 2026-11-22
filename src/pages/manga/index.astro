@@ -1,11 +1,18 @@
 ---
 import { getCollection } from "astro:content";
-import MangaGrid from "@/components/pages/manga/MangaGrid.svelte";
+import { Icon } from "astro-icon/components";
+import Badge from "@/components/common/Badge.astro";
+import MediaList, {
+	type MediaFilterDef,
+	type MediaListItem,
+} from "@/components/pages/media/MediaList.svelte";
 import PageTabs from "@/components/pages/media/PageTabs.astro";
 import { siteConfig } from "@/config";
+import { mangaSorts, mangaStatuses } from "@/config/media";
 import subjectsData from "@/data/manga/subjects.json";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
-import "@/styles/pages/media-shared.css";
+import "@/styles/pages/card-grid.css";
+import "@/styles/pages/common.css";
 
 if (!siteConfig.pages.manga) {
 	return Astro.redirect("/404/");
@@ -28,7 +35,7 @@ const subjects = subjectsData.items as Record<
 
 const entries = (await getCollection("manga")).filter((e) => !e.data.draft);
 
-const items = entries.map((e) => {
+const items: MediaListItem[] = entries.map((e) => {
 	const id = e.data.bgm || Number(e.id);
 	const meta = subjects[String(id)];
 	if (!meta) {
@@ -36,54 +43,65 @@ const items = entries.map((e) => {
 			`[manga] ${e.id} 缺少条目信息，先跑 pnpm fetch:bangumi:manga`,
 		);
 	}
+	const updated =
+		[e.data.finished, e.data.started, e.data.updated]
+			.filter(Boolean)
+			.sort()
+			.at(-1) ?? "";
 	return {
-		id,
-		cn: meta.cn,
-		jp: meta.jp,
+		id: String(id),
+		href: `/manga/${id}/`,
+		title: meta.cn,
+		sub: [meta.date.slice(0, 4), meta.volumes ? `${meta.volumes} 卷` : ""]
+			.filter(Boolean)
+			.join(" · "),
 		cover: meta.cover,
-		date: meta.date,
-		volumes: meta.volumes,
-		bgmScore: meta.bgmScore,
-		rank: meta.rank,
-		tags: meta.tags,
 		status: e.data.status,
 		score: e.data.score,
-		read: e.data.read,
-		updated:
-			[e.data.finished, e.data.started, e.data.updated]
-				.filter(Boolean)
-				.sort()
-				.at(-1) ?? "",
+		tags: meta.tags,
+		facets: { st: e.data.status, tag: meta.tags },
+		sort: {
+			recent: updated,
+			score: e.data.score,
+			external: meta.bgmScore,
+			date: meta.date,
+		},
 	};
 });
+
+const filters: MediaFilterDef[] = [
+	{ key: "st", label: "状态", order: mangaStatuses },
+	{ key: "tag", label: "标签", minCount: 2 },
+];
 
 const reading = items.filter((i) => i.status === "在看").length;
 ---
 
 <MainGridLayout title="漫画" description="漫画收藏与阅读记录">
-	<div class="card-base px-4 sm:px-6 md:px-9 py-5 sm:py-7">
+	<div class="card-base px-6 md:px-9 py-6">
 		<PageTabs group="manga" active="general" />
 
-		<div class="flex items-center gap-3 flex-wrap mb-4">
-			<h2 class="text-lg font-bold text-(--deep-text) m-0">漫画</h2>
-			{
-				items.length > 0 && (
-					<span class="text-[0.72rem] font-semibold px-2 py-0.5 rounded-full bg-(--btn-regular-bg) text-(--btn-content) tabular-nums">
-						{items.length} 部
-					</span>
-				)
-			}
-			{reading > 0 && <span class="text-[0.72rem] text-(--content-meta)">在看 {reading}</span>}
+		<div class="mb-6">
+			<div class="page-heading">
+				<div class="page-icon" aria-hidden="true">
+					<Icon name="material-symbols:auto-stories" />
+				</div>
+				<div>
+					<div class="flex flex-wrap items-center gap-2.5">
+						<h2>漫画</h2>
+						{items.length > 0 && <Badge class="tabular-nums">{items.length} 部</Badge>}
+					</div>
+					{reading > 0 && <p>在看 {reading} 部</p>}
+				</div>
+			</div>
 		</div>
 
-		{
-			items.length > 0 ? (
-				<MangaGrid client:load items={items} />
-			) : (
-				<p class="mg-empty">
-					还没有收藏的漫画。在 src/content/manga/ 里加一条就会出现在这里。
-				</p>
-			)
-		}
+		<MediaList
+			client:load
+			{items}
+			{filters}
+			sorts={mangaSorts}
+			emptyText="还没有收藏的漫画。在 src/content/manga/ 里加一条就会出现在这里。"
+		/>
 	</div>
 </MainGridLayout>

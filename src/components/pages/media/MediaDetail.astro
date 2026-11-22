@@ -1,0 +1,156 @@
+---
+// 通用媒体详情页骨架：番剧 / 漫画 / Galgame / 单机游戏 / 小说共用
+// 纯 Tailwind + 官方 Markdown / Badge / Icon，不再为每个栏目各写一套详情 CSS
+import { Icon } from "astro-icon/components";
+import Badge from "@/components/common/Badge.astro";
+import Markdown from "@/components/common/Markdown.astro";
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
+
+export interface DetailRow {
+	k: string;
+	v: string;
+	highlight?: "done" | "doing";
+}
+
+interface Props {
+	pageTitle: string;
+	pageDescription: string;
+	backHref: string;
+	backLabel: string;
+	title: string;
+	subtitle?: string;
+	cover?: string;
+	/** true 时即使没有封面也保留 2:3 文字封面占位（例如无封面的单机游戏版本） */
+	showCover?: boolean;
+	tags?: string[];
+	rows: DetailRow[];
+	externalLink?: { href: string; label: string };
+	summary?: string;
+	reviewTitle?: string;
+	score?: number | null;
+	hasBody: boolean;
+	emptyReview?: string;
+}
+
+const {
+	pageTitle,
+	pageDescription,
+	backHref,
+	backLabel,
+	title,
+	subtitle = "",
+	cover = "",
+	showCover = false,
+	tags = [],
+	rows,
+	externalLink,
+	summary,
+	reviewTitle = "评价",
+	score = null,
+	hasBody,
+	emptyReview = "还没写评价。",
+} = Astro.props;
+
+const hasCoverBlock = showCover || Boolean(cover);
+---
+
+<MainGridLayout title={pageTitle} description={pageDescription}>
+	<div class="card-base px-6 md:px-9 py-6">
+		<a
+			href={backHref}
+			class="mb-4 inline-flex items-center gap-1.5 text-sm text-(--primary) no-underline hover:underline"
+		>
+			<Icon name="material-symbols:arrow-back" class="text-base" />
+			{backLabel}
+		</a>
+
+		<div class:list={["flex flex-col gap-6 sm:flex-row sm:items-start", !hasCoverBlock && "sm:flex-col"]}>
+			{hasCoverBlock && (
+				<div class="w-40 shrink-0 sm:w-52">
+					{cover ? (
+						<img
+							src={cover}
+							alt={title}
+							referrerpolicy="no-referrer"
+							class="block aspect-2/3 w-full rounded-(--radius-large) bg-(--btn-regular-bg) object-cover shadow-md"
+						/>
+					) : (
+						<div class="flex aspect-2/3 w-full items-center justify-center rounded-(--radius-large) bg-linear-to-br from-(--primary)/12 to-(--primary)/28 p-4 text-center font-bold text-75 shadow-sm">
+							{title}
+						</div>
+					)}
+				</div>
+			)}
+
+			<div class="min-w-0 flex-1">
+				<h1 class="m-0 text-2xl font-bold leading-snug text-90 wrap-break-word">{title}</h1>
+				{subtitle && <p class="mt-1 mb-0 text-sm text-50">{subtitle}</p>}
+
+				{tags.length > 0 && (
+					<div class="mt-3 flex flex-wrap gap-1.5">
+						{tags.map((t) => (
+							<span class="rounded-md bg-(--btn-regular-bg) px-2 py-0.5 text-xs text-(--btn-content)">
+								{t}
+							</span>
+						))}
+					</div>
+				)}
+
+				<div class="mt-4 flex flex-col divide-y divide-(--line-divider)">
+					{rows.map((r) => (
+						<div class="flex items-baseline gap-4 py-2 text-sm">
+							<span class="w-20 shrink-0 text-50">{r.k}</span>
+							<span
+								class:list={[
+									"font-medium tabular-nums",
+									r.highlight === "done"
+										? "text-emerald-600 dark:text-emerald-400"
+										: r.highlight === "doing"
+											? "text-(--primary)"
+											: "text-90",
+								]}
+							>
+								{r.v}
+							</span>
+						</div>
+					))}
+				</div>
+
+				{externalLink && (
+					<a
+						href={externalLink.href}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-(--primary)/35 px-3.5 py-1.5 text-xs font-semibold text-(--primary) no-underline transition-colors hover:bg-(--primary)/10"
+					>
+						{externalLink.label}
+						<Icon name="fa7-solid:arrow-up-right-from-square" class="text-[0.68rem]" />
+					</a>
+				)}
+			</div>
+		</div>
+	</div>
+
+	{summary !== undefined && (
+		<div class="card-base mt-4 px-6 md:px-9 py-6">
+			<div class="mb-2.5 text-base font-bold text-90">简介</div>
+			<p class="m-0 whitespace-pre-line text-sm leading-7 text-75">
+				{summary || "番组计划上还没有简介。"}
+			</p>
+		</div>
+	)}
+
+	<div class="card-base mt-4 px-6 md:px-9 py-6">
+		<div class="mb-3 flex items-center gap-2 text-base font-bold text-90">
+			<span>{reviewTitle}</span>
+			{score !== null && <Badge class="tabular-nums">{score.toFixed(1)}</Badge>}
+		</div>
+		{hasBody ? (
+			<Markdown class="markdown-content">
+				<slot />
+			</Markdown>
+		) : (
+			<p class="m-0 py-2 text-sm text-50">{emptyReview}</p>
+		)}
+	</div>
+</MainGridLayout>

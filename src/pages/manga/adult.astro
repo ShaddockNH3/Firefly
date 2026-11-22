@@ -4,8 +4,8 @@ import PageTabs from "@/components/pages/media/PageTabs.astro";
 import { siteConfig } from "@/config";
 import enc from "@/data/manga/adult.enc.json";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
-import "@/styles/pages/media-shared.css";
-import "@/styles/pages/manga-detail.css";
+import "@/styles/pages/card-grid.css";
+import "@/styles/pages/common.css";
 
 if (!siteConfig.pages.manga) {
 	return Astro.redirect("/404/");
@@ -17,7 +17,7 @@ const payload = enc.data;
 ---
 
 <MainGridLayout title="成人向" description="密码保护的漫画清单">
-	<div class="card-base px-4 sm:px-6 md:px-9 py-5 sm:py-7">
+	<div class="card-base px-6 md:px-9 py-6">
 		<PageTabs group="manga" active="adult" />
 		<AdultManga client:load payload={payload} />
 	</div>

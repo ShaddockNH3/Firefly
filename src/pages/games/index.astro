@@ -1,6 +1,95 @@
 ---
-import GameListPage from "@/components/pages/games/GameListPage.astro";
-import { firstGameKey } from "@/config/games";
+import { getCollection } from "astro:content";
+import { Icon } from "astro-icon/components";
+import Badge from "@/components/common/Badge.astro";
+import GamesTabs from "@/components/pages/games/GamesTabs.svelte";
+import type { MediaListItem } from "@/components/pages/media/MediaList.svelte";
+import { siteConfig } from "@/config";
+import { games, isGameKey } from "@/config/games";
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
+import "@/styles/pages/card-grid.css";
+import "@/styles/pages/common.css";
+
+if (!siteConfig.pages.games) {
+	return Astro.redirect("/404/");
+}
+
+const entries = (await getCollection("games")).filter((e) => !e.data.draft);
+
+const grouped = new Map<string, MediaListItem[]>();
+for (const g of games) grouped.set(g.key, []);
+
+for (const e of entries) {
+	const [dir, ...rest] = e.id.split("/");
+	if (!isGameKey(dir)) {
+		throw new Error(
+			`[games] ${e.id} 所在目录 ${dir} 没在 src/config/games.ts 里登记`,
+		);
+	}
+	const slug = rest.join("/");
+	const year = (e.data.released || "").slice(0, 4);
+	grouped.get(dir)?.push({
+		id: `${dir}/${slug}`,
+		href: `/games/${dir}/${slug}/`,
+		title: e.data.title,
+		sub: [
+			e.data.kind,
+			year,
+			e.data.difficulty ? `难度 ${e.data.difficulty}` : "",
+		]
+			.filter(Boolean)
+			.join(" · "),
+		cover: e.data.cover,
+		status: e.data.status,
+		score: e.data.score,
+		tags: [e.data.kind],
+		facets: { kind: e.data.kind, st: e.data.status },
+		sort: {
+			recent: e.data.updated,
+			score: e.data.score,
+			year,
+			difficulty: e.data.difficulty,
+		},
+	});
+}
+
+const groups = [...games]
+	.sort((a, b) => a.order - b.order)
+	.map((g) => ({
+		id: g.key,
+		name: g.name,
+		items: grouped.get(g.key) ?? [],
+	}));
+
+const total = entries.length;
+const cleared = entries.filter((e) => e.data.status === "通关").length;
+const playing = entries.filter((e) => e.data.status === "在玩").length;
+const subtitle = [
+	`${groups.length} 款游戏`,
+	cleared > 0 ? `通关 ${cleared}` : "",
+	playing > 0 ? `在玩 ${playing}` : "",
+]
+	.filter(Boolean)
+	.join(" · ");
 ---
 
-<GameListPage gameKey={firstGameKey} />
+<MainGridLayout title="单机游戏" description="单机游戏的版本记录与评价">
+	<div class="card-base px-6 md:px-9 py-6">
+		<div class="mb-4">
+			<div class="page-heading">
+				<div class="page-icon" aria-hidden="true">
+					<Icon name="material-symbols:sports-esports" />
+				</div>
+				<div>
+					<div class="flex flex-wrap items-center gap-2.5">
+						<h2>单机游戏</h2>
+						<Badge class="tabular-nums">{total} 个版本</Badge>
+					</div>
+					<p>{subtitle}</p>
+				</div>
+			</div>
+		</div>
+
+		<GamesTabs client:load {groups} />
+	</div>
+</MainGridLayout>

@@ -29,7 +29,7 @@ export const novelSorts: MediaSort[] = [
 export const animeSorts: MediaSort[] = [
 	{ key: "recent", label: "最近" },
 	{ key: "score", label: "我的评分" },
-	{ key: "bgm", label: "Bangumi 评分" },
+	{ key: "external", label: "Bangumi 评分" },
 	{ key: "date", label: "放送" },
 ];
 

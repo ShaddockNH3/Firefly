@@ -35,7 +35,7 @@ export function countStatuses<T>(
 	return [[ALL, items.length], ...counted];
 }
 
-/** 排序用到的取值器，页面传自己有的字段 */
+/** 排序用到的取值器（目前由 NovelList 使用；其余媒体列表走 MediaList 通用排序） */
 export type SortGetters<T> = {
 	/** 最近动过的时间，倒序（默认排序） */
 	recent?: (item: T) => string;
@@ -43,10 +43,6 @@ export type SortGetters<T> = {
 	score?: (item: T) => number | null;
 	/** 标题，按中文排序 */
 	title?: (item: T) => string;
-	/** 放送 / 发售日期，倒序 */
-	date?: (item: T) => string;
-	/** 站外评分（如 Bangumi），倒序 */
-	external?: (item: T) => number | null;
 };
 
 export function sortMedia<T>(
@@ -61,13 +57,10 @@ export function sortMedia<T>(
 		(pick(b) ?? -1) - (pick(a) ?? -1);
 
 	if (mode === "score" && get.score) arr.sort(byNumberDesc(get.score));
-	else if (mode === "date" && get.date) arr.sort(byStringDesc(get.date));
 	else if (mode === "title" && get.title)
 		arr.sort(
 			(a, b) => get.title?.(a).localeCompare(get.title?.(b) ?? "", "zh") ?? 0,
 		);
-	else if (mode === "external" && get.external)
-		arr.sort(byNumberDesc(get.external));
 	else if (get.recent) arr.sort(byStringDesc(get.recent));
 	return arr;
 }

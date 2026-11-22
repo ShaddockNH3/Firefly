@@ -1,10 +1,17 @@
 ---
 import { getCollection } from "astro:content";
-import AnimeGrid from "@/components/pages/anime/AnimeGrid.svelte";
+import { Icon } from "astro-icon/components";
+import Badge from "@/components/common/Badge.astro";
+import MediaList, {
+	type MediaFilterDef,
+	type MediaListItem,
+} from "@/components/pages/media/MediaList.svelte";
 import { siteConfig } from "@/config";
+import { animeSorts, animeStatuses } from "@/config/media";
 import subjectsData from "@/data/anime/subjects.json";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
-import "@/styles/pages/media-shared.css";
+import "@/styles/pages/card-grid.css";
+import "@/styles/pages/common.css";
 
 if (!siteConfig.pages.anime) {
 	return Astro.redirect("/404/");
@@ -27,61 +34,92 @@ const subjects = subjectsData.items as Record<
 
 const entries = (await getCollection("anime")).filter((e) => !e.data.draft);
 
-const items = entries.map((e) => {
+const items: MediaListItem[] = entries.map((e) => {
 	const id = e.data.bgm || Number(e.id);
 	const meta = subjects[String(id)];
 	if (!meta) {
 		throw new Error(`[anime] ${e.id} 缺少条目信息，先跑 pnpm fetch:bangumi`);
 	}
+	const updated =
+		[e.data.finished, e.data.started, e.data.updated]
+			.filter(Boolean)
+			.sort()
+			.at(-1) ?? "";
 	return {
-		id,
-		cn: meta.cn,
-		jp: meta.jp,
+		id: String(id),
+		href: `/anime/${id}/`,
+		title: meta.cn,
+		sub: [meta.date.slice(0, 4), meta.eps ? `${meta.eps} 集` : ""]
+			.filter(Boolean)
+			.join(" · "),
 		cover: meta.cover,
-		date: meta.date,
-		eps: meta.eps,
-		bgmScore: meta.bgmScore,
-		rank: meta.rank,
-		tags: meta.tags,
 		status: e.data.status,
 		score: e.data.score,
-		ep: e.data.ep,
-		updated:
-			[e.data.finished, e.data.started, e.data.updated]
-				.filter(Boolean)
-				.sort()
-				.at(-1) ?? "",
+		tags: meta.tags,
+		progress:
+			e.data.status === "在看" && e.data.ep > 0 && meta.eps > 0
+				? { cur: e.data.ep, total: meta.eps }
+				: null,
+		facets: { st: e.data.status, tag: meta.tags },
+		sort: {
+			recent: updated,
+			score: e.data.score,
+			external: meta.bgmScore,
+			date: meta.date,
+		},
 	};
 });
+
+const filters: MediaFilterDef[] = [
+	{ key: "st", label: "状态", order: animeStatuses },
+	{ key: "tag", label: "标签", minCount: 2 },
+];
 
 const watching = items.filter((i) => i.status === "在看").length;
 const finished = items.filter((i) => i.status === "看过").length;
 const bgmUser = siteConfig.bangumi?.userId;
+const subtitle = [
+	watching > 0 ? `在看 ${watching}` : "",
+	finished > 0 ? `看过 ${finished}` : "",
+]
+	.filter(Boolean)
+	.join(" · ");
 ---
 
 <MainGridLayout title="番剧" description="追番记录与评价">
-	<div class="card-base px-4 sm:px-6 md:px-9 py-5 sm:py-7">
-		<div class="flex items-center gap-3 flex-wrap mb-4">
-			<h2 class="text-lg font-bold text-(--deep-text) m-0">番剧</h2>
-			<span
-				class="text-[0.72rem] font-semibold px-2 py-0.5 rounded-full bg-(--btn-regular-bg) text-(--btn-content) tabular-nums"
-			>
-				{items.length} 部
-			</span>
-			{watching > 0 && <span class="text-[0.72rem] text-(--content-meta)">在看 {watching}</span>}
-			{finished > 0 && <span class="text-[0.72rem] text-(--content-meta)">看过 {finished}</span>}
-			{bgmUser && (
-				<a
-					href={`https://bgm.tv/user/${bgmUser}/anime`}
-					target="_blank"
-					rel="noopener"
-					class="ml-auto text-[0.72rem] text-(--content-meta) hover:text-(--primary)"
-				>
-					番组计划
-				</a>
-			)}
+	<div class="card-base px-6 md:px-9 py-6">
+		<div class="mb-6">
+			<div class="page-heading">
+				<div class="page-icon" aria-hidden="true">
+					<Icon name="material-symbols:live-tv" />
+				</div>
+				<div>
+					<div class="flex flex-wrap items-center gap-2.5">
+						<h2>番剧</h2>
+						<Badge class="tabular-nums">{items.length} 部</Badge>
+					</div>
+					{subtitle && <p>{subtitle}</p>}
+				</div>
+				{bgmUser && (
+					<a
+						href={`https://bgm.tv/user/${bgmUser}/anime`}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="ml-auto inline-flex items-center gap-1 text-xs text-50 no-underline transition hover:text-(--primary)"
+					>
+						番组计划
+						<Icon name="fa7-solid:arrow-up-right-from-square" class="text-[0.65rem]" />
+					</a>
+				)}
+			</div>
 		</div>
 
-		<AnimeGrid client:load items={items} />
+		<MediaList
+			client:load
+			{items}
+			{filters}
+			sorts={animeSorts}
+			emptyText="还没有收藏的番剧。"
+		/>
 	</div>
 </MainGridLayout>

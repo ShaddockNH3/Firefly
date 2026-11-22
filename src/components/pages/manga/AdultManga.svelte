@@ -1,5 +1,6 @@
 <script lang="ts">
 import { onMount, tick } from "svelte";
+import ClientPagination from "@/components/common/ClientPagination.svelte";
 import Icon from "@/components/common/Icon.svelte";
 import { ALL, countStatuses } from "@/utils/media-utils";
 import MediaCard from "../media/MediaCard.svelte";
@@ -20,19 +21,21 @@ interface Props {
 	payload: string;
 }
 
-let { payload }: Props = $props();
+const { payload }: Props = $props();
 
 const CACHE_KEY = "pw:manga-adult";
 const ITERATIONS = 100000;
 const SALT_LEN = 16;
 const IV_LEN = 12;
 const TAG_LEN = 16;
+const ITEMS_PER_PAGE = 24;
 
 let items = $state<Item[]>([]);
 let pwd = $state("");
 let busy = $state(false);
 let wrong = $state(false);
 let unlocked = $state(false);
+let copied = $state(false);
 
 // crypto.subtle 只在安全上下文（https / localhost）里存在，没有它连解密的门都进不去，
 // 不能跟「密码不对」混成一个提示
@@ -44,6 +47,7 @@ let secureHref = $state("");
 let st = $state(ALL);
 let tag = $state(ALL);
 let sort = $state("recent");
+let currentPage = $state(1);
 
 let hashId = $state("");
 
@@ -92,6 +96,7 @@ function pick(key: string, value: string) {
 	else if (key === "tag") tag = value;
 	else if (key === "sort")
 		sort = value === "评分" ? "score" : value === "书名" ? "title" : "recent";
+	currentPage = 1;
 }
 
 const list = $derived.by(() => {
@@ -113,6 +118,10 @@ const list = $derived.by(() => {
 	return arr;
 });
 
+const pagedList = $derived(
+	list.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE),
+);
+
 const detail = $derived(items.find((x) => String(x.k) === hashId) ?? null);
 
 function b64ToBytes(b64: string) {
@@ -126,11 +135,11 @@ async function decrypt(p: string) {
 	const raw = b64ToBytes(payload);
 	const salt = raw.slice(0, SALT_LEN);
 	const iv = raw.slice(SALT_LEN, SALT_LEN + IV_LEN);
-	const tag = raw.slice(SALT_LEN + IV_LEN, SALT_LEN + IV_LEN + TAG_LEN);
+	const tagBytes = raw.slice(SALT_LEN + IV_LEN, SALT_LEN + IV_LEN + TAG_LEN);
 	const ct = raw.slice(SALT_LEN + IV_LEN + TAG_LEN);
 	const combined = new Uint8Array(ct.length + TAG_LEN);
 	combined.set(ct);
-	combined.set(tag, ct.length);
+	combined.set(tagBytes, ct.length);
 
 	const enc = new TextEncoder();
 	const km = await crypto.subtle.importKey(
@@ -185,8 +194,6 @@ function onSubmit(e: SubmitEvent) {
 // 所以这里自己记位置：进详情回到顶部，退回列表还原到原来那一屏
 let savedScroll = 0;
 
-// 全局 html 开了 scroll-behavior: smooth，切分支时必须强制瞬时，
-// 否则会从列表底部一路滚上来
 function jumpTo(y: number) {
 	const root = document.documentElement;
 	const prev = root.style.scrollBehavior;
@@ -201,7 +208,7 @@ function lock() {
 	pwd = "";
 	st = ALL;
 	tag = ALL;
-	// 先清掉，免得 hashchange 把滚动位置还原回列表
+	currentPage = 1;
 	hashId = "";
 	location.hash = "";
 	sessionStorage.removeItem(CACHE_KEY);
@@ -210,14 +217,12 @@ function lock() {
 
 function syncHash() {
 	const next = location.hash.replace(/^#/, "");
-	// 浏览器后退回到列表（hash 被清空）时，还原到点进详情前的位置
 	if (hashId && !next) {
 		hashId = "";
 		const y = savedScroll;
 		tick().then(() => jumpTo(y));
 		return;
 	}
-	// 浏览器前进重新进详情时，同样从顶部开始
 	if (next && next !== hashId) {
 		hashId = next;
 		tick().then(() => jumpTo(0));
@@ -228,6 +233,7 @@ function syncHash() {
 
 async function openDetail(k: string) {
 	savedScroll = window.scrollY;
+	copied = false;
 	hashId = k;
 	location.hash = k;
 	await tick();
@@ -240,6 +246,16 @@ async function closeDetail() {
 	location.hash = "";
 	await tick();
 	jumpTo(y);
+}
+
+async function copyId(k: string) {
+	try {
+		await navigator.clipboard.writeText(`#${k}`);
+		copied = true;
+		setTimeout(() => (copied = false), 1600);
+	} catch {
+		copied = false;
+	}
 }
 
 onMount(() => {
@@ -255,19 +271,24 @@ onMount(() => {
 </script>
 
 {#if !unlocked}
-	<div class="mb-4 flex items-center gap-3 flex-wrap">
-		<h2 class="text-lg font-bold text-(--deep-text) m-0">成人向</h2>
-		<span class="ml-auto text-[0.7rem] text-(--content-meta)">整页加密 · 密码解锁后显示</span>
+	<div class="mb-6">
+		<div class="page-heading">
+			<div class="page-icon" aria-hidden="true">
+				<Icon icon="material-symbols:lock-outline" />
+			</div>
+			<div>
+				<h2>成人向</h2>
+				<p>整页加密 · 密码解锁后显示</p>
+			</div>
+		</div>
 	</div>
 
-	<div class="mx-auto max-w-115 py-10 text-center">
-		<div
-			class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-(--primary)/10 text-(--primary)"
-		>
-			<Icon icon="material-symbols:lock-outline" class="text-[26px]" />
+	<div class="mx-auto max-w-100 py-8 text-center">
+		<div class="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-(--primary)/12 text-(--primary)">
+			<Icon icon="material-symbols:shield-lock" class="text-4xl" />
 		</div>
-		<h3 class="m-0 mb-2 text-base font-bold text-(--deep-text)">本页受密码保护</h3>
-		<p class="m-0 mb-5 text-[0.78rem] leading-relaxed text-(--content-meta)">
+		<h3 class="m-0 mb-2 text-lg font-bold text-90">本页受密码保护</h3>
+		<p class="m-0 mb-5 text-sm leading-relaxed text-50">
 			清单在构建时已加密，没有密码时页面里只有一段密文。<br />未满 18 岁请勿继续。
 		</p>
 		<form class="flex flex-col gap-2" onsubmit={onSubmit}>
@@ -277,97 +298,138 @@ onMount(() => {
 				placeholder="输入密码"
 				bind:value={pwd}
 				disabled={busy}
-				class="w-full rounded-lg border border-(--line-divider) bg-black/3 px-3 py-2 text-sm text-(--deep-text) outline-hidden transition focus:border-(--primary) dark:bg-white/8"
+				class="w-full rounded-lg border border-black/8 bg-black/5 px-3 py-2 text-sm text-90 placeholder-black/30 outline-hidden transition focus:border-(--primary) dark:border-white/8 dark:bg-white/10 dark:placeholder-white/30"
 			/>
 			<button
 				type="submit"
 				disabled={busy}
-				class="w-full rounded-lg bg-(--primary) py-2 text-sm font-semibold text-white transition hover:opacity-90 active:scale-[0.99] disabled:opacity-60"
+				class="w-full rounded-lg bg-(--primary) py-2 text-sm font-medium text-white transition-all hover:opacity-85 active:scale-[0.98] disabled:opacity-60 dark:text-black/70"
 			>
 				{busy ? "解密中…" : "解锁"}
 			</button>
 		</form>
 		{#if insecure}
-			<p class="m-0 mt-3 text-[0.72rem] text-red-500 dark:text-red-400">
+			<p class="m-0 mt-3 text-xs text-red-500 dark:text-red-400">
 				当前不是 https，浏览器不提供解密接口。
 				{#if secureHref}<a class="underline" href={secureHref}>换成 https 再试</a>{/if}
 			</p>
 		{:else if wrong}
-			<p class="m-0 mt-3 text-[0.72rem] text-red-500 dark:text-red-400">密码不对</p>
+			<p class="m-0 mt-3 text-xs text-red-500 dark:text-red-400">密码不对</p>
 		{/if}
-		<p class="m-0 mt-4 text-[0.7rem] text-(--content-meta) opacity-70">
+		<p class="m-0 mt-4 text-xs text-30">
 			密码只存在本地 sessionStorage，关掉标签页就没了
 		</p>
 	</div>
 {:else if detail}
-	<!-- 详情：跟一般向详情页同一套结构 -->
-	<button type="button" class="md-back" onclick={closeDetail}>
-		<Icon icon="material-symbols:chevron-right-rounded" class="text-[1rem]" />
+	<button
+		type="button"
+		onclick={closeDetail}
+		class="mb-4 inline-flex cursor-pointer items-center gap-1.5 border-0 bg-transparent p-0 text-sm text-(--primary) hover:underline"
+	>
+		<Icon icon="material-symbols:arrow-back" class="text-base" />
 		漫画
 	</button>
 
-	<div class="md-head">
-		<div class="md-cover">
-			{#if detail.c}<img src={detail.c} alt={detail.t} referrerpolicy="no-referrer" />{/if}
+	<div class="flex flex-col gap-6 sm:flex-row sm:items-start">
+		<div class="w-40 shrink-0 sm:w-52">
+			{#if detail.c}
+				<img
+					src={detail.c}
+					alt={detail.t}
+					referrerpolicy="no-referrer"
+					class="block aspect-2/3 w-full rounded-(--radius-large) bg-(--btn-regular-bg) object-cover shadow-md"
+				/>
+			{/if}
 		</div>
-		<div class="md-info">
-			<h1 class="md-title">{detail.t}</h1>
-			<div class="md-tags">
-				<span class="md-tag">{detail.f}</span>
-			</div>
-			<div class="md-rows">
-				{#if detail.s}<div class="md-row"><span class="md-k">社团</span><span class="md-v">{detail.s}</span></div>{/if}
-				{#if detail.y}<div class="md-row"><span class="md-k">收录</span><span class="md-v">{detail.y}</span></div>{/if}
-				<div class="md-row">
-					<span class="md-k">分类</span><span class="md-v">{detail.f}</span>
+		<div class="min-w-0 flex-1">
+			<h1 class="m-0 text-2xl font-bold leading-snug text-90 wrap-break-word">{detail.t}</h1>
+			{#if detail.f}
+				<div class="mt-3 flex flex-wrap gap-1.5">
+					<span class="rounded-md bg-(--btn-regular-bg) px-2 py-0.5 text-xs text-(--btn-content)">
+						{detail.f}
+					</span>
+				</div>
+			{/if}
+			<div class="mt-4 flex flex-col divide-y divide-(--line-divider)">
+				{#if detail.s}
+					<div class="flex items-baseline gap-4 py-2 text-sm">
+						<span class="w-20 shrink-0 text-50">社团</span>
+						<span class="font-medium text-90">{detail.s}</span>
+					</div>
+				{/if}
+				{#if detail.y}
+					<div class="flex items-baseline gap-4 py-2 text-sm">
+						<span class="w-20 shrink-0 text-50">收录</span>
+						<span class="font-medium text-90 tabular-nums">{detail.y}</span>
+					</div>
+				{/if}
+				<div class="flex items-baseline gap-4 py-2 text-sm">
+					<span class="w-20 shrink-0 text-50">分类</span>
+					<span class="font-medium text-90">{detail.f || "其他"}</span>
 				</div>
 				{#if Number.isFinite(detail.sc)}
-					<div class="md-row">
-						<span class="md-k">我的评分</span>
-						<span class="md-v">{detail.sc?.toFixed(1)} / 10</span>
+					<div class="flex items-baseline gap-4 py-2 text-sm">
+						<span class="w-20 shrink-0 text-50">我的评分</span>
+						<span class="font-medium text-90 tabular-nums">{detail.sc?.toFixed(1)} / 10</span>
 					</div>
 				{/if}
 			</div>
-			<button class="md-ext" type="button" title="点一下复制">{`#${detail.k}`}</button>
+			<button
+				type="button"
+				title="点一下复制"
+				onclick={() => copyId(detail.k)}
+				class="mt-4 inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-(--primary)/35 bg-transparent px-3 py-1 text-xs font-semibold text-(--primary) transition hover:bg-(--primary)/10 tabular-nums"
+			>
+				{copied ? "已复制" : `#${detail.k}`}
+			</button>
 		</div>
 	</div>
 
-	<div class="mt-6 pt-5 border-t border-(--line-divider)">
-		<div class="md-sec-t">
-			评价
-			{#if Number.isFinite(detail.sc)}<span class="md-sec-n">{detail.sc?.toFixed(1)}</span>{/if}
+	<div class="mt-6 border-t border-(--line-divider) pt-5">
+		<div class="mb-2.5 flex items-center gap-2 text-base font-bold text-90">
+			<span>评价</span>
+			{#if Number.isFinite(detail.sc)}
+				<span class="rounded-full bg-(--primary)/12 px-2.5 py-0.5 text-xs font-semibold text-(--primary) tabular-nums">
+					{detail.sc?.toFixed(1)}
+				</span>
+			{/if}
 		</div>
 		{#if detail.nt}
-			<p class="md-review">{detail.nt}</p>
+			<p class="m-0 whitespace-pre-line text-sm leading-7 text-75">{detail.nt}</p>
 		{:else}
-			<p class="md-empty">还没写评价。</p>
+			<p class="m-0 py-2 text-sm text-50">还没写评价。</p>
 		{/if}
 	</div>
 {:else}
-	<!-- 列表：标题行 + 状态/标签/排序 + 卡片墙，和一般向完全同一套 -->
-	<div class="mb-4 flex items-center gap-3 flex-wrap">
-		<h2 class="text-lg font-bold text-(--deep-text) m-0">漫画</h2>
-		<span
-			class="text-[0.72rem] font-semibold px-2 py-0.5 rounded-full bg-(--btn-regular-bg) text-(--btn-content) tabular-nums"
-		>
-			{items.length} 部
-		</span>
-		<span class="text-[0.72rem] text-(--content-meta)">
-			已评 {items.filter(isScored).length}
-		</span>
-		<button
-			class="ml-auto cursor-pointer border-0 bg-none p-0 text-[0.74rem] text-(--content-meta) hover:text-(--primary)"
-			onclick={lock}
-		>
-			上锁
-		</button>
+	<div class="mb-6">
+		<div class="page-heading">
+			<div class="page-icon" aria-hidden="true">
+				<Icon icon="material-symbols:auto-stories" />
+			</div>
+			<div>
+				<div class="flex flex-wrap items-center gap-2.5">
+					<h2>成人向</h2>
+					<span class="inline-flex items-center rounded-full bg-(--primary)/12 px-2.5 py-0.5 text-xs font-semibold text-(--primary) tabular-nums">
+						{items.length} 部
+					</span>
+				</div>
+				<p>已评 {items.filter(isScored).length} 部</p>
+			</div>
+			<button
+				type="button"
+				class="ml-auto cursor-pointer rounded-lg border border-(--line-divider) bg-transparent px-3 py-1 text-xs text-50 transition hover:border-(--primary) hover:text-(--primary)"
+				onclick={lock}
+			>
+				上锁
+			</button>
+		</div>
 	</div>
 
 	<MediaFilters {rows} {values} onpick={pick} />
 
-	{#if list.length}
-		<div class="mg-grid">
-			{#each list as x (x.k)}
+	{#if pagedList.length > 0}
+		<div class="card-grid" style="--card-grid-min-width: 155px">
+			{#each pagedList as x (x.k)}
 				<MediaCard
 					href={`#${x.k}`}
 					title={x.t}
@@ -375,6 +437,7 @@ onMount(() => {
 					cover={x.c}
 					score={x.sc ?? null}
 					status={isScored(x) ? "" : "未评"}
+					tags={x.f ? [x.f] : []}
 					onclick={(e) => {
 						e.preventDefault();
 						openDetail(String(x.k));
@@ -382,7 +445,14 @@ onMount(() => {
 				/>
 			{/each}
 		</div>
+
+		<ClientPagination
+			totalItems={list.length}
+			itemsPerPage={ITEMS_PER_PAGE}
+			{currentPage}
+			onPageChange={(p) => (currentPage = p)}
+		/>
 	{:else}
-		<p class="mg-empty">没有符合条件的作品。</p>
+		<p class="py-10 text-center text-sm text-50">没有符合条件的作品。</p>
 	{/if}
 {/if}

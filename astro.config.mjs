@@ -77,8 +77,11 @@ export default defineConfig({
 	// 文章目录改名后的旧地址跳转（静态输出会生成 meta refresh 跳转页）
 	// 目录名改了 URL 就跟着变，这些是改动前已经对外存在的地址
 	redirects: {
-		// 第一个游戏的列表挂在 /games/ 上，这个地址留个跳转免得 404
-		"/games/pvz/": "/games/",
+		// 单机游戏改为单页 TabNav（hash 定位），旧分游戏 URL 留跳转免得 404
+		"/games/pvz/": "/games/#pvz",
+		"/games/mc/": "/games/#mc",
+		"/games/kr/": "/games/#kr",
+		"/games/plague/": "/games/#plague",
 		// 考研：错题本按标题拆成多篇，旧地址指向第一篇（笔记类不再拆，数学仍是整篇）
 		"/posts/npee/pol-eg/": "/posts/npee/pol/",
 		"/posts/npee/wqmath/": "/posts/npee/wqmath/01-前言/",

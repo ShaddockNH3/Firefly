@@ -1,10 +1,16 @@
 ---
 import { getCollection } from "astro:content";
 import { Icon } from "astro-icon/components";
-import GalgameGrid from "@/components/pages/galgame/GalgameGrid.svelte";
+import Badge from "@/components/common/Badge.astro";
+import MediaList, {
+	type MediaFilterDef,
+	type MediaListItem,
+} from "@/components/pages/media/MediaList.svelte";
 import { siteConfig } from "@/config";
+import { galgameStatuses } from "@/config/media";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
-import "@/styles/pages/media-shared.css";
+import "@/styles/pages/card-grid.css";
+import "@/styles/pages/common.css";
 
 if (!siteConfig.pages.galgame) {
 	return Astro.redirect("/404/");
@@ -12,12 +18,11 @@ if (!siteConfig.pages.galgame) {
 
 const entries = (await getCollection("galgame")).filter((e) => !e.data.draft);
 
-const games = entries
+const sorted = entries
 	.map((e) => ({
 		slug: e.id,
 		title: e.data.title,
 		cn: e.data.cn,
-		alt: e.data.alt,
 		developer: e.data.developer,
 		year: (e.data.released || "").slice(0, 4),
 		cover: e.data.cover,
@@ -40,28 +45,51 @@ const games = entries
 		);
 	});
 
-const studios = new Set(games.map((g) => g.developer || "其他")).size;
+const items: MediaListItem[] = sorted.map((g) => ({
+	id: g.slug,
+	href: `/galgame/${g.slug}/`,
+	title: g.cn || g.title,
+	sub: [g.developer, g.year].filter(Boolean).join(" · "),
+	cover: g.cover,
+	status: g.status,
+	score: g.score,
+	facets: { dev: g.developer || "其他", st: g.status },
+}));
+
+const filters: MediaFilterDef[] = [
+	{ key: "dev", label: "会社" },
+	{ key: "st", label: "状态", order: galgameStatuses },
+];
+
+const studios = new Set(sorted.map((g) => g.developer || "其他")).size;
 ---
 
 <MainGridLayout title="galgame" description="galgame 收藏与评价">
-	<div class="card-base px-4 sm:px-6 md:px-9 py-5 sm:py-7">
-		<div class="flex items-center gap-3 flex-wrap mb-4">
-			<h2 class="text-lg font-bold text-(--deep-text) m-0">galgame</h2>
-			<span class="text-[0.72rem] font-semibold px-2 py-0.5 rounded-full bg-(--btn-regular-bg) text-(--btn-content) tabular-nums">
-				{games.length} 部
-			</span>
-			<span class="text-[0.72rem] text-(--content-meta)">{studios} 家会社</span>
-			<a
-				href="https://vndb.org/u358128"
-				target="_blank"
-				rel="noopener"
-				class="ml-auto inline-flex items-center gap-1 text-[0.72rem] text-(--content-meta) hover:text-(--primary)"
-			>
-				VNDB
-				<Icon name="fa7-solid:arrow-up-right-from-square" class="text-[0.62rem]" />
-			</a>
+	<div class="card-base px-6 md:px-9 py-6">
+		<div class="mb-6">
+			<div class="page-heading">
+				<div class="page-icon" aria-hidden="true">
+					<Icon name="material-symbols:menu-book" />
+				</div>
+				<div>
+					<div class="flex flex-wrap items-center gap-2.5">
+						<h2>Galgame</h2>
+						<Badge class="tabular-nums">{items.length} 部</Badge>
+					</div>
+					<p>{studios} 家会社</p>
+				</div>
+				<a
+					href="https://vndb.org/u358128"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="ml-auto inline-flex items-center gap-1 text-xs text-50 no-underline transition hover:text-(--primary)"
+				>
+					VNDB
+					<Icon name="fa7-solid:arrow-up-right-from-square" class="text-[0.65rem]" />
+				</a>
+			</div>
 		</div>
 
-		<GalgameGrid client:load games={games} />
+		<MediaList client:load {items} {filters} emptyText="没有符合条件的作品。" />
 	</div>
 </MainGridLayout>

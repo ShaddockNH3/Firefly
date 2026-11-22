@@ -1,11 +1,14 @@
 ---
 import { getCollection } from "astro:content";
+import { Icon } from "astro-icon/components";
+import Badge from "@/components/common/Badge.astro";
 import NovelList from "@/components/pages/novels/NovelList.svelte";
 import { siteConfig } from "@/config";
 import sources from "@/data/novels/sources.json";
 import sourceMeta from "@/data/novels/sources-meta.json";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
-import "@/styles/pages/media-shared.css";
+import "@/styles/pages/common.css";
+import "@/styles/pages/card-grid.css";
 
 if (!siteConfig.pages.novels) {
 	return Astro.redirect("/404/");
@@ -48,19 +51,28 @@ const platCount = new Set(books.map((b) => b.platform)).size;
 ---
 
 <MainGridLayout title="小说" description="小说书单与自用书源">
-	<div class="card-base px-4 sm:px-6 md:px-9 py-5 sm:py-7">
-		<div class="flex items-center gap-3 flex-wrap mb-4">
-			<h2 class="text-lg font-bold text-(--deep-text) m-0">小说</h2>
-			<span
-				class="text-[0.72rem] font-semibold px-2 py-0.5 rounded-full bg-(--btn-regular-bg) text-(--btn-content) tabular-nums"
-			>
-				{books.length} 本
-			</span>
-			<span class="text-[0.72rem] text-(--content-meta)">
-				{platCount} 个平台 · {sourceMeta.length} 个书源
-			</span>
+	<div class="card-base px-6 md:px-9 py-6">
+		<div class="mb-4">
+			<div class="page-heading">
+				<div class="page-icon" aria-hidden="true">
+					<Icon name="material-symbols:auto-stories" />
+				</div>
+				<div>
+					<div class="flex flex-wrap items-center gap-2.5">
+						<h2>小说</h2>
+						<Badge class="tabular-nums">{books.length} 本</Badge>
+					</div>
+					<p>{platCount} 个平台 · {sourceMeta.length} 个书源</p>
+				</div>
+			</div>
 		</div>
 
-		<NovelList client:load books={books} sourceJson={sourceJson} sourceMeta={sourceMeta} sourceUpdated={sourceUpdated} />
+		<NovelList
+			client:load
+			books={books}
+			sourceJson={sourceJson}
+			sourceMeta={sourceMeta}
+			sourceUpdated={sourceUpdated}
+		/>
 	</div>
 </MainGridLayout>
