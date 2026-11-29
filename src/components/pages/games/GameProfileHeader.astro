@@ -1,0 +1,82 @@
+---
+// 玩家档案头与 KPI 指标网格：碧蓝航线与战舰世界共用，复用官方 Badge 与 Icon
+import { Icon } from "astro-icon/components";
+import Badge from "@/components/common/Badge.astro";
+
+export interface ProfileMetaItem {
+	icon: string;
+	text: string;
+}
+
+export interface ProfileKpiItem {
+	icon: string;
+	label: string;
+	value: string;
+	unit?: string;
+	hi?: boolean;
+}
+
+interface Props {
+	icon: string;
+	name: string;
+	badge: string;
+	metas: ProfileMetaItem[];
+	updated: string;
+	progress?: { cur: number; max: number; label: string };
+	kpis: ProfileKpiItem[];
+}
+
+const { icon, name, badge, metas, updated, progress, kpis } = Astro.props;
+---
+
+<div class="flex flex-wrap items-center gap-4 sm:gap-6">
+	<div class="flex h-18 w-18 shrink-0 items-center justify-center rounded-full bg-(--btn-regular-bg) text-(--primary) sm:h-20 sm:w-20">
+		<Icon name={icon} class="text-[2rem]" />
+	</div>
+	<div class="min-w-0 flex-1">
+		<div class="flex flex-wrap items-center gap-2">
+			<span class="text-xl font-bold text-90">{name}</span>
+			<Badge>{badge}</Badge>
+		</div>
+		<div class="mt-1 flex flex-wrap items-center gap-3 text-xs text-50">
+			{metas.map((m) => (
+				<span class="inline-flex items-center gap-1">
+					<Icon name={m.icon} class="text-sm opacity-70" />
+					{m.text}
+				</span>
+			))}
+		</div>
+		{progress && (
+			<div class="mt-2 flex items-center gap-2.5">
+				<div class="h-1.5 w-44 overflow-hidden rounded-full bg-(--btn-regular-bg)">
+					<div
+						class="h-full rounded-full bg-(--primary)"
+						style={`width:${Math.min(100, (progress.cur / progress.max) * 100)}%`}
+					></div>
+				</div>
+				<span class="text-xs text-50 tabular-nums">{progress.label}</span>
+			</div>
+		)}
+	</div>
+	<span class="ml-auto inline-flex items-center gap-1 text-xs text-50">
+		<Icon name="material-symbols:schedule" class="text-sm" />
+		更新于 {updated}
+	</span>
+</div>
+
+<div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+	{kpis.map((k) => (
+		<div class="rounded-xl border border-(--line-divider) bg-(--card-bg) px-4 py-3">
+			<div class="flex items-center gap-1.5 text-xs text-50">
+				<Icon name={k.icon} class="text-sm opacity-65" />
+				{k.label}
+			</div>
+			<div class="mt-1 flex items-baseline gap-1">
+				<span class:list={["text-xl font-bold leading-tight tabular-nums", k.hi ? "text-(--primary)" : "text-90"]}>
+					{k.value}
+				</span>
+				{k.unit && <span class="text-xs text-50">{k.unit}</span>}
+			</div>
+		</div>
+	))}
+</div>

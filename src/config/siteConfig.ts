@@ -365,6 +365,8 @@ export const siteConfig: SiteConfig = {
 		noReferrerDomains: [
 			"*.hdslb.com",
 			"*.bilibili.com",
+			"*.biligame.com",
+			"*.bgm.tv",
 			"*.myanimelist.net",
 			"*.vndb.org",
 		],

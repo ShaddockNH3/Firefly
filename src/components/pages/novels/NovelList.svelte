@@ -1,10 +1,11 @@
 <script lang="ts">
 import { onMount } from "svelte";
-import ClientPagination from "@/components/common/ClientPagination.svelte";
 import TabNav from "@/components/common/TabNav.svelte";
 import { novelSorts, novelStatuses } from "@/config/media";
-import { ALL, countAll, countStatuses, sortMedia } from "@/utils/media-utils";
-import MediaFilters from "../media/MediaFilters.svelte";
+import MediaList, {
+	type MediaFilterDef,
+	type MediaListItem,
+} from "../media/MediaList.svelte";
 
 interface Book {
 	slug: string;
@@ -50,74 +51,36 @@ const PLAT_COVER_CLASS: Record<string, string> = {
 		"bg-linear-to-br from-[#f2f1ff] to-[#ddd9ff] text-[#4b3f9e] dark:from-[#241f45] dark:to-[#1a1633] dark:text-[#b3a9f0]",
 };
 
-const ITEMS_PER_PAGE = 24;
-
 let tab = $state(PLATS[0][0]);
-let st = $state(ALL);
-let cat = $state(ALL);
-let sort = $state(novelSorts[0].key);
-let currentPage = $state(1);
 let codeOpen = $state(false);
 let copied = $state(false);
 
-// 从详情页返回时靠 hash 停在原来的平台
 onMount(() => {
 	const h = location.hash.slice(1);
-	if (h && PLATS.some(([k]) => k === h)) tab = h;
+	if (h === "src" || PLATS.some(([k]) => k === h)) tab = h;
 });
 
-const platBooks = $derived(books.filter((b) => b.platform === tab));
+const filters: MediaFilterDef[] = [
+	{ key: "st", label: "状态", order: novelStatuses },
+	{ key: "cat", label: "分类" },
+];
 
-const rows = $derived([
-	{
-		key: "st",
-		label: "状态",
-		items: countStatuses(platBooks, novelStatuses, (b) => b.status),
-	},
-	{ key: "cat", label: "分类", items: countAll(platBooks, (b) => b.category) },
-	{
-		key: "sort",
-		label: "排序",
-		items: novelSorts.map((s) => [s.label] as [string]),
-	},
-]);
+const bookMap = $derived(new Map(books.map((b) => [b.slug, b])));
 
-const sortLabel = $derived(
-	novelSorts.find((s) => s.key === sort)?.label ?? novelSorts[0].label,
+const platItems = $derived<MediaListItem[]>(
+	books
+		.filter((b) => b.platform === tab)
+		.map((b) => ({
+			id: b.slug,
+			href: `/novels/${b.slug}/`,
+			title: b.title,
+			status: b.status,
+			score: b.score,
+			tags: b.tags,
+			facets: { st: b.status, cat: b.category },
+			sort: { act: b.act, score: b.score, title: b.title },
+		})),
 );
-const values = $derived({ st, cat, sort: sortLabel });
-
-function pick(key: string, value: string) {
-	if (key === "st") st = value;
-	else if (key === "cat") cat = value;
-	else if (key === "sort")
-		sort = novelSorts.find((s) => s.label === value)?.key ?? sort;
-	currentPage = 1;
-}
-
-const list = $derived(
-	sortMedia(
-		platBooks.filter(
-			(b) =>
-				(st === ALL || b.status === st) && (cat === ALL || b.category === cat),
-		),
-		sort,
-		{ recent: (b) => b.act, score: (b) => b.score, title: (b) => b.title },
-	),
-);
-
-const pagedList = $derived(
-	list.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE),
-);
-
-function pickTab(key: string) {
-	tab = key;
-	st = ALL;
-	cat = ALL;
-	currentPage = 1;
-	history.replaceState(null, "", key === "src" ? location.pathname : `#${key}`);
-	window.scrollTo({ top: 0 });
-}
 
 async function copyJson() {
 	try {
@@ -140,8 +103,8 @@ async function copyJson() {
 		{ id: "src", name: "书源分享" },
 	]}
 	activeTab={tab}
-	onTabChange={pickTab}
-	useHash={false}
+	onTabChange={(key) => (tab = key)}
+	useHash={true}
 />
 
 {#if tab === "src"}
@@ -193,66 +156,64 @@ async function copyJson() {
 		<p class="mt-3 mb-0 text-xs text-50">番茄同名书很多，搜索建议直接搜作者名。</p>
 	</section>
 {:else}
-	<MediaFilters {rows} {values} onpick={pick} />
-
-	{#if pagedList.length > 0}
-		<div class="card-grid" style="--card-grid-min-width: 280px">
-			{#each pagedList as b (b.slug)}
-				<a
-					href={`/novels/${b.slug}/`}
-					class="group flex gap-3.5 rounded-xl border border-(--line-divider) bg-(--card-bg) p-3.5 no-underline transition-all duration-200 hover:-translate-y-0.5 hover:border-(--primary)/50 hover:shadow-md"
-				>
-					<div
-						class="relative flex h-29 w-21.5 shrink-0 items-center justify-center overflow-hidden rounded-lg p-2 ring-1 ring-inset ring-black/8 dark:ring-white/8 {PLAT_COVER_CLASS[b.platform] ?? 'bg-(--btn-regular-bg) text-75'}"
+	{#key tab}
+		<MediaList
+			items={platItems}
+			{filters}
+			sorts={novelSorts}
+			gridMinWidth="280px"
+			emptyText="这个条件下没有书。"
+		>
+			{#snippet card(item)}
+				{@const b = bookMap.get(item.id)}
+				{#if b}
+					<a
+						href={item.href}
+						class="group flex gap-3.5 rounded-xl border border-(--line-divider) bg-(--card-bg) p-3.5 no-underline transition-all duration-200 hover:-translate-y-0.5 hover:border-(--primary)/50 hover:shadow-md"
 					>
-						<span class="line-clamp-5 text-center text-[0.68rem] font-semibold leading-snug break-all">
-							{b.title}
-						</span>
-						{#if b.status}
-							<span class="absolute top-1 right-1 rounded bg-white/85 px-1 py-0.5 text-[0.58rem] font-bold dark:bg-black/50">
-								{b.status}
-							</span>
-						{/if}
-					</div>
-					<div class="flex min-w-0 flex-1 flex-col gap-1">
-						<div class="flex items-baseline gap-2">
-							<span class="line-clamp-2 text-sm font-bold leading-snug text-90 transition group-hover:text-(--primary)">
+						<div
+							class="relative flex h-29 w-21.5 shrink-0 items-center justify-center overflow-hidden rounded-lg p-2 ring-1 ring-inset ring-black/8 dark:ring-white/8 {PLAT_COVER_CLASS[b.platform] ?? 'bg-(--btn-regular-bg) text-75'}"
+						>
+							<span class="line-clamp-5 text-center text-[0.68rem] font-semibold leading-snug break-all">
 								{b.title}
 							</span>
-							{#if b.score !== null}
-								<span class="ml-auto shrink-0 text-sm font-bold text-(--primary) tabular-nums">
-									{b.score.toFixed(1)}
+							{#if b.status}
+								<span class="absolute top-1 right-1 rounded bg-white/85 px-1 py-0.5 text-[0.58rem] font-bold dark:bg-black/50">
+									{b.status}
 								</span>
 							{/if}
 						</div>
-						<div class="text-xs text-50">{[b.author, b.length].filter(Boolean).join(" · ")}</div>
-						{#if b.note}
-							<div class="line-clamp-2 text-xs leading-relaxed text-50 opacity-90">{b.note}</div>
-						{/if}
-						<div class="mt-auto flex flex-wrap gap-1 pt-1">
-							{#if b.category}
-								<span class="rounded bg-(--primary)/12 px-1.5 py-0.5 text-[0.68rem] font-medium text-(--primary)">
-									{b.category}
+						<div class="flex min-w-0 flex-1 flex-col gap-1">
+							<div class="flex items-baseline gap-2">
+								<span class="line-clamp-2 text-sm font-bold leading-snug text-90 transition group-hover:text-(--primary)">
+									{b.title}
 								</span>
+								{#if b.score !== null}
+									<span class="ml-auto shrink-0 text-sm font-bold text-(--primary) tabular-nums">
+										{b.score.toFixed(1)}
+									</span>
+								{/if}
+							</div>
+							<div class="text-xs text-50">{[b.author, b.length].filter(Boolean).join(" · ")}</div>
+							{#if b.note}
+								<div class="line-clamp-2 text-xs leading-relaxed text-50 opacity-90">{b.note}</div>
 							{/if}
-							{#each b.tags as t (t)}
-								<span class="rounded bg-(--btn-regular-bg) px-1.5 py-0.5 text-[0.68rem] text-(--btn-content)">
-									{t}
-								</span>
-							{/each}
+							<div class="mt-auto flex flex-wrap gap-1 pt-1">
+								{#if b.category}
+									<span class="rounded bg-(--primary)/12 px-1.5 py-0.5 text-[0.68rem] font-medium text-(--primary)">
+										{b.category}
+									</span>
+								{/if}
+								{#each b.tags as t (t)}
+									<span class="rounded bg-(--btn-regular-bg) px-1.5 py-0.5 text-[0.68rem] text-(--btn-content)">
+										{t}
+									</span>
+								{/each}
+							</div>
 						</div>
-					</div>
-				</a>
-			{/each}
-		</div>
-
-		<ClientPagination
-			totalItems={list.length}
-			itemsPerPage={ITEMS_PER_PAGE}
-			{currentPage}
-			onPageChange={(p) => (currentPage = p)}
-		/>
-	{:else}
-		<p class="py-10 text-center text-sm text-50">这个条件下没有书。</p>
-	{/if}
+					</a>
+				{/if}
+			{/snippet}
+		</MediaList>
+	{/key}
 {/if}

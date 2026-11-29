@@ -123,18 +123,19 @@ function pickFilter(key: string, v: string) {
 </script>
 
 <div class="mb-3.5 flex flex-col gap-2.5">
-	<label
-		class="flex h-9 w-full max-w-60 items-center gap-2 rounded-full border border-(--line-divider) bg-(--card-bg) px-3 text-(--content-meta)"
-	>
-		<Icon icon="material-symbols:search" class="shrink-0 text-[1rem]" />
+	<div class="relative max-w-72">
+		<Icon
+			icon="material-symbols:search"
+			class="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-lg text-neutral-400 dark:text-neutral-500"
+		/>
 		<input
 			type="search"
-			class="w-full bg-transparent text-sm text-90 outline-none placeholder:text-(--content-meta)"
+			class="w-full rounded-xl border border-(--line-divider) bg-transparent py-2 pr-4 pl-10 text-sm text-neutral-900 placeholder-neutral-400 outline-none transition-all duration-200 focus:border-(--primary) focus:ring-1 focus:ring-(--primary) dark:text-neutral-100 dark:placeholder-neutral-500"
 			placeholder="搜舰船名"
 			bind:value={q}
 			oninput={() => (page = 1)}
 		/>
-	</label>
+	</div>
 
 	<MediaFilters rows={frows} values={fvalues} onpick={pickFilter} />
 </div>

@@ -1,5 +1,6 @@
 <script lang="ts">
-// 通用媒体列表：复用官方 FilterControls、.media-grid 与 ClientPagination
+// 通用媒体列表：复用官方 FilterControls、.card-grid 与 ClientPagination
+import type { Snippet } from "svelte";
 import ClientPagination from "@/components/common/ClientPagination.svelte";
 import type { MediaSort } from "@/config/media";
 import { ALL, countStatuses } from "@/utils/media-utils";
@@ -27,6 +28,8 @@ export interface MediaFilterDef {
 	order?: readonly string[];
 	/** 自动统计时的最少出现次数 */
 	minCount?: number;
+	/** 自动统计项按数量倒序排列 */
+	sortByCount?: boolean;
 }
 
 interface Props {
@@ -35,6 +38,9 @@ interface Props {
 	sorts?: MediaSort[];
 	emptyText?: string;
 	itemsPerPage?: number;
+	gridMinWidth?: string;
+	onItemClick?: (item: MediaListItem, e: MouseEvent) => void;
+	card?: Snippet<[MediaListItem]>;
 }
 
 const {
@@ -43,6 +49,9 @@ const {
 	sorts = [],
 	emptyText = "没有符合条件的作品。",
 	itemsPerPage = 24,
+	gridMinWidth = "155px",
+	onItemClick,
+	card,
 }: Props = $props();
 
 let selected = $state<Record<string, string>>({});
@@ -64,7 +73,6 @@ const filterRows = $derived.by(() => {
 				def.order,
 				(it) => facetValues(it, def.key)[0] ?? "",
 			);
-			// 只有「全部」+1 种或 0 种状态时仍按原逻辑由 MediaFilters 控制显隐
 			out.push({ key: def.key, label: def.label, items: counts });
 		} else {
 			const map = new Map<string, number>();
@@ -74,7 +82,10 @@ const filterRows = $derived.by(() => {
 				}
 			}
 			const min = def.minCount ?? 1;
-			const entries = [...map.entries()].filter(([, n]) => n >= min);
+			let entries = [...map.entries()].filter(([, n]) => n >= min);
+			if (def.sortByCount) {
+				entries = entries.sort((a, b) => b[1] - a[1]);
+			}
 			if (entries.length > 1) {
 				out.push({
 					key: def.key,
@@ -135,7 +146,10 @@ const filteredItems = $derived.by(() => {
 				(typeof vb === "number" ? vb : -1) - (typeof va === "number" ? va : -1)
 			);
 		}
-		return String(vb ?? "").localeCompare(String(va ?? ""));
+		return (
+			String(vb ?? "").localeCompare(String(va ?? "")) ||
+			a.title.localeCompare(b.title, "zh")
+		);
 	});
 });
 
@@ -154,18 +168,23 @@ const pagedItems = $derived(
 {/if}
 
 {#if pagedItems.length > 0}
-	<div class="card-grid" style="--card-grid-min-width: 155px">
+	<div class="card-grid" style={`--card-grid-min-width: ${gridMinWidth}`}>
 		{#each pagedItems as item (item.id)}
-			<MediaCard
-				href={item.href}
-				title={item.title}
-				sub={item.sub}
-				cover={item.cover}
-				score={item.score}
-				status={item.status}
-				tags={item.tags}
-				progress={item.progress}
-			/>
+			{#if card}
+				{@render card(item)}
+			{:else}
+				<MediaCard
+					href={item.href}
+					title={item.title}
+					sub={item.sub}
+					cover={item.cover}
+					score={item.score}
+					status={item.status}
+					tags={item.tags}
+					progress={item.progress}
+					onclick={onItemClick ? (e) => onItemClick(item, e) : undefined}
+				/>
+			{/if}
 		{/each}
 	</div>
 

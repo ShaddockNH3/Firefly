@@ -43,6 +43,7 @@ const rows: DetailRow[] = (
 		},
 	] satisfies DetailRow[]
 ).filter((r) => r.v);
+const vndbBaseUrl = siteConfig.vndb?.vnBaseUrl || "https://vndb.org/";
 ---
 
 <MediaDetail
@@ -54,7 +55,7 @@ const rows: DetailRow[] = (
 	subtitle={alt}
 	cover={d.cover}
 	{rows}
-	externalLink={d.vndb ? { href: `https://vndb.org/${d.vndb}`, label: "VNDB 词条" } : undefined}
+	externalLink={d.vndb ? { href: `${vndbBaseUrl}${d.vndb}`, label: "VNDB 词条" } : undefined}
 	score={d.score}
 	{hasBody}
 	emptyReview="还没有写评价。"

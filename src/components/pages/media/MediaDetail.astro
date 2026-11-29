@@ -3,6 +3,7 @@
 // 纯 Tailwind + 官方 Markdown / Badge / Icon，不再为每个栏目各写一套详情 CSS
 import { Icon } from "astro-icon/components";
 import Badge from "@/components/common/Badge.astro";
+import CoverImage from "@/components/common/CoverImage.astro";
 import Markdown from "@/components/common/Markdown.astro";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
 
@@ -68,11 +69,11 @@ const hasCoverBlock = showCover || Boolean(cover);
 			{hasCoverBlock && (
 				<div class="w-40 shrink-0 sm:w-52">
 					{cover ? (
-						<img
+						<CoverImage
 							src={cover}
 							alt={title}
-							referrerpolicy="no-referrer"
-							class="block aspect-2/3 w-full rounded-(--radius-large) bg-(--btn-regular-bg) object-cover shadow-md"
+							preview={true}
+							class="aspect-2/3 w-full rounded-(--radius-large) shadow-md"
 						/>
 					) : (
 						<div class="flex aspect-2/3 w-full items-center justify-center rounded-(--radius-large) bg-linear-to-br from-(--primary)/12 to-(--primary)/28 p-4 text-center font-bold text-75 shadow-sm">

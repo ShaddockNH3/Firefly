@@ -39,7 +39,7 @@ const lastUpdate = Math.max(
 	...sources.map((s) => (s as { lastUpdateTime?: number }).lastUpdateTime ?? 0),
 );
 const sourceUpdated = new Intl.DateTimeFormat("zh-CN", {
-	timeZone: "Asia/Shanghai",
+	timeZone: siteConfig.timezone || "Asia/Shanghai",
 	year: "numeric",
 	month: "2-digit",
 	day: "2-digit",

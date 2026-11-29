@@ -2,13 +2,10 @@
 import { getCollection } from "astro:content";
 import { Icon } from "astro-icon/components";
 import Badge from "@/components/common/Badge.astro";
-import MediaList, {
-	type MediaFilterDef,
-	type MediaListItem,
-} from "@/components/pages/media/MediaList.svelte";
-import PageTabs from "@/components/pages/media/PageTabs.astro";
+import MangaTabs from "@/components/pages/manga/MangaTabs.svelte";
+import type { MediaListItem } from "@/components/pages/media/MediaList.svelte";
 import { siteConfig } from "@/config";
-import { mangaSorts, mangaStatuses } from "@/config/media";
+import enc from "@/data/manga/adult.enc.json";
 import subjectsData from "@/data/manga/subjects.json";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import "@/styles/pages/card-grid.css";
@@ -69,19 +66,12 @@ const items: MediaListItem[] = entries.map((e) => {
 	};
 });
 
-const filters: MediaFilterDef[] = [
-	{ key: "st", label: "状态", order: mangaStatuses },
-	{ key: "tag", label: "标签", minCount: 2 },
-];
-
 const reading = items.filter((i) => i.status === "在看").length;
 ---
 
 <MainGridLayout title="漫画" description="漫画收藏与阅读记录">
 	<div class="card-base px-6 md:px-9 py-6">
-		<PageTabs group="manga" active="general" />
-
-		<div class="mb-6">
+		<div class="mb-4">
 			<div class="page-heading">
 				<div class="page-icon" aria-hidden="true">
 					<Icon name="material-symbols:auto-stories" />
@@ -96,12 +86,8 @@ const reading = items.filter((i) => i.status === "在看").length;
 			</div>
 		</div>
 
-		<MediaList
-			client:load
-			{items}
-			{filters}
-			sorts={mangaSorts}
-			emptyText="还没有收藏的漫画。在 src/content/manga/ 里加一条就会出现在这里。"
-		/>
+		<MangaTabs client:load {items} adultPayload={enc.data}>
+			<Icon name="material-symbols:shield-lock" class="text-7xl text-(--primary)" />
+		</MangaTabs>
 	</div>
 </MainGridLayout>

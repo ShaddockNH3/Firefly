@@ -62,6 +62,8 @@ const filters: MediaFilterDef[] = [
 ];
 
 const studios = new Set(sorted.map((g) => g.developer || "其他")).size;
+const vndbUser = siteConfig.vndb?.userId;
+const vndbBaseUrl = siteConfig.vndb?.vnBaseUrl || "https://vndb.org/";
 ---
 
 <MainGridLayout title="galgame" description="galgame 收藏与评价">
@@ -78,15 +80,17 @@ const studios = new Set(sorted.map((g) => g.developer || "其他")).size;
 					</div>
 					<p>{studios} 家会社</p>
 				</div>
-				<a
-					href="https://vndb.org/u358128"
-					target="_blank"
-					rel="noopener noreferrer"
-					class="ml-auto inline-flex items-center gap-1 text-xs text-50 no-underline transition hover:text-(--primary)"
-				>
-					VNDB
-					<Icon name="fa7-solid:arrow-up-right-from-square" class="text-[0.65rem]" />
-				</a>
+				{vndbUser && (
+					<a
+						href={`${vndbBaseUrl}${vndbUser}`}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="ml-auto inline-flex items-center gap-1 text-xs text-50 no-underline transition hover:text-(--primary)"
+					>
+						VNDB
+						<Icon name="fa7-solid:arrow-up-right-from-square" class="text-[0.65rem]" />
+					</a>
+				)}
 			</div>
 		</div>
 

@@ -76,11 +76,14 @@ export default defineConfig({
 	// 文章目录改名后的旧地址跳转（静态输出会生成 meta refresh 跳转页）
 	// 统一收口到此并直指最终地址，避免多跳链或与 vercel.json 双重维护
 	redirects: {
-		// 单机游戏改为单页 TabNav（hash 定位），旧分游戏 URL 留跳转免得 404
+		// 单机游戏、漫画、碧蓝航线统一改为单页 TabNav（hash 定位），旧子路由留跳转兼容
 		"/games/pvz/": "/games/#pvz",
 		"/games/mc/": "/games/#mc",
 		"/games/kr/": "/games/#kr",
 		"/games/plague/": "/games/#plague",
+		"/manga/adult/": "/manga/#adult",
+		"/azurlane/dex/": "/azurlane/#dex",
+		"/azurlane/skins/": "/azurlane/#skins",
 		// 考研：错题本按标题拆成多篇，旧地址指向第一篇（笔记类不再拆，数学仍是整篇）
 		"/posts/npee/eg-pol/": "/posts/npee/pol/",
 		"/posts/npee/pol-eg/": "/posts/npee/pol/",

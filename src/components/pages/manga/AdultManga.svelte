@@ -1,10 +1,10 @@
 <script lang="ts">
-import { onMount, tick } from "svelte";
-import ClientPagination from "@/components/common/ClientPagination.svelte";
-import Icon from "@/components/common/Icon.svelte";
-import { ALL, countStatuses } from "@/utils/media-utils";
-import MediaCard from "../media/MediaCard.svelte";
-import MediaFilters from "../media/MediaFilters.svelte";
+import { onMount, type Snippet, tick } from "svelte";
+import type { MediaSort } from "@/config/media";
+import MediaList, {
+	type MediaFilterDef,
+	type MediaListItem,
+} from "../media/MediaList.svelte";
 
 type Item = {
 	k: string;
@@ -19,16 +19,16 @@ type Item = {
 
 interface Props {
 	payload: string;
+	children?: Snippet;
 }
 
-const { payload }: Props = $props();
+const { payload, children }: Props = $props();
 
 const CACHE_KEY = "pw:manga-adult";
 const ITERATIONS = 100000;
 const SALT_LEN = 16;
 const IV_LEN = 12;
 const TAG_LEN = 16;
-const ITEMS_PER_PAGE = 24;
 
 let items = $state<Item[]>([]);
 let pwd = $state("");
@@ -37,92 +37,51 @@ let wrong = $state(false);
 let unlocked = $state(false);
 let copied = $state(false);
 
-// crypto.subtle 只在安全上下文（https / localhost）里存在，没有它连解密的门都进不去，
-// 不能跟「密码不对」混成一个提示
+// crypto.subtle 只在安全上下文（https / localhost）里存在
 const canDecrypt = typeof globalThis.crypto?.subtle !== "undefined";
 let insecure = $state(false);
 let secureHref = $state("");
 
-// 筛选：状态 / 标签（Venera 收藏夹）/ 排序，和一般向同一套
-let st = $state(ALL);
-let tag = $state(ALL);
-let sort = $state("recent");
-let currentPage = $state(1);
-
-let hashId = $state("");
+let detailId = $state("");
+let savedScroll = 0;
 
 const isScored = (x: Item) => Number.isFinite(x.sc) || !!x.nt;
 
-const rows = $derived([
-	{
-		key: "st",
-		label: "状态",
-		items: countStatuses(items, ["已评", "未评"] as const, (x) =>
-			isScored(x) ? "已评" : "未评",
-		),
-	},
-	{
-		key: "tag",
-		label: "标签",
-		items: [
-			[ALL, items.length],
-			...[
-				...items.reduce(
-					(m, x) => m.set(x.f || "其他", (m.get(x.f || "其他") ?? 0) + 1),
-					new Map<string, number>(),
-				),
-			].sort((a, b) => b[1] - a[1]),
-		] as [string, number][],
-	},
-	{
-		key: "sort",
-		label: "排序",
-		items: [
-			["最近", undefined],
-			["评分", undefined],
-			["书名", undefined],
-		] as [string, number | undefined][],
-	},
-]);
+const filters: MediaFilterDef[] = [
+	{ key: "st", label: "状态", order: ["已评", "未评"] as const },
+	{ key: "tag", label: "标签", sortByCount: true },
+];
 
-const values = $derived({
-	st,
-	tag,
-	sort: sort === "score" ? "评分" : sort === "title" ? "书名" : "最近",
-});
+const sorts: MediaSort[] = [
+	{ key: "recent", label: "最近" },
+	{ key: "score", label: "评分" },
+	{ key: "title", label: "书名" },
+];
 
-function pick(key: string, value: string) {
-	if (key === "st") st = value;
-	else if (key === "tag") tag = value;
-	else if (key === "sort")
-		sort = value === "评分" ? "score" : value === "书名" ? "title" : "recent";
-	currentPage = 1;
-}
-
-const list = $derived.by(() => {
-	const arr = items.filter(
-		(x) =>
-			(st === ALL || (isScored(x) ? "已评" : "未评") === st) &&
-			(tag === ALL || (x.f || "其他") === tag),
-	);
-	if (sort === "score") {
-		arr.sort((a, b) => (b.sc ?? -1) - (a.sc ?? -1));
-	} else if (sort === "title") {
-		arr.sort((a, b) => a.t.localeCompare(b.t, "zh"));
-	} else {
-		arr.sort(
-			(a, b) =>
-				(b.y || "").localeCompare(a.y || "") || a.t.localeCompare(b.t, "zh"),
-		);
-	}
-	return arr;
-});
-
-const pagedList = $derived(
-	list.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE),
+const listItems = $derived<MediaListItem[]>(
+	items.map((x) => ({
+		id: String(x.k),
+		href: `#adult/${x.k}`,
+		title: x.t,
+		sub: [x.s, x.y].filter(Boolean).join(" · "),
+		cover: x.c,
+		score: x.sc ?? null,
+		status: isScored(x) ? "" : "未评",
+		tags: x.f ? [x.f] : [],
+		facets: {
+			st: isScored(x) ? "已评" : "未评",
+			tag: x.f || "其他",
+		},
+		sort: {
+			recent: x.y || "",
+			score: x.sc ?? null,
+			title: x.t,
+		},
+	})),
 );
 
-const detail = $derived(items.find((x) => String(x.k) === hashId) ?? null);
+const scoredCount = $derived(items.filter(isScored).length);
+const detail = $derived(items.find((x) => String(x.k) === detailId) ?? null);
 
 function b64ToBytes(b64: string) {
 	const bin = atob(b64);
@@ -190,10 +149,6 @@ function onSubmit(e: SubmitEvent) {
 	unlock(p);
 }
 
-// 列表和详情是同一个页面的两个分支，不经过 swup，浏览器不会自动回顶，
-// 所以这里自己记位置：进详情回到顶部，退回列表还原到原来那一屏
-let savedScroll = 0;
-
 function jumpTo(y: number) {
 	const root = document.documentElement;
 	const prev = root.style.scrollBehavior;
@@ -202,48 +157,51 @@ function jumpTo(y: number) {
 	root.style.scrollBehavior = prev;
 }
 
+function parseDetailHash(hash: string): string {
+	const raw = hash.replace(/^#/, "");
+	if (raw.startsWith("adult/")) return decodeURIComponent(raw.slice(6));
+	return "";
+}
+
 function lock() {
 	unlocked = false;
 	items = [];
 	pwd = "";
-	st = ALL;
-	tag = ALL;
-	currentPage = 1;
-	hashId = "";
-	location.hash = "";
+	detailId = "";
+	history.replaceState(null, "", "#adult");
 	sessionStorage.removeItem(CACHE_KEY);
 	jumpTo(0);
 }
 
 function syncHash() {
-	const next = location.hash.replace(/^#/, "");
-	if (hashId && !next) {
-		hashId = "";
+	const next = parseDetailHash(location.hash);
+	if (detailId && !next) {
+		detailId = "";
 		const y = savedScroll;
 		tick().then(() => jumpTo(y));
 		return;
 	}
-	if (next && next !== hashId) {
-		hashId = next;
+	if (next && next !== detailId) {
+		detailId = next;
 		tick().then(() => jumpTo(0));
 		return;
 	}
-	hashId = next;
+	detailId = next;
 }
 
 async function openDetail(k: string) {
 	savedScroll = window.scrollY;
 	copied = false;
-	hashId = k;
-	location.hash = k;
+	detailId = k;
+	location.hash = `adult/${encodeURIComponent(k)}`;
 	await tick();
 	jumpTo(0);
 }
 
 async function closeDetail() {
 	const y = savedScroll;
-	hashId = "";
-	location.hash = "";
+	detailId = "";
+	location.hash = "adult";
 	await tick();
 	jumpTo(y);
 }
@@ -262,7 +220,7 @@ onMount(() => {
 	syncHash();
 	window.addEventListener("hashchange", syncHash);
 	if (!canDecrypt && location.protocol === "http:") {
-		secureHref = `https://${location.host}${location.pathname}`;
+		secureHref = `https://${location.host}${location.pathname}#adult`;
 	}
 	const cached = sessionStorage.getItem(CACHE_KEY);
 	if (cached) unlock(cached);
@@ -271,54 +229,43 @@ onMount(() => {
 </script>
 
 {#if !unlocked}
-	<div class="mb-6">
-		<div class="page-heading">
-			<div class="page-icon" aria-hidden="true">
-				<Icon icon="material-symbols:lock-outline" />
-			</div>
-			<div>
-				<h2>成人向</h2>
-				<p>整页加密 · 密码解锁后显示</p>
-			</div>
-		</div>
-	</div>
-
-	<div class="mx-auto max-w-100 py-8 text-center">
-		<div class="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-(--primary)/12 text-(--primary)">
-			<Icon icon="material-symbols:shield-lock" class="text-4xl" />
-		</div>
-		<h3 class="m-0 mb-2 text-lg font-bold text-90">本页受密码保护</h3>
-		<p class="m-0 mb-5 text-sm leading-relaxed text-50">
-			清单在构建时已加密，没有密码时页面里只有一段密文。<br />未满 18 岁请勿继续。
-		</p>
-		<form class="flex flex-col gap-2" onsubmit={onSubmit}>
-			<input
-				type="password"
-				autocomplete="off"
-				placeholder="输入密码"
-				bind:value={pwd}
-				disabled={busy}
-				class="w-full rounded-lg border border-black/8 bg-black/5 px-3 py-2 text-sm text-90 placeholder-black/30 outline-hidden transition focus:border-(--primary) dark:border-white/8 dark:bg-white/10 dark:placeholder-white/30"
-			/>
-			<button
-				type="submit"
-				disabled={busy}
-				class="w-full rounded-lg bg-(--primary) py-2 text-sm font-medium text-white transition-all hover:opacity-85 active:scale-[0.98] disabled:opacity-60 dark:text-black/70"
-			>
-				{busy ? "解密中…" : "解锁"}
-			</button>
-		</form>
-		{#if insecure}
-			<p class="m-0 mt-3 text-xs text-red-500 dark:text-red-400">
-				当前不是 https，浏览器不提供解密接口。
-				{#if secureHref}<a class="underline" href={secureHref}>换成 https 再试</a>{/if}
+	<!-- 对齐官方 EncryptedContent.astro 的锁屏结构，图标由外层 Astro slot 注入 -->
+	<div class="flex justify-center px-4 py-12">
+		<div class="flex w-full max-w-100 flex-col items-center gap-3 text-center">
+			{@render children?.()}
+			<h3 class="m-0 text-lg font-bold text-black/80 dark:text-white/80">本栏受密码保护</h3>
+			<p class="m-0 text-sm leading-relaxed text-black/40 dark:text-white/40">
+				清单在构建时已加密，没有密码时页面里只有一段密文。<br />未满 18 岁请勿继续。
 			</p>
-		{:else if wrong}
-			<p class="m-0 mt-3 text-xs text-red-500 dark:text-red-400">密码不对</p>
-		{/if}
-		<p class="m-0 mt-4 text-xs text-30">
-			密码只存在本地 sessionStorage，关掉标签页就没了
-		</p>
+			<form class="mt-2 w-full space-y-2" onsubmit={onSubmit}>
+				<input
+					type="password"
+					autocomplete="off"
+					placeholder="输入密码"
+					bind:value={pwd}
+					disabled={busy}
+					class="w-full rounded-lg border border-black/8 bg-black/5 px-3 py-2 text-sm text-black/80 placeholder-black/25 outline-hidden transition focus:border-(--primary) dark:border-white/8 dark:bg-white/10 dark:text-white/80 dark:placeholder-white/25"
+				/>
+				<button
+					type="submit"
+					disabled={busy}
+					class="w-full rounded-lg bg-(--primary) py-2 text-sm font-medium text-white transition-all hover:opacity-85 active:scale-[0.98] disabled:opacity-60 dark:text-black/70"
+				>
+					{busy ? "解密中…" : "解锁"}
+				</button>
+			</form>
+			{#if insecure}
+				<p class="m-0 text-xs text-red-500 dark:text-red-400">
+					当前不是 https，浏览器不提供解密接口。
+					{#if secureHref}<a class="underline" href={secureHref}>换成 https 再试</a>{/if}
+				</p>
+			{:else if wrong}
+				<p class="m-0 text-xs text-red-500 dark:text-red-400">密码不对</p>
+			{/if}
+			<p class="m-0 mt-1 text-xs text-30">
+				密码仅保存在当前标签页 sessionStorage，关闭即清除
+			</p>
+		</div>
 	</div>
 {:else if detail}
 	<button
@@ -326,8 +273,8 @@ onMount(() => {
 		onclick={closeDetail}
 		class="mb-4 inline-flex cursor-pointer items-center gap-1.5 border-0 bg-transparent p-0 text-sm text-(--primary) hover:underline"
 	>
-		<Icon icon="material-symbols:arrow-back" class="text-base" />
-		漫画
+		<span aria-hidden="true">←</span>
+		返回列表
 	</button>
 
 	<div class="flex flex-col gap-6 sm:flex-row sm:items-start">
@@ -401,58 +348,24 @@ onMount(() => {
 		{/if}
 	</div>
 {:else}
-	<div class="mb-6">
-		<div class="page-heading">
-			<div class="page-icon" aria-hidden="true">
-				<Icon icon="material-symbols:auto-stories" />
-			</div>
-			<div>
-				<div class="flex flex-wrap items-center gap-2.5">
-					<h2>成人向</h2>
-					<span class="inline-flex items-center rounded-full bg-(--primary)/12 px-2.5 py-0.5 text-xs font-semibold text-(--primary) tabular-nums">
-						{items.length} 部
-					</span>
-				</div>
-				<p>已评 {items.filter(isScored).length} 部</p>
-			</div>
-			<button
-				type="button"
-				class="ml-auto cursor-pointer rounded-lg border border-(--line-divider) bg-transparent px-3 py-1 text-xs text-50 transition hover:border-(--primary) hover:text-(--primary)"
-				onclick={lock}
-			>
-				上锁
-			</button>
-		</div>
+	<div class="mb-4 flex flex-wrap items-center gap-2.5 text-xs text-50 tabular-nums">
+		<span>共 {items.length} 部 · 已评 {scoredCount} 部</span>
+		<button
+			type="button"
+			class="ml-auto cursor-pointer rounded-lg border border-(--line-divider) bg-transparent px-3 py-1 text-xs text-50 transition hover:border-(--primary) hover:text-(--primary)"
+			onclick={lock}
+		>
+			上锁
+		</button>
 	</div>
 
-	<MediaFilters {rows} {values} onpick={pick} />
-
-	{#if pagedList.length > 0}
-		<div class="card-grid" style="--card-grid-min-width: 155px">
-			{#each pagedList as x (x.k)}
-				<MediaCard
-					href={`#${x.k}`}
-					title={x.t}
-					sub={[x.s, x.y].filter(Boolean).join(" · ")}
-					cover={x.c}
-					score={x.sc ?? null}
-					status={isScored(x) ? "" : "未评"}
-					tags={x.f ? [x.f] : []}
-					onclick={(e) => {
-						e.preventDefault();
-						openDetail(String(x.k));
-					}}
-				/>
-			{/each}
-		</div>
-
-		<ClientPagination
-			totalItems={list.length}
-			itemsPerPage={ITEMS_PER_PAGE}
-			{currentPage}
-			onPageChange={(p) => (currentPage = p)}
-		/>
-	{:else}
-		<p class="py-10 text-center text-sm text-50">没有符合条件的作品。</p>
-	{/if}
+	<MediaList
+		items={listItems}
+		{filters}
+		{sorts}
+		onItemClick={(it, e) => {
+			e.preventDefault();
+			openDetail(it.id);
+		}}
+	/>
 {/if}

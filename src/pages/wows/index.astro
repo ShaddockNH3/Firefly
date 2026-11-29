@@ -1,6 +1,7 @@
 ---
-import { Icon } from "astro-icon/components";
-import Badge from "@/components/common/Badge.astro";
+import GameProfileHeader, {
+	type ProfileKpiItem,
+} from "@/components/pages/games/GameProfileHeader.astro";
 import WowsShips from "@/components/pages/wows/WowsShips.svelte";
 import { siteConfig } from "@/config";
 import meta from "@/data/wows/meta.json";
@@ -21,37 +22,23 @@ const day = (sec: number) => new Date(sec * 1000).toISOString().slice(0, 10);
 const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
 const num = (v: number) => v.toLocaleString("en-US");
 
-const kpis = [
-	{
-		icon: "material-symbols:swords",
-		label: "场次",
-		value: num(p.battles),
-		unit: "",
-	},
-	{
-		icon: "material-symbols:percent",
-		label: "胜率",
-		value: pct(p.winrate),
-		unit: "",
-	},
+const kpis: ProfileKpiItem[] = [
+	{ icon: "material-symbols:swords", label: "场次", value: num(p.battles) },
+	{ icon: "material-symbols:percent", label: "胜率", value: pct(p.winrate) },
 	{
 		icon: "material-symbols:destruction",
 		label: "场均伤害",
 		value: num(p.avgDamage),
-		unit: "",
 	},
 	{
 		icon: "material-symbols:local-fire-department",
 		label: "最高伤害",
 		value: num(p.maxDamage),
-		unit: "",
 	},
-	// 卡片窄，PR 的分档文字塞不进一行，只留数字
 	{
 		icon: "material-symbols:military-tech",
 		label: "PR",
 		value: overall ? num(overall.pr) : "—",
-		unit: "",
 		hi: true,
 	},
 ];
@@ -59,54 +46,18 @@ const kpis = [
 
 <MainGridLayout title="舰长档案" description={`${profile.nickname} 的战舰世界战绩，${profile.realmLabel}`}>
 	<div class="card-base px-6 md:px-9 py-6">
-		<!-- 档案头 -->
-		<div class="flex flex-wrap items-center gap-4 sm:gap-6">
-			<div class="flex h-18 w-18 shrink-0 items-center justify-center rounded-full bg-(--btn-regular-bg) text-(--primary) sm:h-20 sm:w-20">
-				<Icon name="material-symbols:anchor" class="text-[2rem]" />
-			</div>
-			<div class="min-w-0 flex-1">
-				<div class="flex flex-wrap items-center gap-2">
-					<span class="text-xl font-bold text-90">{profile.nickname}</span>
-					<Badge>{profile.realmLabel}</Badge>
-				</div>
-				<div class="mt-1 flex flex-wrap items-center gap-3 text-xs text-50">
-					<span class="inline-flex items-center gap-1">
-						<Icon name="material-symbols:calendar-month" class="text-sm opacity-70" />
-						{day(profile.createdAt)} 入坑
-					</span>
-					<span class="inline-flex items-center gap-1">
-						<Icon name="material-symbols:workspace-premium" class="text-sm opacity-70" />
-						舰长等级 {profile.levelingTier}
-					</span>
-					<span class="inline-flex items-center gap-1">
-						<Icon name="material-symbols:sailing" class="text-sm opacity-70" />
-						{ships.length} 艘出战
-					</span>
-				</div>
-			</div>
-			<span class="ml-auto inline-flex items-center gap-1 text-xs text-50">
-				<Icon name="material-symbols:schedule" class="text-sm" />
-				更新于 {meta.generatedAt.slice(0, 10)}
-			</span>
-		</div>
-
-		<!-- 指标 -->
-		<div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-			{kpis.map((k) => (
-				<div class="rounded-xl border border-(--line-divider) bg-(--card-bg) px-4 py-3">
-					<div class="flex items-center gap-1.5 text-xs text-50">
-						<Icon name={k.icon} class="text-sm opacity-65" />
-						{k.label}
-					</div>
-					<div class="mt-1 flex items-baseline gap-1">
-						<span class:list={["text-xl font-bold leading-tight tabular-nums", k.hi ? "text-(--primary)" : "text-90"]}>
-							{k.value}
-						</span>
-						{k.unit && <span class="text-xs text-50">{k.unit}</span>}
-					</div>
-				</div>
-			))}
-		</div>
+		<GameProfileHeader
+			icon="material-symbols:anchor"
+			name={profile.nickname}
+			badge={profile.realmLabel}
+			metas={[
+				{ icon: "material-symbols:calendar-month", text: `${day(profile.createdAt)} 入坑` },
+				{ icon: "material-symbols:workspace-premium", text: `舰长等级 ${profile.levelingTier}` },
+				{ icon: "material-symbols:sailing", text: `${ships.length} 艘出战` },
+			]}
+			updated={meta.generatedAt.slice(0, 10)}
+			kpis={kpis}
+		/>
 
 		<WowsShips client:load {ships} />
 	</div>
