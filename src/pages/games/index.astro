@@ -4,8 +4,7 @@ import { Icon } from "astro-icon/components";
 import Badge from "@/components/common/Badge.astro";
 import GamesTabs from "@/components/pages/games/GamesTabs.svelte";
 import type { MediaListItem } from "@/components/pages/media/MediaList.svelte";
-import { siteConfig } from "@/config";
-import { games, isGameKey } from "@/config/games";
+import { gamesConfig, isGameKey, siteConfig } from "@/config";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import "@/styles/pages/card-grid.css";
 import "@/styles/pages/common.css";
@@ -17,13 +16,13 @@ if (!siteConfig.pages.games) {
 const entries = (await getCollection("games")).filter((e) => !e.data.draft);
 
 const grouped = new Map<string, MediaListItem[]>();
-for (const g of games) grouped.set(g.key, []);
+for (const g of gamesConfig) grouped.set(g.key, []);
 
 for (const e of entries) {
 	const [dir, ...rest] = e.id.split("/");
 	if (!isGameKey(dir)) {
 		throw new Error(
-			`[games] ${e.id} 所在目录 ${dir} 没在 src/config/games.ts 里登记`,
+			`[games] ${e.id} 所在目录 ${dir} 没在 src/config/gamesConfig.ts 里登记`,
 		);
 	}
 	const slug = rest.join("/");
@@ -53,7 +52,7 @@ for (const e of entries) {
 	});
 }
 
-const groups = [...games]
+const groups = [...gamesConfig]
 	.sort((a, b) => a.order - b.order)
 	.map((g) => ({
 		id: g.key,

@@ -1,6 +1,6 @@
 <script lang="ts">
 import { onMount, type Snippet, tick } from "svelte";
-import type { MediaSort } from "@/config/media";
+import type { MediaSort } from "@/config";
 import MediaList, {
 	type MediaFilterDef,
 	type MediaListItem,

@@ -24,7 +24,9 @@ export type {
 export type { FontSelectionConfig } from "./fontConfig";
 export type { FriendLink, FriendsPageConfig } from "./friendsConfig";
 export type { GalleryAlbum, GalleryConfig } from "./galleryConfig";
+export type { GameMeta } from "./gamesConfig";
 export type { LicenseConfig } from "./licenseConfig";
+export type { MediaSort } from "./mediaConfig";
 export type { MermaidConfig } from "./mermaidConfig";
 export type { MusicPlayerConfig } from "./musicConfig";
 export type {
@@ -57,6 +59,7 @@ export type {
 	SponsorItem,
 	SponsorMethod,
 } from "./sponsorConfig";
+export type { TopicConfig, TopicPageKey } from "./topicsConfig";
 
 // 响应式图像布局类型
 export type ResponsiveImageLayout = "constrained" | "full-width" | "none";

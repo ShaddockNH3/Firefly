@@ -2,7 +2,7 @@
 // 通用媒体列表：复用官方 FilterControls、.card-grid 与 ClientPagination
 import type { Snippet } from "svelte";
 import ClientPagination from "@/components/common/ClientPagination.svelte";
-import type { MediaSort } from "@/config/media";
+import type { MediaSort } from "@/config";
 import { ALL, countStatuses } from "@/utils/media-utils";
 import MediaCard from "./MediaCard.svelte";
 import MediaFilters from "./MediaFilters.svelte";

@@ -1,11 +1,10 @@
 ---
 import TopicIndex from "@/components/pages/topic/TopicIndex.astro";
-import { siteConfig } from "@/config";
-import { type TopicConfig, topics } from "@/config/topics";
+import { siteConfig, type TopicConfig, topicsConfig } from "@/config";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
 
 export function getStaticPaths() {
-	return topics
+	return topicsConfig
 		.filter((topic) => siteConfig.pages[topic.pageKey])
 		.map((topic) => ({
 			params: { topic: topic.slug },

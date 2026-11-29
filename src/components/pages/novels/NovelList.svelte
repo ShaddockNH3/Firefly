@@ -1,7 +1,7 @@
 <script lang="ts">
 import { onMount } from "svelte";
 import TabNav from "@/components/common/TabNav.svelte";
-import { novelSorts, novelStatuses } from "@/config/media";
+import { novelSorts, novelStatuses } from "@/config";
 import MediaList, {
 	type MediaFilterDef,
 	type MediaListItem,

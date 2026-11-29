@@ -3,8 +3,7 @@ import { getCollection, render } from "astro:content";
 import MediaDetail, {
 	type DetailRow,
 } from "@/components/pages/media/MediaDetail.astro";
-import { siteConfig } from "@/config";
-import { gameListHref, gameMeta, isGameKey } from "@/config/games";
+import { gameListHref, gameMeta, isGameKey, siteConfig } from "@/config";
 
 export async function getStaticPaths() {
 	if (!siteConfig.pages.games) return [];
@@ -13,7 +12,7 @@ export async function getStaticPaths() {
 		const [game, ...rest] = entry.id.split("/");
 		if (!isGameKey(game)) {
 			throw new Error(
-				`[games] ${entry.id} 所在目录 ${game} 没在 src/config/games.ts 里登记`,
+				`[games] ${entry.id} 所在目录 ${game} 没在 src/config/gamesConfig.ts 里登记`,
 			);
 		}
 		return {
