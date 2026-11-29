@@ -1,6 +1,6 @@
 ---
 title: DS 王道选择题 1 刷（补）
-published: 2026-10-01
+published: 2026-03-07
 description: "考研冲刺前的总结 —— 错题本（408） · DS 王道选择题 1 刷（补）"
 image: /covers/npee-wq408.webp
 category: 考研

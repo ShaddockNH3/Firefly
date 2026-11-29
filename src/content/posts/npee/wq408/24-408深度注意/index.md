@@ -5,7 +5,7 @@ description: "考研冲刺前的总结 —— 错题本（408） · 408 深度�
 image: /covers/npee-wq408.webp
 category: 考研
 series: NPEE
-seriesOrder: 8.2
+seriesOrder: 8.24
 tags:
   - 总结
 track: "错题本"
@@ -22,3 +22,11 @@ draft: false
 5. 算法定点突破，2020 真题最优解（以及更多的东西）
 6. 中断的全过程
 7. LRU 算法的计算
+
+## 408 最后几天看的东西
+
+1. 乘除法电路
+2. 红黑树
+3. 并查集代码
+4. 海明码的具体形式
+5. RTO
