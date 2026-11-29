@@ -1,0 +1,34 @@
+---
+import "@/styles/site-overrides.css";
+---
+
+<script is:inline>
+	// 窄屏时首页横幅打字机只保留中文副标题，避免英文长句折行溢出。
+	// 内联脚本在模块脚本 TypewriterText 初始化前同步改写 data-text，保持 BannerHomeTextOverlay 零改动。
+	(function () {
+		function filterMobileTypewriter() {
+			if (!window.matchMedia("(max-width: 768px)").matches) return;
+			var tw = document.querySelector("#banner-subtitle .typewriter");
+			if (!tw || tw.dataset.mobileFiltered === "1") return;
+			tw.dataset.mobileFiltered = "1";
+			try {
+				var list = JSON.parse(tw.dataset.text || "[]");
+				if (Array.isArray(list)) {
+					var cn = list.filter(function (s) {
+						return /[\u4e00-\u9fa5]/.test(s);
+					});
+					if (cn.length > 0) tw.dataset.text = JSON.stringify(cn);
+				}
+			} catch (_e) {
+				/* 非 JSON 数组则原样保留 */
+			}
+		}
+
+		filterMobileTypewriter();
+		if (!window.__siteMobileTypewriterInit) {
+			window.__siteMobileTypewriterInit = true;
+			document.addEventListener("swup:contentReplaced", filterMobileTypewriter);
+			document.addEventListener("swup:content:replace", filterMobileTypewriter);
+		}
+	})();
+</script>

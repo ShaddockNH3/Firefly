@@ -1,0 +1,27 @@
+/* 站点级轻量样式覆盖：承接顶栏多分组与移动端菜单展开高度，保持上游布局组件源码 0 改动 */
+
+#navbar .col-start-2 {
+	min-width: 0;
+}
+
+#navbar .col-start-2 > * {
+	flex-shrink: 0;
+}
+
+#navbar .dropdown-container > .dropdown-trigger {
+	padding-inline: 0.75rem 1.75rem;
+}
+
+#navbar .dropdown-container > a.btn-plain {
+	padding-inline: 0.75rem;
+}
+
+#navbar .dropdown-container > .dropdown-trigger > div,
+#navbar .dropdown-container > a.btn-plain > div {
+	white-space: nowrap;
+}
+
+/* 移动端折叠子菜单：ACG 子项较多，避免上游默认 60vh 截断底部菜单项 */
+#nav-menu-panel .mobile-dropdown[data-expanded="true"] .mobile-submenu {
+	max-height: 200vh;
+}

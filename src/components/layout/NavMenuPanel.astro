@@ -101,8 +101,7 @@ const navTitle = siteConfig.navbar.title || siteConfig.title;
         gap: 4px;
     }
     .mobile-dropdown[data-expanded="true"] .mobile-submenu {
-        /* 原来写 60vh，子项一多就被裁，最后几项永远滚不到；放到 200vh 等于不设限 */
-        max-height: 200vh;
+        max-height: 60vh;
         margin-top: 4px; /* 触发器与子项之间留距 */
     }
 
