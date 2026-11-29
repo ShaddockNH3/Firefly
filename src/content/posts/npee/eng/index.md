@@ -444,6 +444,58 @@ In one series of studies, researchers instructed Chicago-area commuters using pu
 
 ## 英语作文
 
+### 自己写的+AI 精修
+
+#### 2014 小作文
+
+Dear John,
+
+I hope this email finds you well. Next Friday, I will study abroad and share the apartment with you. I am writing to tell you about my living habits and ask for some advice.
+
+I usually wake up at 7 a.m. and go to bed at 11 p.m. I enjoy staying alone, so I hardly make any noise. More importantly, I take a shower twice a day.
+
+Regarding life there, I need your suggestions. Although I am good at cooking, I may have little time for it. So on weekdays, where can I have breakfast? Besides, how can I get to school? Since your apartment is about 5 kilometers away from the campus, are there any buses nearby?
+
+I look forward to your reply soon.
+
+Yours sincerely,
+
+Li Ming
+
+#### 2014 大作文
+
+The chart tracks the urban and rural population in China from 1990 to 2010. The population of cities moved from 300 to 666 million, while that of the countryside dropped from 834 to 674 million. The share of the urban population rose from 26.5% to 49.7%—23.2 points, which is no accident.
+
+Three forces explain it. The first is national. With the reform and opening-up, transportation developed rapidly, and it became much more convenient to travel to cities. The second is commercial. Cities offered more vibrant markets and job opportunities than rural areas, where people could buy cheaper and more durable goods than in the countryside. The third is personal. More and more young people went to cities to achieve their goals. They had their own dreams and wanted to realize their value, as there were more opportunities in cities.
+
+The trend will not slow down by itself. For young people, the useful move is to seize these urban opportunities and contribute to city development. That is how a curve becomes a life.
+
+#### 2016 小作文
+
+Dear Jack,
+
+I hope this email finds you well. I am writing to thank you for your warm congratulations and share some advice on translation with you.
+
+To be honest, I wouldn't have won without your support. When I felt tired during preparation, you always made coffee for me and accompanied me. Your encouragement gave me the strength to win the contest.
+
+For translation, translating a paragraph a day beats reading a book quickly. So start small by reading a sentence alongside its translation. Next, you can recite your own translation to spot any awkward expressions. One month later, you will make great progress.
+
+Hope these tips are helpful to you!
+
+Yours sincerely,
+
+Li Ming
+
+#### 2016 大作文
+
+The chart shows the reasons why college students travel. Releasing pressure accounts for 33% and viewing scenery takes up 37%, which together make up the majority of the total. The remaining 30% is shared by other purposes such as making friends and cultivating independence.
+
+Three forces explain it. The first is location. College students always stay on campus for several months, so they have few opportunities to enjoy scenery outside school. The second is pressure. The major task of college students is study, and no one can always get high grades. Facing expectations from teachers and parents, they bear lots of pressure. The third is developing other hobbies. College students need social interaction, so they want to make friends, improve the ability to solve problems by themselves, and learn more things.
+
+The trend will not slow down by itself. For college students, the useful move is to balance study and relaxation. That is how a trip enriches a life.
+
+我自己写的时候写成高中生了，所以调档掉了特别多。
+
 ### 一、上手
 
 #### 1.1 考场五步
