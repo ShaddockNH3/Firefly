@@ -211,7 +211,10 @@ const projectsCollection: ContentCollection<ProjectData> = defineCollection({
 });
 
 const galgameCollection: ContentCollection<GalgameData> = defineCollection({
-	loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/galgame" }),
+	loader: glob({
+		pattern: ["**/*.{md,mdx}", "!**/_*.{md,mdx}"],
+		base: "./src/content/galgame",
+	}),
 	schema: z.object({
 		title: z.string(),
 		cn: z.string().optional().default(""),
@@ -233,8 +236,11 @@ const galgameCollection: ContentCollection<GalgameData> = defineCollection({
 
 const gamesCollection: ContentCollection<GameData> = defineCollection({
 	// 一条 = 一个版本。目录名（pvz / mc / kr / plague）就是 tab 的 key，
-	// 必须在 src/config/games.ts 里登记，否则构建时报错
-	loader: glob({ pattern: "**/*.md", base: "./src/content/games" }),
+	// 必须在 src/config/gamesConfig.ts 里登记，否则构建时报错
+	loader: glob({
+		pattern: ["**/*.md", "!**/_*.md"],
+		base: "./src/content/games",
+	}),
 	schema: z.object({
 		title: z.string(),
 		// 原版 / 改版 / 整合包，自由写，页面按出现过的值汇总成筛选项
@@ -257,7 +263,10 @@ const gamesCollection: ContentCollection<GameData> = defineCollection({
 const mangaCollection: ContentCollection<MangaData> = defineCollection({
 	// 和番剧分工一样：我的记录手写在这里，条目信息（封面/简介/卷数/评分）由
 	// scripts/fetch-bangumi.mjs --collection manga 抓
-	loader: glob({ pattern: "**/*.md", base: "./src/content/manga" }),
+	loader: glob({
+		pattern: ["**/*.md", "!**/_*.md"],
+		base: "./src/content/manga",
+	}),
 	schema: z.object({
 		// 番组计划条目 ID，空则用文件名
 		bgm: z.number().optional().default(0),
@@ -277,7 +286,10 @@ const mangaCollection: ContentCollection<MangaData> = defineCollection({
 });
 
 const novelsCollection: ContentCollection<NovelData> = defineCollection({
-	loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/novels" }),
+	loader: glob({
+		pattern: ["**/*.{md,mdx}", "!**/_*.{md,mdx}"],
+		base: "./src/content/novels",
+	}),
 	schema: z.object({
 		title: z.string(),
 		author: z.string().optional().default(""),
@@ -303,7 +315,10 @@ const novelsCollection: ContentCollection<NovelData> = defineCollection({
 
 const animeCollection: ContentCollection<AnimeData> = defineCollection({
 	// 我的记录手写在这里，条目信息（封面/简介/集数/评分）由 scripts/fetch-bangumi.mjs 抓
-	loader: glob({ pattern: "**/*.md", base: "./src/content/anime" }),
+	loader: glob({
+		pattern: ["**/*.md", "!**/_*.md"],
+		base: "./src/content/anime",
+	}),
 	schema: z.object({
 		// 番组计划条目 ID，空则用文件名
 		bgm: z.number().optional().default(0),

@@ -16,6 +16,7 @@
       "!**/dist/**/*",
       "!**/node_modules/**/*",
       "!**/src/data/**",
+      "!**/scripts/.cache/**",
       "!**/src/constants/icons-data.json",
       "!**/src/constants/lqips.json"
     ]

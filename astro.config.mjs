@@ -74,7 +74,7 @@ export default defineConfig({
 	trailingSlash: "always",
 
 	// 文章目录改名后的旧地址跳转（静态输出会生成 meta refresh 跳转页）
-	// 目录名改了 URL 就跟着变，这些是改动前已经对外存在的地址
+	// 统一收口到此并直指最终地址，避免多跳链或与 vercel.json 双重维护
 	redirects: {
 		// 单机游戏改为单页 TabNav（hash 定位），旧分游戏 URL 留跳转免得 404
 		"/games/pvz/": "/games/#pvz",
@@ -82,8 +82,10 @@ export default defineConfig({
 		"/games/kr/": "/games/#kr",
 		"/games/plague/": "/games/#plague",
 		// 考研：错题本按标题拆成多篇，旧地址指向第一篇（笔记类不再拆，数学仍是整篇）
+		"/posts/npee/eg-pol/": "/posts/npee/pol/",
 		"/posts/npee/pol-eg/": "/posts/npee/pol/",
 		"/posts/npee/wqmath/": "/posts/npee/wqmath/01-前言/",
+		// 早期目录改名
 		"/posts/alas/android-host/": "/posts/toss/pi5-android/",
 		"/posts/alas/debian-waydroid/": "/posts/toss/pi5-debian/",
 		"/posts/ai/learning-path-2025/": "/posts/ai/path-2025/",
@@ -92,7 +94,19 @@ export default defineConfig({
 		"/posts/fzu/2023-vehicle-to-cs/": "/posts/fzu/vehicle-cs/",
 		"/posts/fzu/fzu-csback/": "/posts/fzu/cs-guide/",
 		"/posts/fzu/open-source-rant/": "/posts/fzu/oss-rant/",
-		"/posts/npee/eg-pol/": "/posts/npee/pol-eg/",
+		"/posts/transfer-major/2023-vehicle-to-cs/": "/posts/fzu/vehicle-cs/",
+		"/posts/transfer-major/overview/": "/posts/fzu/overview/",
+		"/posts/transfer-major/open-source-rant/": "/posts/fzu/oss-rant/",
+		// 最早期 post-1 ~ post-9 直指最终地址
+		"/posts/post-1/": "/posts/fzu/vehicle-cs/",
+		"/posts/post-2/": "/posts/fzu/overview/",
+		"/posts/post-3/": "/posts/ai/path-2025/",
+		"/posts/post-4/": "/posts/toss/pi5-debian/",
+		"/posts/post-5/": "/posts/ai/mcm-2025/",
+		"/posts/post-6/": "/posts/fzu/oss-rant/",
+		"/posts/post-7/": "/posts/ai/use-ai/",
+		"/posts/post-8/": "/posts/toss/pi5-android/",
+		"/posts/post-9/": "/posts/ai/think-2026/",
 	},
 
 	// 字体配置 - 只加载实际使用的字体，跳过未引用的以加快构建

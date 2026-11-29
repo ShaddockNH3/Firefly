@@ -61,7 +61,9 @@ async function main() {
 		`${JSON.stringify({ source: SOURCE, fetchedAt: new Date().toISOString(), ships: slim }, null, "\t")}\n`,
 	);
 
-	console.log(`✓ 完成：${slim.length} 艘船的基准已写入 src/data/baselines.json`);
+	console.log(
+		`✓ 完成：${slim.length} 艘船的基准已写入 src/data/wows/baselines.json`,
+	);
 }
 
 main().catch((e) => {

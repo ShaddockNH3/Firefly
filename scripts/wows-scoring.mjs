@@ -22,10 +22,16 @@
 
 import { readFileSync } from "node:fs";
 
-const raw = JSON.parse(readFileSync(new URL("../src/data/baselines.json", import.meta.url), "utf8"));
+const raw = JSON.parse(
+	readFileSync(
+		new URL("../src/data/wows/baselines.json", import.meta.url),
+		"utf8",
+	),
+);
 
 /** 去掉「(金)」「(黑)」这类后缀，便于和国服船名对上 */
-const stripSuffix = (name) => name.replace(/\s*[（(][^）)]*[）)]\s*$/, "").trim();
+const stripSuffix = (name) =>
+	name.replace(/\s*[（(][^）)]*[）)]\s*$/, "").trim();
 
 const byName = new Map();
 const byTypeTier = new Map();
@@ -59,8 +65,11 @@ for (const [key, list] of byTypeTier) {
 
 /** 找这艘船的全服基准：先按船名，再按「同舰种同等级」的平均值 */
 export function findBaseline(ship) {
-	const candidates = byName.get(ship.name) ?? byName.get(stripSuffix(ship.name)) ?? [];
-	const exact = candidates.find((c) => c.tier === ship.tier && c.type === ship.type);
+	const candidates =
+		byName.get(ship.name) ?? byName.get(stripSuffix(ship.name)) ?? [];
+	const exact = candidates.find(
+		(c) => c.tier === ship.tier && c.type === ship.type,
+	);
 	if (exact) return exact;
 	if (candidates.length === 1) return candidates[0];
 	return fallback.get(`${ship.type}:${ship.tier}`) ?? null;
@@ -113,7 +122,8 @@ export function scoreShip(ship) {
 		wins: ship.battles * baseline.wr,
 	};
 	const result = calcPr(actual, expected);
-	if (!result) return { pr: null, tier: null, label: null, baseline, parts: null };
+	if (!result)
+		return { pr: null, tier: null, label: null, baseline, parts: null };
 
 	const tier = prTier(result.pr);
 	return {
@@ -167,5 +177,9 @@ export function scoreAccount(ships) {
 }
 
 export function baselineMeta() {
-	return { source: raw.source, fetchedAt: raw.fetchedAt, ships: raw.ships.length };
+	return {
+		source: raw.source,
+		fetchedAt: raw.fetchedAt,
+		ships: raw.ships.length,
+	};
 }

@@ -4,9 +4,9 @@
 
 用法（必须在 WorkBuddy 会话里跑，见 docs/tencent-doc-sync.md）：
 
-    python3 src/content/posts/fzu/sync-tencent-doc.py              # 只预览差异，不落盘
-    python3 src/content/posts/fzu/sync-tencent-doc.py --write      # 写入 index.md
-    python3 src/content/posts/fzu/sync-tencent-doc.py --write --fetch-new   # 顺便把新图下进 assets/
+    python3 scripts/sync-tencent-doc.py              # 只预览差异，不落盘
+    python3 scripts/sync-tencent-doc.py --write      # 写入 index.md
+    python3 scripts/sync-tencent-doc.py --write --fetch-new   # 顺便把新图下进 assets/
 
 默认行为：
   - 保留本地 index.md 顶部的 frontmatter（title / tags / published 这些只活在博客里）

@@ -42,11 +42,18 @@ const OFFICIAL_ROOM = {
 	cn: "https://developers.wggames.cn/",
 };
 const VORTEX_HOST = { cn: "vortex.wowsgame.cn" };
-const REALM_LABEL = { asia: "亚服", eu: "欧服", na: "美服", ru: "俄服", cn: "国服" };
+const REALM_LABEL = {
+	asia: "亚服",
+	eu: "欧服",
+	na: "美服",
+	ru: "俄服",
+	cn: "国服",
+};
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const num = (v) => (typeof v === "number" && Number.isFinite(v) ? v : 0);
-const ratio = (a, b, digits = 4) => (b > 0 ? Number((a / b).toFixed(digits)) : 0);
+const ratio = (a, b, digits = 4) =>
+	b > 0 ? Number((a / b).toFixed(digits)) : 0;
 
 /* ------------------------------------------------------------------ */
 /* 配置                                                                */
@@ -55,12 +62,17 @@ const ratio = (a, b, digits = 4) => (b > 0 ? Number((a / b).toFixed(digits)) : 0
 async function loadConfig() {
 	let file = {};
 	try {
-		file = JSON.parse(await readFile(path.join(ROOT, "scripts", "wows.config.json"), "utf8"));
+		file = JSON.parse(
+			await readFile(path.join(ROOT, "scripts", "wows.config.json"), "utf8"),
+		);
 	} catch {
 		// 没有配置文件就用默认值
 	}
 	const realm = (process.env.WOWS_REALM || file.realm || "cn").toLowerCase();
-	const appId = process.env.WOWS_APP_ID || file.appId || (realm === "asia" ? FALLBACK_APP_ID : "");
+	const appId =
+		process.env.WOWS_APP_ID ||
+		file.appId ||
+		(realm === "asia" ? FALLBACK_APP_ID : "");
 	return {
 		realm,
 		nickname: process.env.WOWS_NICKNAME || file.nickname || "",
@@ -129,9 +141,38 @@ function accumulate(rows) {
 	const byNation = {};
 	const byTier = {};
 	for (const s of rows) {
-		const t = (byType[s.type] ??= { key: s.type, label: s.typeLabel, battles: 0, wins: 0, damage: 0, ships: 0 });
-		const n = (byNation[s.nation] ??= { key: s.nation, label: s.nationLabel, battles: 0, wins: 0, damage: 0, ships: 0 });
-		const tier = (byTier[s.tier] ??= { tier: s.tier, battles: 0, wins: 0, damage: 0, ships: 0 });
+		if (!byType[s.type]) {
+			byType[s.type] = {
+				key: s.type,
+				label: s.typeLabel,
+				battles: 0,
+				wins: 0,
+				damage: 0,
+				ships: 0,
+			};
+		}
+		if (!byNation[s.nation]) {
+			byNation[s.nation] = {
+				key: s.nation,
+				label: s.nationLabel,
+				battles: 0,
+				wins: 0,
+				damage: 0,
+				ships: 0,
+			};
+		}
+		if (!byTier[s.tier]) {
+			byTier[s.tier] = {
+				tier: s.tier,
+				battles: 0,
+				wins: 0,
+				damage: 0,
+				ships: 0,
+			};
+		}
+		const t = byType[s.type];
+		const n = byNation[s.nation];
+		const tier = byTier[s.tier];
 		for (const box of [t, n, tier]) {
 			box.battles += s.battles;
 			box.wins += s.wins;
@@ -146,9 +187,23 @@ function accumulate(rows) {
 	};
 }
 
-function buildProfile({ nickname, accountId, realm, createdAt, lastBattleAt, levelingTier, hidden, pvp, ranked, ships, gameVersion }) {
+function buildProfile({
+	nickname,
+	accountId,
+	realm,
+	createdAt,
+	lastBattleAt,
+	levelingTier,
+	hidden,
+	pvp,
+	ranked,
+	ships,
+	gameVersion,
+}) {
 	const best = (arr, key, minBattles = 0) =>
-		arr.filter((s) => s.battles >= minBattles).sort((a, b) => b[key] - a[key])[0] ?? null;
+		arr
+			.filter((s) => s.battles >= minBattles)
+			.sort((a, b) => b[key] - a[key])[0] ?? null;
 
 	return {
 		nickname,
@@ -164,7 +219,13 @@ function buildProfile({ nickname, accountId, realm, createdAt, lastBattleAt, lev
 		pvp,
 		ranked: ranked && ranked.battles > 0 ? ranked : null,
 		shipCount: ships.length,
-		topShip: ships[0] ? { name: ships[0].name, battles: ships[0].battles, winrate: ships[0].winrate } : null,
+		topShip: ships[0]
+			? {
+					name: ships[0].name,
+					battles: ships[0].battles,
+					winrate: ships[0].winrate,
+				}
+			: null,
 		bestWinrateShip: best(ships, "winrate", 8),
 		bestDamageShip: best(ships, "avgDamage"),
 		...accumulate(ships),
@@ -178,7 +239,11 @@ function buildProfile({ nickname, accountId, realm, createdAt, lastBattleAt, lev
 async function fetchJson(url, init = {}, attempt = 0) {
 	try {
 		const res = await fetch(url, {
-			headers: { "User-Agent": "wows-page/1.0 (+https://github.com/ShaddockNH3/wows-page)", ...(init.headers ?? {}) },
+			headers: {
+				"User-Agent":
+					"wows-page/1.0 (+https://github.com/ShaddockNH3/wows-page)",
+				...(init.headers ?? {}),
+			},
 			...init,
 		});
 		if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -193,7 +258,9 @@ async function fetchJson(url, init = {}, attempt = 0) {
 			throw new Error(`${code} ${msg ?? "unknown error"}`);
 		}
 		// 官方 API / Vortex / GraphQL 的有效载荷都在 data 字段里
-		return json && typeof json === "object" && "data" in json ? json.data : json;
+		return json && typeof json === "object" && "data" in json
+			? json.data
+			: json;
 	} catch (e) {
 		if (attempt < 3) {
 			await sleep(1200 * (attempt + 1));
@@ -249,11 +316,22 @@ async function fetchCn(cfg) {
 	console.log(`→ 国服 Vortex，昵称 ${cfg.nickname}`);
 
 	// 1. 搜索
-	const list = (await get(`/api/accounts/search/autocomplete/${encodeURIComponent(cfg.nickname)}/`)) ?? [];
-	const exact = list.find((a) => a.name.toLowerCase() === cfg.nickname.toLowerCase());
+	const list =
+		(await get(
+			`/api/accounts/search/autocomplete/${encodeURIComponent(cfg.nickname)}/`,
+		)) ?? [];
+	const exact = list.find(
+		(a) => a.name.toLowerCase() === cfg.nickname.toLowerCase(),
+	);
 	if (!exact) {
 		console.error(`✗ 找不到昵称「${cfg.nickname}」`);
-		if (list.length) console.error(`  相近的：${list.slice(0, 8).map((a) => a.name).join(" / ")}`);
+		if (list.length)
+			console.error(
+				`  相近的：${list
+					.slice(0, 8)
+					.map((a) => a.name)
+					.join(" / ")}`,
+			);
 		process.exit(1);
 	}
 	if (exact.hidden) console.warn("  注意：该账号隐藏了战绩，数据可能为空。");
@@ -269,7 +347,9 @@ async function fetchCn(cfg) {
 	const basic = info.statistics?.basic ?? {};
 	const shipStats = shipsRaw[String(exact.spa_id)]?.statistics ?? {};
 
-	const glossMap = new Map((gloss.vehicles ?? []).map((v) => [String(v.id), v]));
+	const glossMap = new Map(
+		(gloss.vehicles ?? []).map((v) => [String(v.id), v]),
+	);
 
 	const ships = Object.entries(shipStats)
 		.map(([shipId, modes]) => {
@@ -302,7 +382,9 @@ async function fetchCn(cfg) {
 		levelingTier: basic.leveling_tier ?? null,
 		hidden: exact.hidden,
 		pvp: normalize(info.statistics?.pvp ?? {}),
-		ranked: info.statistics?.rank_solo ? normalize(info.statistics.rank_solo) : null,
+		ranked: info.statistics?.rank_solo
+			? normalize(info.statistics.rank_solo)
+			: null,
 		ships,
 		gameVersion: gloss.version,
 	});
@@ -322,9 +404,19 @@ const SHIP_TYPE_LABEL = {
 	Submarine: "潜艇",
 };
 const NATION_LABEL = {
-	usa: "美国", japan: "日本", ussr: "苏联", germany: "德国", uk: "英国",
-	france: "法国", italy: "意大利", pan_asia: "泛亚", europe: "欧洲",
-	netherlands: "荷兰", pan_america: "泛美", spain: "西班牙", commonwealth: "联邦",
+	usa: "美国",
+	japan: "日本",
+	ussr: "苏联",
+	germany: "德国",
+	uk: "英国",
+	france: "法国",
+	italy: "意大利",
+	pan_asia: "泛亚",
+	europe: "欧洲",
+	netherlands: "荷兰",
+	pan_america: "泛美",
+	spain: "西班牙",
+	commonwealth: "联邦",
 };
 
 async function fetchOfficial(cfg) {
@@ -337,7 +429,7 @@ async function fetchOfficial(cfg) {
 		console.error(
 			`服务器 ${cfg.realm} 需要 application_id（国服以外的服都用官方 API）。\n` +
 				`到 ${OFFICIAL_ROOM[cfg.realm]} 免费申请，然后：\n` +
-				`  WOWS_APP_ID=你的id node scripts/fetch-wows.mjs`,
+				"  WOWS_APP_ID=你的id node scripts/fetch-wows.mjs",
 		);
 		process.exit(1);
 	}
@@ -347,19 +439,33 @@ async function fetchOfficial(cfg) {
 	console.log(`→ ${REALM_LABEL[cfg.realm]}（官方 API），昵称 ${cfg.nickname}`);
 
 	// 1. 昵称 → account_id
-	const candidates = await api("account/list/", { search: cfg.nickname, limit: 100 });
+	const candidates = await api("account/list/", {
+		search: cfg.nickname,
+		limit: 100,
+	});
 	const list = Array.isArray(candidates) ? candidates : [];
-	const exact = list.find((a) => a.nickname.toLowerCase() === cfg.nickname.toLowerCase());
+	const exact = list.find(
+		(a) => a.nickname.toLowerCase() === cfg.nickname.toLowerCase(),
+	);
 	if (!exact) {
 		console.error(`✗ 找不到昵称「${cfg.nickname}」`);
-		if (list.length) console.error(`  相近的：${list.slice(0, 8).map((a) => a.nickname).join(" / ")}`);
+		if (list.length)
+			console.error(
+				`  相近的：${list
+					.slice(0, 8)
+					.map((a) => a.nickname)
+					.join(" / ")}`,
+			);
 		process.exit(1);
 	}
 	console.log(`  account_id：${exact.account_id}`);
 
 	// 2. 账号 + 单船
 	const [infoData, statsData] = await Promise.all([
-		api("account/info/", { account_id: exact.account_id, extra: "statistics.rank_solo" }),
+		api("account/info/", {
+			account_id: exact.account_id,
+			extra: "statistics.rank_solo",
+		}),
 		api("ships/stats/", { account_id: exact.account_id }),
 	]);
 	const info = infoData?.[exact.account_id];
@@ -370,7 +476,10 @@ async function fetchOfficial(cfg) {
 
 	// 3. 船的元数据（中英双名）
 	const shipIds = (statsData?.[exact.account_id] ?? []).map((r) => r.ship_id);
-	const meta = await fetchOfficialShipMeta(base, cfg.appId, shipIds, ["zh-cn", "en"]);
+	const meta = await fetchOfficialShipMeta(base, cfg.appId, shipIds, [
+		"zh-cn",
+		"en",
+	]);
 
 	const ships = (statsData?.[exact.account_id] ?? [])
 		.filter((row) => num(row.pvp?.battles) > 0)
@@ -402,7 +511,9 @@ async function fetchOfficial(cfg) {
 		levelingTier: info.leveling_tier,
 		hidden: info.hidden_profile,
 		pvp: normalize(info.statistics?.pvp ?? {}),
-		ranked: info.statistics?.rank_solo ? normalize(info.statistics.rank_solo) : null,
+		ranked: info.statistics?.rank_solo
+			? normalize(info.statistics.rank_solo)
+			: null,
 		ships,
 		gameVersion: null,
 	});
@@ -413,7 +524,8 @@ async function fetchOfficial(cfg) {
 function officialApi(base, appId) {
 	return (endpoint, params) => {
 		const url = new URL(`/wows/${endpoint}`, base);
-		for (const [k, v] of Object.entries(params)) url.searchParams.set(k, String(v));
+		for (const [k, v] of Object.entries(params))
+			url.searchParams.set(k, String(v));
 		url.searchParams.set("application_id", appId);
 		return fetchJson(url, { headers: {} });
 	};
@@ -456,12 +568,16 @@ async function fetchOfficialShipMeta(base, appId, shipIds, language) {
 async function main() {
 	const cfg = await loadConfig();
 	if (!cfg.nickname) {
-		console.error("✗ 还没配置昵称。改 wows.config.json 的 nickname，或 WOWS_NICKNAME=xxx");
+		console.error(
+			"✗ 还没配置昵称。改 wows.config.json 的 nickname，或 WOWS_NICKNAME=xxx",
+		);
 		process.exit(1);
 	}
 
 	const isCn = cfg.realm === "cn";
-	const { profile, ships, source } = isCn ? await fetchCn(cfg) : await fetchOfficial(cfg);
+	const { profile, ships, source } = isCn
+		? await fetchCn(cfg)
+		: await fetchOfficial(cfg);
 
 	// 逐船 PR + 账号总 PR（wows-numbers 口径，基准来自全服样本）
 	for (const ship of ships) {
@@ -491,9 +607,18 @@ async function main() {
 	};
 
 	await mkdir(DATA_DIR, { recursive: true });
-	await writeFile(path.join(DATA_DIR, "profile.json"), `${JSON.stringify(profile, null, "\t")}\n`);
-	await writeFile(path.join(DATA_DIR, "ships.json"), `${JSON.stringify(ships, null, "\t")}\n`);
-	await writeFile(path.join(DATA_DIR, "meta.json"), `${JSON.stringify(meta, null, "\t")}\n`);
+	await writeFile(
+		path.join(DATA_DIR, "profile.json"),
+		`${JSON.stringify(profile, null, "\t")}\n`,
+	);
+	await writeFile(
+		path.join(DATA_DIR, "ships.json"),
+		`${JSON.stringify(ships, null, "\t")}\n`,
+	);
+	await writeFile(
+		path.join(DATA_DIR, "meta.json"),
+		`${JSON.stringify(meta, null, "\t")}\n`,
+	);
 
 	const p = profile.pvp;
 	console.log(

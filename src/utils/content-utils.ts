@@ -35,14 +35,44 @@ export async function getSortedPosts(): Promise<CollectionEntry<"posts">[]> {
 	return sorted;
 }
 
-// 路由用这个：含 unlisted，否则专题页不会生成、上一篇/下一篇也会断
+// 路由用这个：含 unlisted，否则专题页不会生成。
+// 上下篇边界隔离：公开文章只在公开流内互跳；unlisted 章节按各自 (series, subject) 的 seriesOrder 串联
 export async function getAllPosts(): Promise<CollectionEntry<"posts">[]> {
 	const sorted = await getRawSortedPosts();
-	setPrevNext(sorted);
+	const listed = sorted.filter((p) => isListed(p.data));
+	const unlisted = sorted.filter((p) => !isListed(p.data));
+
+	setPrevNext(listed);
+
+	const groups = new Map<string, CollectionEntry<"posts">[]>();
+	for (const post of unlisted) {
+		resetPrevNext(post);
+		const series = post.data.series.trim();
+		if (!series) continue;
+		const key = `${series}::${post.data.subject?.trim() || ""}`;
+		const bucket = groups.get(key);
+		if (bucket) bucket.push(post);
+		else groups.set(key, [post]);
+	}
+	for (const group of groups.values()) {
+		group.sort(sortBySeriesOrder);
+		setPrevNext(group);
+	}
+
 	return sorted;
 }
 
+function resetPrevNext(post: CollectionEntry<"posts">): void {
+	post.data.nextSlug = "";
+	post.data.nextTitle = "";
+	post.data.prevSlug = "";
+	post.data.prevTitle = "";
+}
+
 function setPrevNext(sorted: CollectionEntry<"posts">[]): void {
+	for (const post of sorted) {
+		resetPrevNext(post);
+	}
 	for (let i = 1; i < sorted.length; i++) {
 		sorted[i].data.nextSlug = sorted[i - 1].id;
 		sorted[i].data.nextTitle = sorted[i - 1].data.title;
@@ -299,9 +329,9 @@ export async function getRelatedPosts(
 		return import.meta.env.PROD ? data.draft !== true : true;
 	});
 
-	// 排除自身和加密文章
+	// 排除自身、加密文章以及未公开进文章流的专题章节
 	const candidates = allPosts.filter(
-		(p) => p.id !== currentPost.id && !p.data.password,
+		(p) => p.id !== currentPost.id && !p.data.password && isListed(p.data),
 	);
 
 	const currentTags = new Set(currentPost.data.tags || []);

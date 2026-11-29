@@ -6,16 +6,16 @@
 - 主文档：<https://docs.qq.com/markdown/DQ2d2enBXZ2ZKZmhF>（file_id `CgvzpWgfJfhE`）
 - 图床文档：<https://docs.qq.com/doc/DQ1NZeWVMaFdQZFpB> —— **43 张图的实体挂在它下面，别删。**
 
-脚本：`src/content/posts/fzu/sync-tencent-doc.py`（和 `overview/` 同级）。
+脚本：`scripts/sync-tencent-doc.py`。
 
 ## 改完文档之后
 
 在 WorkBuddy 会话里（不能是普通终端，票是宿主注入的）：
 
 ```bash
-python3 src/content/posts/fzu/sync-tencent-doc.py                  # 预览差异
-python3 src/content/posts/fzu/sync-tencent-doc.py --write          # 写入 index.md
-python3 src/content/posts/fzu/sync-tencent-doc.py --write --fetch-new   # 顺手把新图下进 assets/
+python3 scripts/sync-tencent-doc.py                  # 预览差异
+python3 scripts/sync-tencent-doc.py --write          # 写入 index.md
+python3 scripts/sync-tencent-doc.py --write --fetch-new   # 顺手把新图下进 assets/
 ```
 
 `--write` 只替换正文，顶部 frontmatter（title / published / tags / category…）保留本地不动。
