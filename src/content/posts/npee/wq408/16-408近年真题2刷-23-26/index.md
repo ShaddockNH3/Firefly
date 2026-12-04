@@ -1485,3 +1485,354 @@ printf
 堆
 
 这道题一刷出问题，很显然就是因为轻视。本身很简单就是了。
+
+## 408 2026 真题 2 刷
+
+- 完成时间：20261203
+
+其实写这份卷子选择题的时间就是在昨天，但是我觉得有必要直接 2 刷。1 刷我是当练习卷写的，排除掉低级错误之后真正不会的有 3-4 个，但是其他的 4-6 个都是可以通过分析范式来排除的。
+
+也就是说，尽管我使用了铅笔做题法，规避了一部分的问题，但是另一部分的问题依旧没有规避。
+
+做 408 选择题现在总是以感觉，也就是这份卷子其实不像 25 年那样，可以很轻松排除掉 3 个选项，而是只能很轻松排除掉两个之后，凭感觉 2 选 1。
+
+这个凭感觉，我觉得面对做过的题目，或者有印象的题目而言，一定是可以做出来的。
+
+但是对于没见过的（比如说我之前写的两份选择模拟，昨天写的 2026 真题），都出现了这样的趋势。
+
+也就是能轻松拿到大概 30/40 的正确率，但是对于最后 10 个，大部分都是错在不够小心，或者需要多想一层。
+
+因此我认为是分析范式的问题，毕竟以前做题都是基于做过的题，而不是没做过的题，不是吗？
+
+最近看了肖程宇的政治大观，让我认识到，或许 408 的观念也应该换一换了。
+
+选择题从后向前来一遍（不过最后呈现的是从前向后）。
+
+2 刷完了，从头到尾分析了一遍选择题，是不是不难？
+
+确实不难。
+
+### 408 2026 真题 2 刷 - DS
+
+也就第 2 题恶心了一点。
+
+![1](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC6lrEZ67HQr56rNd8cp-X8jx16FBNAACuxprG_yViVQVbLazySKJMAEAAwIAA3kAAz0E)
+
+本题应该选 A，不想说啥。
+
+![2](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC6prEZ7T6EQqS3gdjYgFuxvZZIHqRwACvBprG_yViVT6i5l5GumX9wEAAwIAA3kAAz0E)
+
+本题应该选 D。
+
+首先先研究明白这道题是什么意思，也就是说，要求实现什么？
+
+很显然，这道题的意思是：头插法原地逆序。
+
+搞清楚了这个情况再看选项，首先排除 A，都没 NULL 是吧？
+
+然后就可以猜一个 D 上去了。
+
+更准确的分析如下：
+
+上述的分析是错的，并非头插法原地逆序。这道题考是每个节点的 p2 跳过一个节点，直接指向它的“下下个节点”，然后更具体问的是如何处理边界。
+
+对于 B，第一轮就没了
+
+对于 C，最后一轮没额外处理空指针的情况。
+
+![3](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC6hrEZ6mzDL2teYQZ0bbAwwGHwPNowACuhprG_yViVQ63YR4zrnYEwEAAwIAA3kAAz0E)
+
+常规题，也没啥好说的，选 C。
+
+![4](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC6drEZ6YAAH9zG2G1h2jryR5cUTxnHsAArkaaxv8lYlUz23y-aPa6QcBAAMCAAN5AAM9BA)
+
+采用模拟法绘图，没什么好说的，选 B。
+
+![5](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC6ZrEZ6JYR-kovXyBlks8VWcaqQW3AACuBprG_yViVRIQWInV4lHYwEAAwIAA3cAAz0E)
+
+本题应该选 D，绘图，特别简单，没什么好说的。
+
+![6](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC6VrEZ5xgP3nUUIkCAq-qfMbZ4nOrgACtxprG_yViVRmlIULgbQw6AEAAwIAA3kAAz0E)
+
+本题应该选 D，没什么好说的。
+
+![7](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC6RrEZ5kekTs7MpQKRYRvp2jjHTsNAACthprG_yViVSVgTK3P-JjmAEAAwIAA3kAAz0E)
+
+本题应该选 B，特别简单。
+
+![8](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC6NrEZ2E-uePiot0mEeV5P7zixr61gACtRprG_yViVR9qMVs3NelPQEAAwIAA3kAAz0E)
+
+这道题一开始选的 B，惯性思维了，不过后面改了 D。
+
+为什么一开始选的 B，是因为按照最小去算了，高度为 4，至少有 7 个点。
+
+这道假设我啥也不会，那么是不是只要绘图就可以轻松得出来 D。
+
+![9](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC6JrEZ0Cixk60inLYb50syxlnVQrzwACpBprG_yViVSBtyKHk9qvRAEAAwIAA3kAAz0E)
+
+本题应该选 B，比较麻烦，不过不难。
+
+![10](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC6FrEZzMToHG7fEzS4iVaovI1dVNWwACoxprG_yViVROszNzikAMMAEAAwIAA3kAAz0E)
+
+本题应该选 A，特别简单，考察的是稳定性。
+
+![11](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC6BrEZw7_30aoWA2TaL1midw784UUQACohprG_yViVQPLFQo3kW4eQEAAwIAA3kAAz0E)
+
+本题应该选 C。
+
+2 很容易排除，然后本来选了 C，改了 A，又改了 C。
+
+主要是收到了 2023 真题应用题的影响，不过想了一下，可用内存大小如果是 2，那么是不是只有最好的情况才可以？比如说顺序。
+
+那如果是逆序呢，对吧？不要只考虑最好情况。
+
+### 408 2026 真题 2 刷 - 计组
+
+我觉得第 12 题确实有点难（因为知识点有点偏），其他题是不应该错的。
+
+确实如此，第 19 题看的云里雾里的，分析一下。
+
+![12](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC5xrEZGKkCKY1aKACd1dUmr4q34ZygACaBprG_yViVSeI9k5OMOTrAEAAwIAA3kAAz0E)
+
+这道题属于背书题，应该选 C。
+
+这道题我 1 刷选的 B，是因为混淆了操作系统的概念。操作系统是紧贴在裸机（硬件 + ISA）之上的第一层软件，它通过 ISA 直接操控硬件，并对硬件功能进行首次扩充和抽象（把难用的物理裸机变成一台更好用的“虚拟机/扩充机”），然后通过系统调用（广义指令）向上层的实用程序（编译器、数据库）和应用软件提供服务。
+
+所以，更准确的来说，架构应该是：硬件 -> 微架构 -> ISA -> OS
+
+搞清楚了这个，那就可以很轻松选出来 C 了。
+
+![13](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC59rEZOKI1Rv30_Lhqw7pQpyRBwEwQACfhprG_yViVQkVuvuX95e4gEAAwIAA3kAAz0E)
+
+0 难度，主要是耐心，选 A。
+
+![14](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC55rEZN1xbrQDJ5PDiwphgABKwehRakAAn0aaxv8lYlU9aqLgsdqgy0BAAMCAAN5AAM9BA)
+
+这道题就不再说了，没什么难度，重点是耐心，选 B。
+
+![15](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC51rEZMLSnpb2myMr18Xr4UR5t9MNgACfBprG_yViVR_QFK2MmLwzAEAAwIAA3kAAz0E)
+
+（题源 A 选项最后一个漏了一个 5）
+
+很轻松选 A。
+
+这还是第一年考低位交叉，把原式最后 3 位提出来就好了。
+
+![16](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC5trEZD5Rx93RXHaF6xTa9L7CrK1fwACZhprG_yViVRXJKlHgnci1wEAAwIAA3gAAz0E)
+
+这道题属于是背书题，应该选 D。
+
+指令体系结构特别爱考，我觉得应该去背一下，而不是考场上现分析。B 没见过，AC 我知道一定是对的。
+
+但是对于 D，看一眼就知道是错的，具体原因是 D 是由微架构确定的。
+
+以及有更好的思路：
+
+编写汇编程序的人或编译器，是否必须知道这个属性才能写出正确的代码？
+
+- 必须知道（对程序员不透明） $\rightarrow$ 属于 ISA
+- 不需要知道（对程序员透明，只影响快慢） $\rightarrow$ 属于微架构
+
+![17](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC5prEZAyuCPbYqj9Hkd5iaT6gSAZcAACVRprG_yViVQSzJtbvPVyWwEAAwIAA3kAAz0E)
+
+本题应该选 A。
+
+这道题我觉得是绝对的争议题，出的不严谨。
+
+但是我的分析和里昂 408 的分析是一样的，首先 1 绝对是对的，234 我当时是直接排除。但是我又想了一下，是不是如果调用的时候和上一条是挨着的，那么就可以。
+
+![18](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC5lrEY_pJbVYjG1E6eSdf5VIZ4Qw_wACUxprG_yViVREu-mLIuxgqgEAAwIAA3kAAz0E)
+
+本题应该选 C
+
+这道题是改编自 09-10 年某一年的真题，绝对是，几乎一模一样的题目。
+
+很显然 1024/4=256，所以题设应该是：
+
+(1028/32)%256=32。
+
+![19](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC5hrEY_S54PK8RVYmJySdX1hI8NNGQACUhprG_yViVRsjiHKJzyLSgEAAwIAA3kAAz0E)
+
+题目描述复杂，所以 1 刷的时候直接跳了。
+
+分析一下，这道题最好的做法应该是绘图：
+
+由于 16/4=4，所以虚拟地址应该是：6 + 2 + 8，前 6 位是 tag，中间 2 位是组号。
+
+由于页号 22 对应 P=0，PPN=2AH，由于 22=16+4+2=0001,0110=16H，也就意味着其不在主存里。（第 2 组 cache，tag 号为 05H）
+
+现在也就是找 ABCD，很显然是 A。
+
+主要注意一下就是组号位置，这个一下子想成组号在最开始了。
+
+![20](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC5drEY8yt9j2b3ML6-3lCXeRIkb1TQACURprG_yViVRYbK0rtNXthgEAAwIAA3kAAz0E)
+
+本题属于经典问题，在前几年真题有，很明显的 A，但是 1 刷的时候选了 D。
+
+做这类题，一定一定要辨析清楚题目给的条件，以前的真题有说明是“理想流水线”或“装满流水线且无气泡的稳态情况”，但是这道题是不是只排除了异常中断处理和访存开销？
+
+也就是说，没有排除三种冒险？
+
+那也只能说是接近 1，不能说=1。
+
+而且，还可以注意一点，是不是没有说不可以超标量？
+
+![21](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC5ZrEY8P602wreKevoRdsdxjj4E_CgACUBprG_yViVQK0qATa4AEXQEAAwIAA3kAAz0E)
+
+本题应该选 D。
+
+也是考烂了的问题，经典问题，谁可以在用户态调用，在用户态执行，等等。
+
+![22](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC5VrEY6bcsq8UFAK1x4mOuNlY5XTqwACThprG_yViVT8jHYvvOtAvQEAAwIAA3kAAz0E)
+
+本题应该选 C，经典问题。
+
+硬件完成：关中断，保存断点和 PSW，引出中断服务程序（给中断地址）
+
+软件完成：开关中断，保存通用寄存器等。
+
+### 408 2026 真题 2 刷 - OS
+
+总结下来，是不是只有第 32 稍微有难度，而且还是从其他真题改编？
+
+![23](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC5RrEY53nvPgLaMtg1edEkcjHc2wwAACTRprG_yViVTSWFa4z51EBwEAAwIAA3gAAz0E)
+
+这道题我采用了直接法，装入，那肯定是装进内存里，那自然选 C。
+
+![24](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC5NrEY3lNZRkBbwqNB1avjlc6FjnugACPRprG_yViVQKvYFWwt7eXAEAAwIAA3kAAz0E)
+
+（C 虚拟地址的长度必须与物理地址长度相同）
+
+本题应该选 D，也是很明显的。A 是硬件，B 是操作系统，C 显然不是）
+
+![25](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC5JrEYzVsdTbrO8kY9Tsmo4as7UmCwACPBprG_yViVT0rxb3VQbSAwEAAwIAA3gAAz0E)
+
+本题应该选 D，AC 很容易排除，然后看 BD。
+
+A 的话，用户自然是用户，C 的话，内核肯定是内核自己。
+
+1 刷的时候，我排除了 D，选了 B，不过后来觉得 B 错的更猎奇就又改成了 D。
+
+为什么一开始排除了 D，是因为我想着，同一个进程下的线程有自己独立的逻辑地址，也就是栈空间，所以就直接选了，后来想了想，有独立的栈空间，不代表有独立的堆空间啊？
+
+对于 B，多内核怎么能映射到 1 个用户，分析进程的 3 种模型，第一种情况是 1 对 n，也就是为把多个用户线程塞到同一个内核里，第二种情况是 1 对 1，也就是一个线程塞一个内核，第三种情况是 m 对 n，也就是把 m 个线程塞 n 个内核里。
+
+试想一下，一个用户级线程有多个内核，那不是乱套了吗？其实更准确的来说，只有“用户级线程 $\rightarrow$ 内核级线程”的映射，绝对没有反过来“多个内核级线程映射到一个用户级线程”的。
+
+![26](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC5FrEYyhsU0RFrX-HPLjX690okB3EgACOxprG_yViVQrj6rsTNGBLAEAAwIAA3kAAz0E)
+
+A。
+
+0 个分析的必要，错了可以上吊了。
+
+![27](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC5BrEYxyuyUYV9QXNWoEsplRHtsAAQwAAjkaaxv8lYlU_Mc07t0de34BAAMCAAN5AAM9BA)
+
+本题应该选 C。这道题也是，看着新，其实考察的是读者写者问题，不会很难。
+
+![28](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC49rEYu6cFNn8CW0q77O_enIt4muywACOBprG_yViVRox9PUex0B-wEAAwIAA3kAAz0E)
+
+本题应该选 C
+
+计算生疏了，不过计算不会难。
+
+总共是不是可能有 2^27 个页表，然后由于是 64 位系统，所以页表项按 8B 算，也就是说：
+
+2^27✖️8/2^12=256K。
+
+![29](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC45rEYujZY1iW6WTj-2M9MEWlLPE9gACNxprG_yViVRQrLdF_1NX7AEAAwIAA3kAAz0E)
+
+也没什么好讲的，对于 2 是降低。
+
+![30](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC41rEYuOX73-eO6WoCmP8gXOP9ClCQACNRprG_yViVStx3MgowjHEQEAAwIAA3kAAz0E)
+
+本题很明显应该选 B，也没什么好讲的。
+
+![31](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC4xrEYtyVjUNhScKuJih-VFU0_82qAACMxprG_yViVSBPu8yuuGpbQEAAwIAA3gAAz0E)
+
+本题很明显 D 是错的，不应该有其他情况。
+
+![32](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC4trEYbJuXl39L0WKMPNqG8CQxoFQwACFxprG_yViVQ6BeOreu06tgEAAwIAA3gAAz0E)
+
+本题应该选 D，1 刷的时候一开始选的是 C，后来改成了 D。
+
+这道题是 2024 真题第 31 的改编，绝对是，而且也和 2010 年的某道真题相关，考察的就是 scanf 的全流程。
+
+AB 很容易可以排除。
+
+CD 多想想。
+
+scanf 的全流程是：函数运行到 scanf，触发系统调用，操作系统改为内核态，并将进程挂到阻塞态，等待用户输入数据。
+
+用户输入数据后（即 C 选项）后，触发中断处理程序，中断处理程序的作用即将数据从数据寄存器冲入内核缓冲区（即 D 选项），然后将该进程挂到就绪队列上，待再上处理机时，内核缓冲区拷贝到用户缓冲区，最后切换回用户态，由 scanf 读取用户缓冲区。
+
+然后 scanf 函数返回。
+
+碰到这种题，一定要全流程仔细分析一遍，而不是只是单纯想想。
+
+### 408 2026 真题 2 刷 - 计网
+
+总结一下计网，计网分析下来，只有第 40 题我认为会初见杀。事实上我 1 刷的时候也是第 40 题错了。
+
+原因是分析范式不够完善，没见过不一定错，显然对的也得多想想。
+
+![33](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC4prEYZxA0rvK_BefbKxCqT3eRRivAACFhprG_yViVRxqoSCIskUPwEAAwIAA3kAAz0E)
+
+本题应该选 B。这道题是很明显的送分。考虑 OSI 对吧？
+
+![34](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC4lrEYYXzxUzV1PbYEOcEJlNl0aXKgACFBprG_yViVQgfIQqNygm3wEAAwIAA3kAAz0E)
+
+本题应该选 D，属于很基础很基础的题目，不允许错。
+
+200log2(1024)=200kbps，1500B/200kpbs=6ms。
+
+![35](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC4hrEYXk0IdIfbZQUeKcIzteHrwydgACExprG_yViVSGNh5bXQoKTAEAAwIAA3kAAz0E)
+
+本题应该选 B。
+
+这道题也不会难，也是基于近几年的某道真题改编，不允许错的。
+
+不过可以注意，这道题是发送数据，所以应该是：
+
+40+28+ack 的时间，本题 ack 时间忽略。
+
+![36](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC4drEYWwMfWtF9moIpHC_rCEhqCfhQACERprG_yViVQ2StzNG1KsTAEAAwIAA3cAAz0E)
+
+本题应该选 B。
+
+这道题很简单，不允许错，基于近几年的真题改编。
+
+![37](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC4ZrEYR5-4vxGb7RQNacgijuJluyEwAC-RlrG_yViVROgZTeg4v2PAEAAwIAA3kAAz0E)
+
+这道题应该选 B。
+
+我在 1 刷的时候，一开始直接跳过了这道题，因为看到这道题，以为这道题很难。
+
+然后回头再看，发现这道题有两个坑。
+
+第一是切了 R2，第二是充分路由。
+
+那么其实就很显然了，S0 对 Internet，S1 接口失效，S2 接口到俩网络，S3 接口到俩网络，S4 到下面。所以应该是 B，4 个。
+
+![38](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC4VrEYO_bnxl7wVAfgmT5fdYMatSnQAC9BlrG_yViVRxhnR-1MNbHAEAAwIAA3kAAz0E)
+
+本题应该选 A，这道题也没什么可分析的，实打实的送分题。
+
+![39](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC4RrEYOoARYKMOrAKBCcjZA9NXDd4QAC8xlrG_yViVRvTRR4UV9AFQEAAwIAA3kAAz0E)
+
+本题应该选 C。这道题是实打实的送分题，不允许有任何接口做错。
+
+![40](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC4NrEYACMmZiaN_QOKRU4IaIm83LAwAC1xlrG_yViVR5BhSUttzwVAEAAwIAA3gAAz0E)
+
+本题应该选 D。这道题 1 刷的时候选了 C，因为不知道 C 是什么。
+
+和政治类似的，没见过的不一定错。以及 408 选择题一定要多用排除法，而不是直接选，多举例子说服自己。以及可以从反面和极端说明，没有这个会怎么样。
+
+cookie 技术只是单纯是追踪登录状态，而不是缩短 web 对象时间。
+
+这里对于 D，我的理解错了。
+
+整个流程的理解应该是：
+
+客户端先和服务端建立 http 连接，然后客户端请求登录，如果没有 cookie，那么客户端需要将自己的账号密码附加发出去；如果有 cookie，那么就不用进行这一步。
+
+有没有这一步完全不会影响服务端的响应时间。
