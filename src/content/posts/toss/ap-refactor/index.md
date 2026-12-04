@@ -1,6 +1,6 @@
 ---
 title: 重构 Azurploit
-published: 2026-01-31
+published: 2027-01-31
 description: 重构 Azurploit 以及遇到的相关问题。
 image: ./cover.png
 category: 折腾
