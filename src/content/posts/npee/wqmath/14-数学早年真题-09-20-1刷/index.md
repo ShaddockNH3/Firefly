@@ -1,6 +1,6 @@
 ---
 title: 数学早年真题（09-20）1 刷
-published: 2026-10-01
+published: 2026-08-24
 image: /covers/npee-wqmath.webp
 description: 考研冲刺前的总结 —— 错题本（数学） · 数学早年真题（09-20）1 刷
 category: 考研

@@ -14,6 +14,69 @@ unlisted: true
 draft: false
 ---
 
+## 张宇 30 讲基础线代 1 刷
+
+### 张宇 30 讲基础线代 1 刷 1
+
+![2.1.5](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBf1q0JfZpG6brh72mmg2QV4rqqEaeAACSRNrG6jniFZZ-590MOBNbgEAAwIAA3gAAz0E)
+
+> 设 $A,B$ 是同阶可逆方阵，且 $A^{-1}+B^{-1}$ 可逆，证明 $A+B$ 是可逆矩阵，并求 $(A+B)^{-1}$。
+
+本题没有思路。事实上需要将二者联系起来，也就是找一个可逆矩阵联系起来就好了。
+
+多个可逆矩阵相乘一定是可逆矩阵，用行列式证明即可。
+
+> 20261206 按：
+>
+> $$\frac{1}{a} + \frac{1}{b} = \frac{b + a}{ab} \implies a + b = a\left(\frac{1}{a} + \frac{1}{b}\right)b$$
+>
+> $$A(A^{-1} + B^{-1})B = (AA^{-1} + AB^{-1})B = (E + AB^{-1})B = B + A = A + B$$
+>
+> 这道题需要注意，放在最后的注意里。
+
+### 张宇 30 讲基础线代 1 刷 2
+
+求 $P$ 使 $PA = B$，也就是 $(A \mid E) \xrightarrow{\text{行}} (B \mid P)$；$AX = B$，然后 $(A \mid B) \xrightarrow{\text{行}} (E \mid A^{-1}B)$
+
+### 张宇 30 讲基础线代 1 刷 3
+
+设矩阵 $A=(a_{ij})_{3\times3}$ 满足 $A^*=A^T$，其中 $A^*$ 为 $A$ 的伴随矩阵，$A^T$ 为 $A$ 的转置矩阵，若 $a_{11}$，$a_{12}$，$a_{13}$ 为三个相等的正数，则 $a_{11}=$ ______。
+
+$$(1+u_1)(1+u_2)\cdots(1+u_n) \ge 1 + u_1 + u_2 + \cdots + u_n$$
+
+![4.3 2](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBqxq0LmJqs-Bi7Rvk_BnYW_nOTILrwACQxRrG6jniFatrW9E_ZsOoAEAAwIAA3gAAz0E)
+
+> （Ⅰ）证明行列式 $|A|=(n+1)a^n$；
+>
+> （Ⅱ）当 $a$ 为何值时，该方程组有唯一解，并求 $x_1$；
+>
+> （Ⅲ）当 $a$ 为何值时，该方程组有无穷多解，并求通解。
+
+这道题主要是数列的首项计算错了，以及没想到克拉默法则。
+
+> 20261207 按：感觉真题不会这么考啊，先跳，这道题做个记录。
+
+![4.16](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBq9q0LnEq9VyE7Kfkf2vYMtkW76v-gACRhRrG6jniFa5UmtYMU4SiwEAAwIAA3gAAz0E)
+
+> 分析以下命题，则（ ）
+>
+> ①若 $r(A_{[?]})+r(B_{[?]})<n$，则方程组 $A_{[?]}x=0$ 与 $B_{[?]}x=0$ 有非零公共解。
+>
+> ②设 $\xi_1,\xi_2$ 是方程组 $A^Tx=0$ 的基础解系，$\alpha_1,\alpha_2$ 是 $A^T$ 的线性无关列向量，则线性方程组 $x_1\xi_1+x_2\xi_2+x_3\alpha_1+x_4\alpha_2=0$ 只有零解。
+>
+> ③设 $A$ 是 $n$ 阶矩阵，$\alpha$ 是 $n$ 维列向量，若 $r\begin{pmatrix}A&\alpha\\\alpha^T&0\end{pmatrix}=r(A)$，则方程组 $Ax=\alpha$ 有解。
+>
+> ④方程组 $A^TAx=A^Tb$ 总有解。
+>
+> - A. 只有①正确
+> - B. 只有①②正确
+> - C. 只有①②④正确
+> - D. ①②③④都正确
+
+没有任何思路。其实逐项分析即可。
+
+> 20261207 按：逐项分析，这道题可以记录一下丢到最后看。
+
 ## 二重积分二刷
 
 09-26 真题所有的二重积分二刷一遍。

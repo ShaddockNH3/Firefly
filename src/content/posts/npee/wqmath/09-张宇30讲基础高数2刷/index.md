@@ -1,6 +1,6 @@
 ---
 title: 张宇 30 讲基础高数 2 刷
-published: 2026-10-01
+published: 2026-08-01
 image: /covers/npee-wqmath.webp
 description: 考研冲刺前的总结 —— 错题本（数学） · 张宇 30 讲基础高数 2 刷
 category: 考研
@@ -13,6 +13,15 @@ subject: "数学错题本"
 unlisted: true
 draft: false
 ---
+
+## 前言
+
+> 20261208 按：其实写到这里，我才意识到当初过这部分过得有多快。
+>
+> 其实这部分内容比一刷初见杀那里更重要，毕竟是 2 刷的问题。
+>
+> 不过很明显可以感觉到，2 刷之后，我的解题能力确实提高了很多很多啊！
+
 ## 张宇 30 讲基础高数 2 刷第 1 章
 
 ![1.2.11](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQADdmrEb62USAdkSRChuw7Fc2RuVZMeAAL_EmsbxNooVlGqqujdvEEFAQADAgADbQADPQQ)
@@ -24,8 +33,6 @@ draft: false
 做这题首先都考虑定义域，可知定义域就是 $\mathbb{R}$。所以需要讨论其他情况。
 
 ![1.2.11 订](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAY9qx01ad4h8X1kLUlHnW42s851YZgACzg9rGz_BOFaeVWRedpSCDwEAAwIAA3kAAz0E)
-
-> [原图非题目：主人手写解题过程截图（讨论 $f(x)=\arcsin(\sin x)$ 的周期并手绘函数图形）]
 
 这道题订正下来其实也是瞄到了答案才做出来的，无从下手分析，对于绘制函数图像，从函数的四个性态出发，显然本题应该从周期性考虑。
 

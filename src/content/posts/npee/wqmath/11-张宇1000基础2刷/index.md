@@ -1,6 +1,6 @@
 ---
 title: 张宇 1000 基础 2 刷
-published: 2026-10-01
+published: 2026-08-08
 image: /covers/npee-wqmath.webp
 description: 考研冲刺前的总结 —— 错题本（数学） · 张宇 1000 基础 2 刷
 category: 考研

@@ -20,7 +20,7 @@ draft: false
 
 - 时间：20260916
 
-第一次开改革后的卷子，明显力不从心。120分钟把会做的都做了（大约只有50分左右），然后又挣扎了1个半小时，发现怎么做都做不出来。然后试着问ai给超级小引导（因为起码大题第一题要做出来），结果大题第一题题目是错的。然后后面就在那里各种乱搞，最后也是啥也没搞出来。最后也没心情检查，就直接对答案了。没事，慢慢来，今天这个就当给自己一个教训——不要轻视。前面的卷子给自己做出优越感来了。现在自己是纯题库型选手感觉。这份卷子今晚2刷一遍，以考卷的形式来！虽然这份卷子也有客观因素存在（昨天晚上睡觉之前发生了闹心事，导致我一直在想这件事），但是我认为对卷子态度还是第一问题。没事，第一份卷子就是拿来浪费的！！！此外注意节奏问题。节奏不要太赶了，1h内写完选填差不多，不要赶进度。以前那个因为选填少所以可以赶。现在开始从1h，然后慢慢再压到40min！
+第一次开改革后的卷子，明显力不从心。120 分钟把会做的都做了（大约只有 50 分左右），然后又挣扎了 1 个半小时，发现怎么做都做不出来。然后试着问 ai 给超级小引导（因为起码大题第一题要做出来），结果大题第一题题目是错的。然后后面就在那里各种乱搞，最后也是啥也没搞出来。最后也没心情检查，就直接对答案了。没事，慢慢来，今天这个就当给自己一个教训——不要轻视。前面的卷子给自己做出优越感来了。现在自己是纯题库型选手感觉。这份卷子今晚 2 刷一遍，以考卷的形式来！虽然这份卷子也有客观因素存在（昨天晚上睡觉之前发生了闹心事，导致我一直在想这件事），但是我认为对卷子态度还是第一问题。没事，第一份卷子就是拿来浪费的！！！此外注意节奏问题。节奏不要太赶了，1h 内写完选填差不多，不要赶进度。以前那个因为选填少所以可以赶。现在开始从 1h，然后慢慢再压到 40min！
 
 订正完了，总结一下。纸老虎！所以别慌，稳住才能赢。
 
@@ -28,19 +28,19 @@ draft: false
 
 复合函数
 
-刚开始做的时候直接跳了，后来回头再去看的，但是也是错的。绘图ln(x^2)绘制错误，导致选择成了B。答案使用导数分析的
+刚开始做的时候直接跳了，后来回头再去看的，但是也是错的。绘图 ln(x^2) 绘制错误，导致选择成了 B。答案使用导数分析的
 
 ![2](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC69rEr6qFkq8tRolK06laCuid1RCFwACmhRrG_OMkVRZZius0sR55gEAAwIAA3cAAz0E)
 
 积分判定收敛性以及大小
 
-I1很好证明，直接`sinx<x`就可以了。对于I2，我自己的思路是凑进去，也就是下面的东西凑成arcsinx，然后分部积分。这里的错误原因是把arcsinx分布积分的时候抄成了acrtanx，于是发生错误。（还需要再分析怎么做）
+I1 很好证明，直接`sinx<x`就可以了。对于 I2，我自己的思路是凑进去，也就是下面的东西凑成 arcsinx，然后分部积分。这里的错误原因是把 arcsinx 分布积分的时候抄成了 acrtanx，于是发生错误。（还需要再分析怎么做）
 
 ![3](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC7BrEr7YVwjJCaT2z4gn7qgdB0-28AACmxRrG_OMkVSLfgU8XQSd5AEAAwIAA3cAAz0E)
 
 一元函数微分，面积与几何
 
-这道题第一反应没想出来怎么做，回头做的。思路是设置一个变量t，然后dV/dt=dV/dl*dl/dt。可惜做的时候没有捋清楚自己最后要求的东西是什么（最后把dV/dt的值代入了dV/dl里，求dV/dt去了，导致选择成了B
+这道题第一反应没想出来怎么做，回头做的。思路是设置一个变量 t，然后 dV/dt=dV/dl*dl/dt。可惜做的时候没有捋清楚自己最后要求的东西是什么（最后把 dV/dt 的值代入了 dV/dl 里，求 dV/dt 去了，导致选择成了 B
 
 ![5](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC7FrEr7zMIDjCKF1U78K7Rgd2sjW8wACnBRrG_OMkVTeM7wijJh2iAEAAwIAA3cAAz0E)
 
@@ -50,21 +50,21 @@ I1很好证明，直接`sinx<x`就可以了。对于I2，我自己的思路是�
 
 ![6](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC7JrEr8SHL7ewKz81l7wCDNcmKjwvwACnhRrG_OMkVQeiQ_1hl3IxAEAAwIAA3cAAz0E)
 
-fxy存不存在
+fxy 存不存在
 
-这道题分析分析的是没错的，但是在计算fyx的时候，只算了f(x，0)，而没有计算除以x，所以导致错误。本质是对草稿纸利用的不规范。所以言归正传，好好用草稿纸，不要在卷子上打草稿。草稿字写小一点
+这道题分析分析的是没错的，但是在计算 fyx 的时候，只算了 f(x，0)，而没有计算除以 x，所以导致错误。本质是对草稿纸利用的不规范。所以言归正传，好好用草稿纸，不要在卷子上打草稿。草稿字写小一点
 
 ![8](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC7NrEr82xNjXL9vT4taVbR1Ruo8iAAOfFGsb84yRVDjFAAGM613WZgEAAwIAA3cAAz0E)
 
 对`A*`的`*`不熟悉
 
-解决了上述问题，其实就是求A的逆。然后这道题我选的是求得A，当然求得这个A也错了。这道题给的教训是：对于单位矩阵变形，也要踏踏实实地去计算逆，而不是脑子想想
+解决了上述问题，其实就是求 A 的逆。然后这道题我选的是求得 A，当然求得这个 A 也错了。这道题给的教训是：对于单位矩阵变形，也要踏踏实实地去计算逆，而不是脑子想想
 
 ![9](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC7RrEr9U1O10ip6Ek0HTvAmvQW65ZAACoBRrG_OMkVTIi9Qq_52WiQEAAwIAA3gAAz0E)
 
-第4个小问没去看
+第 4 个小问没去看
 
-1，2，3都不难证明。对于4，注意是存在，所以随便找一个就好了。随便找一个P=A，迎刃而解。
+1，2，3 都不难证明。对于 4，注意是存在，所以随便找一个就好了。随便找一个 P=A，迎刃而解。
 
 ![10](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC7VrEr9rvr-37Omvokretmo8-NSznAACoRRrG_OMkVReaxaLhQsoGQEAAwIAA3cAAz0E)
 

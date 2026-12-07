@@ -1,6 +1,6 @@
 ---
 title: 武忠祥高数强化 2 刷
-published: 2026-10-01
+published: 2026-08-15
 image: /covers/npee-wqmath.webp
 description: 考研冲刺前的总结 —— 错题本（数学） · 武忠祥高数强化 2 刷
 category: 考研

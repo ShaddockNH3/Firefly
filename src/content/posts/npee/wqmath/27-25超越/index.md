@@ -72,7 +72,7 @@ draft: false
 
 ![9](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC6trErs4gSPIRHYRPN6NsGn7lQdbDQACihRrG_OMkVQy3TM2aFrmOQEAAwIAA3cAAz0E)
 
-这道题不应该错，因为这道题是增广矩阵，所以得+1，漏了这个+1。
+这道题不应该错，因为这道题是增广矩阵，所以得 +1，漏了这个 +1。
 
 ![17](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCuJrAWbVEVGOBAABlM6I6daSWrOF8TgAAu0Xaxun9RBUxaHg-rl-duUBAAMCAAN3AAM9BA)
 
