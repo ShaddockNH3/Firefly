@@ -442,6 +442,20 @@ In one series of studies, researchers instructed Chicago-area commuters using pu
 
 碰到不认识的词，根据语境推测模糊过去。
 
+### 2022 翻译最终
+
+> ① 尽管我们竭尽所能，有时我们的画作也**很少能**如最初计划那般呈现。
+>
+> ② 光线的改变，绘画材料的限制，技术和经验的缺乏，意味着你开始时尝试达到的**目标**，可能并不会如你**预期**般**实现**。
+>
+> ③ 尽管这种情况会令你感到沮丧和失落，但**事实证明**这对你而言是好事。
+>
+> ④ 预期之外的结果有两个好处：你会极快地学会如何处理失望，并意识到，当一扇门关上时，另一扇门会打开。
+>
+> ⑤ 你也会很快学会适应，**并想出**解决绘画中出现的问题的创造性方法，且**跳出思维定势思考将成为**你的第二天性。
+>
+> ⑥ 事实上，创造性的问题解决技巧在日常生活中极其有用，**凭借这些技巧**，当问题出现时，你更有可能找到**解决办法**。
+
 ## 英语作文
 
 ### 自己写的+AI 精修
@@ -514,7 +528,9 @@ Li Ming
 
 #### 2021 大作文
 
-ai 原来给了 9 分。
+分析某个事物本身分类的范文。
+
+ai 原来给了 9 分，优化为 11 分。
 
 The chart shows the way citizens exercise. Exercising alone accounts for 54.3% and exercising with friends takes up 47.7%, which rank at the top. The remaining two ways are exercising with family and group activities, accounting for 23.9% and 15.8% respectively.
 
@@ -529,6 +545,68 @@ The chart shows the way citizens exercise. Exercising alone accounts for 54.3% a
 Three forces explain it. The first is pressure. After studying or working all day, citizens face great pressure, so what they need most is a quiet space to relax. Exercising alone is the best choice that helps them clear their minds. The second is the lack of time. People are always busy with work, so what makes exercising with friends popular is that it saves time while helping them share their feelings. The third is society. We are people who need social interaction, so we still want to accompany our family and join group activities.
 
 The trend will not slow down by itself. For citizens, what they should do is to balance their ways of exercising. That is how regular exercise enriches a life.
+
+#### 2022 小作文
+
+AI 一样给的 7 分，不过我觉得 7 可以了吧，抄的 2021 作文（因为类似）
+
+Dear International Students,
+
+I hope this email finds you well. I am writing to invite you to participate in a campus food festival and tell you some details.
+
+The food festival is about communicating with each other through food, which takes place from 2 p.m. to 10 p.m. on Sunday on the school playground. There will be many activities, including a food knowledge contest, food tasting, and so on. What I recommend most is the cooking contest, where everyone can enjoy food and participants can get a lot of money as a reward.
+
+I hope you can come! If there is anything that doesn't suit you, tell me; a line by Friday is enough.
+
+Yours sincerely,
+
+Li Ming
+
+#### 2022 大作文
+
+AI 原本给的是 9 分。
+
+分析某个事物的变化范文
+
+11 分
+
+The chart tracks the total and rural express delivery in China from 2018 to 2020. The total delivery moved from 51 billion to 83 billion, while that of the countryside moved from 12 billion to 30 billion. The percentage of the countryside rose from 23.5% to 36.1%—12.6 points, which is no accident.
+
+Three forces explain it. The first is national. With the reform and opening-up, transportation developed rapidly, and it became much more convenient to travel from cities to the countryside. The second is commercial. Old people also have their own smartphones, so they can buy many things online. Moreover, the products online may be more durable and cheaper than those in villages. The third is the youth. Today, more and more young people go back to the countryside because they want to develop their hometowns, which gives them more opportunities to buy things online. Therefore, the delivery volume increases a lot.
+
+The trend will not slow down by itself. For young people, what they should do is to develop the delivery industry in rural areas. That is how a curve becomes a life.
+
+13 分范文
+
+The chart tracks the total and rural express delivery volume in China from 2018 to 2020. The total delivery moved from 51 billion to 83 billion, while that of the countryside moved from 12 billion to 30 billion. What is most striking is that the share of the countryside rose from 23.5% to 36.1%—12.6 points, which is no accident.
+
+Three forces explain it. The first is national. With the rapid development of transportation, it became much more convenient to deliver goods to rural areas, which lays a solid foundation for this growth. The second is commercial. Nowadays, even old people have smartphones that allow them to buy many things online. What makes online shopping so popular is that products online are often cheaper and more durable than those in villages. The third is the youth. Today, more and more young people who want to develop their hometowns choose to return to the countryside, which directly drives up the rural delivery volume.
+
+The trend will not slow down by itself. For young people, what they should do is to seize this chance and develop the delivery industry in rural areas. That is how a curve becomes a life.  
+
+### 2023 小作文
+
+给了 6 分。
+
+Dear David,
+
+I hope this email finds you well. I am writing to give you some advice and tell you the reasons why you should go to the robot show.
+
+The art exhibition takes place in the city center, which is 10 km away from our home, while the robot show is just 1 km away, so we can easily ride a bike there. What I consider most is that you major in robotics, so going to see some new tech may be a better choice. Besides, the art exhibition opens at 9 a.m. and closes at 1 p.m., while the robot show runs from 2 p.m. to 10 p.m. I have time in the afternoon and want to go to the robot show with you.
+
+Hope these tips are helpful to you!
+
+Yours sincerely,
+
+Li Ming
+
+彻底拉黑 14 p.m.：以后写时间，只要出现 a.m. / p.m.，数字死守 1～12；想写 14 点、22 点就只写 14:00、22:00。
+
+Besides（此外）vs. Otherwise（否则）：换理由时永远用 Besides / Moreover，千万别顺手写成 Otherwise。
+
+动词作主语必加 -ing：写完 so / and 后面如果直接跟动词作主语（如 going to see...），第一时间把 -ing 加上。
+
+小作文主要感觉还是语法问题。
 
 ### 一、上手
 
