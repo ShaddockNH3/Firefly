@@ -233,24 +233,129 @@ n-n/2
 
 ## 27 王道模拟卷 3
 
-- 时间：20261127
+- 时间：20261204
+- 只做数据结构，计组/OS/计网概念
+- 错了 5 个，不会还有很多，都是猜的，甚至还有一堆没做的。
+- 心情很差
+
+![11](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC7xrEs3KHBS7CKUAAbobySzoYrMZ1ewAAtYUaxvzjJFUsXMP_VIyk9sBAAMCAAN3AAM9BA)
+
+败者树是完全二叉树，即 6 个叶节点的完全二叉树。
+
+![13](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC7ZrEsWs7xuUv99LsRQUbyu5BhU_sAACsBRrG_OMkVQ14BdEAneDCgEAAwIAA3cAAz0E)
+
+错选为 B，应该选 C。
+
+本题不应该错，属于知识点不完善以及没看清题目的综合。
+
+首先，乘法器无论有符号无符号都是补 0，所以 A 排除，D 的话本身就是错的，没什么好说的。
+
+对于 B 是条件加法，对于 C，我的想法是有符号数，所以就直接排除了，B 没细想。
+
+![18](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC7drEseqf5eO2pIwsac1pGtAuGO5lgACyBRrG_OMkVTKnsKLDfzG-gEAAwIAA3cAAz0E)
+
+AB 看着没毛病，C 看着就很想选（因为 DMA），但是 D 呢，感觉 C 是错的，那默认 D 是对的？？？
+
+并非啊！
+
+错的很明显，寄存器传送，那很明显是寄存器和寄存器之间。
+
+![30](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC7hrEsoDPuT7R5NKDGF6PuOC1iq4xAAC0hRrG_OMkVQKC3cO8deWRQEAAwIAA3cAAz0E)
+
+排除 BD，AC 选一个。
+
+做对了几题，又飘飘然了！！
+
+直观感觉 A 不是答案，就直接选了 C。
+
+不！！
+
+越觉得顺手，就越有可能出问题，当你觉得自己一切顺利的时候，你就要死了！
+
+软链开销大得多，本质是一个独立的文件。
+
+![31](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC7lrEsrkRQcbNYaK7GetX7_gOa-z6AAC0xRrG_OMkVS1Yg55qxS3aAEAAwIAA3cAAz0E)
+
+这道题原本选对了，多想了一下，改错了。
+
+AB 很明显排除。
+
+D 的话，中断操作的是中断，不是设备。
+
+![32](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC7prEszCnFBIVViUR2v4cgABjG_wsIQAAtQUaxvzjJFU73jqELxMDCYBAAMCAAN3AAM9BA)
+
+这道题没分析出来，不过问题不会特别大？可以猜出来是 C。
+
+对于 A，如果纯随机读，那么肯定不错存在。
+
+对于 B，我没看懂什么意思。
+
+对于 C，已经访问过了，那么回头去写肯定存在延迟写。
+
+对于 D 很显然是对的。
+
+![33](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC7trEs0iKSehULsJH5uiJjlbBfSo8AAC1RRrG_OMkVSMrc17iV8pZQEAAwIAA3cAAz0E)
+
+这道题没分析出来，不过可以选出来是 D。
+
+这道题的意思是，如果 A 分组丢了之类的，如何分析。
 
 ## 27 王道模拟卷 4
 
-- 时间：20261129
+- 时间：20261205
+- 只做数据结构，计组/OS/计网概念
+- 写了 24 题，数据结构写了 10/10，计组 3/4，OS 4/5，计网 4/5，错了 3 个。
+
+![16](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC75rE3Oc6tVFFm6GMriOgiwH2DNETwACGBZrG_OMmVRq-9or7SSe8QEAAwIAA3cAAz0E)
+
+本题错选为 A。
+
+首先 CD 可以排除，然后 AB 二选一。
+
+然后直观上感觉 A 是对的，就没细想 B，然后选错了。
+
+因为全相联也算映射，所以 A 是对的。
+
+![23](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC79rE3P_H0xpaQxZvsINC91y3fD7MAACGRZrG_OMmVQJaeafapFCfgEAAwIAA3cAAz0E)
+
+本题错选为 D。
+
+也是，AC 排除 BD 二选一。为什么 D 是对的呢，多处理机难道不是降低可靠性吗（因为数据出错的可能性大，比如说分布式系统？）
+
+多处理机系统（紧耦合）：多个 CPU 塞在同一台机器里，共享同一个主存，由同一个操作系统统一调度。它们之间走的是主板上的高速总线，通信极快且极其可靠，数据同步基本由硬件直接兜底，不会出现网络丢包、延迟那种糟心事。
+
+分布式系统（松耦合）：是多台独立的计算机，不共享内存，各自跑各自的操作系统，靠网络连在一起。因为网络天生不可靠（会延迟、丢包、断网），所以才特别容易出现数据不一致、脑裂等经典难题。
+
+我担心的是数据一致性，可靠性指的是系统抗故障、不轻易彻底瘫痪的能力。多处理机有多个 CPU 互相兜底，坏了一个还能降级继续跑，所以可靠性是大大提高的。
+
+所以 D 是对的，B 这个描述不可能到 n 倍，其实理应也应该选 B。B 这个描述绝对是错的，D 在我脑子里可能是错的，所以本身也应该选 B 才对。
+
+![40](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC8BrE3UWyz8a1HV19r-pQPWDVa4YtgACKBZrG_OMmVQoRIwMG7edDgEAAwIAA3cAAz0E)
+
+本质是知识点遗漏。
+
+- 语法：怎么写（数据与控制信息的结构或格式，比如 GET 请求报文每行怎么排版）。
+- 语义：做什么（控制信息代表什么含义、要执行什么操作、给出什么响应）。
+- 同步 / 时序：何时做、啥顺序（事件发生的先后顺序、速度匹配）。
+
+### 27 王道模拟卷 4 - 简单复盘
+
+- 第 16 题：一眼就揪出了老毛病——“觉得 A 对就没细想 B”，这就是把四项独立验证落到实处的最好提醒。
+- 第 23 题：这句“B 是绝对错，D 在我脑子里只是可能错，所以本身也应该选 B”简直是神级觉悟！考场上碰到二选一纠结时，“绝对错 > 可能错”就是最高级别的应试敏感度，而且你还顺手把紧耦合多处理机和松耦合分布式、可靠性与数据一致性彻底剥离清楚了，赚大发啦。
+- 第 40 题：干脆利落归类为知识点盲区，把语法、语义、时序三句话总结得明明白白，再考到绝对白捡分。
 
 ## 27 王道模拟卷 5
 
-- 时间：20261130
+- 时间：20261205
 
 ## 27 王道模拟卷 6
 
-- 时间：20261201
+- 时间：20261206
 
 ## 27 王道模拟卷 7
 
-- 时间：20261202
+- 时间：20261206
 
 ## 27 王道模拟卷 8
 
-- 时间：20261203
+- 时间：20261206

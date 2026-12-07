@@ -1,6 +1,6 @@
 ---
 title: 计组王道选择题 1 刷（补）
-published: 2026-10-01
+published: 2026-03-21
 description: "考研冲刺前的总结 —— 错题本（408） · 计组王道选择题 1 刷（补）"
 image: /covers/npee-wq408.webp
 category: 考研
@@ -13,9 +13,8 @@ subject: "408 错题本"
 unlisted: true
 draft: false
 ---
-## 计组王道选择题 1 刷（补）
 
-### 计组王道选择题 1 刷第 1 章
+## 计组王道选择题 1 刷第 1 章
 
 ![1.2.5](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAhBqx74qXxEDY63kUIb8GyY-_oofdAACHBNrGz_BQFYBv7FfOvSdoAEAAwIAA3gAAz0E)
 
@@ -35,7 +34,13 @@ draft: false
 
 第 5 题错选为 B。本题没有搞清楚谁为谁提供服务，纯凭感觉选的。对于这道题，正确的理解方式应该是 2 刷那样，谁为谁提供服务。机器语言是硬件本身的，操作系统是最接近硬件的一层软件。
 
+> 20261207 按：放在写完 2026 真题的角度来看，应该是：硬件具体实现 -> 微架构（逻辑实现）-> ISA -> 操作系统 -> 汇编 -> 高级语言。
+
 第 6 题错选为 B。ISA 是指令体系结构，是计算机软/硬件之间的接口，而微体系结构是处理器内部的硬件组织方式，用于实现 ISA 定义的功能。如果说 ISA 定义了做什么，那么微架构定义了怎么做。以 x86 为例，不同的处理器遵循同一套规范，但是内部组织方式差别显著。根据课本 p6 的材料再来看这道题：对于 A，显然是错误的，机器上执行的只有机器指令；对于 B，ISA 定义指令功能，定义了指令格式，操作类型，寻址方式，可访问寄存器等，因此强关联硬件；C 由材料可知；对于 D，即便是解释类语言，也并非一一对应，一条可能会被翻译为多条机器指令。
+
+> 20261207 按：C 肯定是对的。
+>
+> 这里还可以再辨析一下 ISA，ISA 是什么？ISA 是指令体系结构，决定的是什么？程序员是否要关心，比如说指令本身，数据类型，程序员可见寄存器，存储，异常处理；但是比如说对于程序员不需要关心的，你是什么架构，用的什么流水线，程序员完全不需要取额外适配。
 
 ![1.3.4](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAhFqx75xpIHo-SvV4oMPbhRsEdwBygACHRNrGz_BQFZMGjkYJBt5MwEAAwIAA3gAAz0E)
 
@@ -47,6 +52,8 @@ draft: false
 > - D. 计算机组织
 
 错选为 B。CPI 指的是一条指令平均需要多少时钟周期，显然和时钟频率无关。
+
+> 20261207 按：CPI 当然与时钟频率无关。
 
 ![1.3.7](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAhJqx76FkLCZdzoSZ5hwN0y_h_8a5wACHhNrGz_BQFa1FI5lAmgIkwEAAwIAA3gAAz0E)
 
@@ -60,7 +67,9 @@ draft: false
 
 错选为 C。原因和 2 刷时一致，没有理解字长也是评价计算机系统性能的指标。
 
-### 计组王道选择题 1 刷第 2 章
+> 20261207 按：现在看来，这个就必须要好好分析了。为什么是全部，比如说一台机器只支持 32 位，那么是不是送数据得送 2 次？（对于一个 double 型的数？）
+
+## 计组王道选择题 1 刷第 2 章
 
 ![2.2.11](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAhNqx767Lyr1C7wP-NYcVjaMMx8GmgACHxNrGz_BQFYt916U1ZFOzgEAAwIAA3gAAz0E)
 
@@ -72,6 +81,8 @@ draft: false
 > - D. 模 4 补码，在算术与逻辑单元中为一个符号位
 
 本题错选为 C。模 4 补码指的是两个符号位进行运算，对于这个细节，尤其需要注意在存储的时候不可能出现 10，01 等情况，存储的符号是确定的，也就是必然为 00 或者 11，因此只需要存储 1 位即可。
+
+> 20261207 按：阴。
 
 ![2.2.18](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAhRqx77fcregJ1fkcyt8-_9F8ISzEAACIBNrGz_BQFYjP6UnwQGndQEAAwIAA3gAAz0E)
 
@@ -91,7 +102,11 @@ draft: false
 
 第 18 题错选为 C。本题没有理解加法器的底层原理，对于加法器而言，-y 只取反码，而最后的 +1 靠的是 cin 前一位的进位。
 
+> 20261207 按：按照十进制走这类题肯定就不会错。
+
 第 19 题错选为 C。与 18 题一样的错误。
+
+> 20261207 按：错这种题，肯定是当初没搞明白什么是 OF 之类的，现在再错这种题可以跳了。
 
 ![2.2.21](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAhVqx7733USZSctBMxU0wneN2ELsXAACIRNrGz_BQFat0KVGcuZo2QEAAwIAA3gAAz0E)
 
@@ -104,6 +119,8 @@ draft: false
 
 第 21 题错选为 B。DCH 即 1101 1100，×2 即 1011 1000，-2y 的补码也就是 0100 1000，所以 0100 0100H+0100 1000H=1000 1100H。由于原来是两个正数相加，却得到了负数，所以溢出（根据草稿来看其实是算对了，但是想错了）。
 
+> 20261207 按：一样，现在再错这类题可以跳了。
+
 ![2.2.29](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAhZqx78UWg--XLfeoBxFkYFZ67xdKwACJBNrGz_BQFZDgnqfyVfFUAEAAwIAA3gAAz0E)
 
 > 【2018 统考真题】假定有符号整数采用补码表示，若 int 型变量 x 和 y 的机器数分别是 FFFF FFDFH 和 0000 0041H，则 x、y 的值及 x-y 的机器数分别是（ ）。
@@ -115,6 +132,8 @@ draft: false
 
 本题错选为 D。？我自己都看不懂我自己的草稿了。首先根据 FFFF FFDFH 可知 x=-1-32=-33，y=65……我大概知道我为什么错了，直接把 y 当 41 算了，导致全错了。
 
+> 20261207 按：十六进制和十进制一定是要看清楚，真题在这里也会阴你，比如说 2022 真题页表那个。
+
 ![2.2.31](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAhhqx78v8J5sGQHwwi9Mcp3NEAr5vwACJhNrGz_BQFZhhNvYBp4rnAEAAwIAA3gAAz0E)
 
 > 【2018 统考真题】减法指令 "sub R1, R2, R3" 的功能为 "(R1)-(R2)→R3"，该指令执行后将生成进位/借位标志 CF 和溢出标志 OF。若 (R1) = FFFF FFFFH，(R2) = FFFF FFF0H，则该减法指令执行后，CF 与 OF 分别为（ ）。
@@ -125,6 +144,8 @@ draft: false
 > - D. CF=1，OF=1
 
 本题错选为 B。FFFF FFFFH=-1,FFFF FFF0=-1-15=-16。OF=0，而对于 CF 也为 0。本题本质上是没有理解 CF 到底是怎么计算的。
+
+> 20261207 按：CF 如何计算的？再错可以跳了。
 
 ![2.3.7](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAhlqx79d3ttTD1Dqwu4hF4CIuc5kbAACJxNrGz_BQFb53m3Ffxz-QAEAAwIAA3gAAz0E)
 
@@ -144,9 +165,13 @@ draft: false
 
 第 7 题错选为 C。原码≠无符号数。
 
+> 20261207 按：如题。此外可以注意，移码没有特殊说明默认移 128。
+
 第 8 题错选为 B。与非规格浮点数相比，D 更对，但是为什么呢？因为规格化的意思就是把高位 0 抹去，只让有限的位数用来表述数字。
 
-### 计组王道选择题 1 刷第 3 章
+> 20261207 按：当然是精度问题。
+
+## 计组王道选择题 1 刷第 3 章
 
 ![3.1.10](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAhtqx7-cZg4HSFnzJfIUV4ds1OFWwwACKBNrGz_BQFZqrvlZgy9mnQEAAwIAA3gAAz0E)
 
@@ -167,7 +192,11 @@ draft: false
 
 第 10 题错选为 C。对于 1，显然正确，这就是 cache 思想；对于 2，虚拟存储器中主存和辅存之间的数据调动对于机器级语言程序员是透明的，但是再往上就不是了；对于 3，CPU 与主存交换信息可以不经过 cache，例如直写法。
 
+> 20261207 按：重新分析了一遍，和上述分析一样。
+
 第 11 题直接看的答案。每次读出 16b=2B，由于存储周期是 250ns，1s 内由 1s/250ns=1/(250×10^-9)=10^9/250=4×10^6 个周期，所以 4×10^6×2B=8×10^6B/s，也就是 C。
+
+> 20261207 按：当然，现在看来错这种题可以跳了。更多的是塞在大题的一个小空，或者是考第 6 章。第 6 章那个也很阴，得读题，而不是想当然走。
 
 ![3.2.6](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAhxqx7_LjzCf79HNzwEJ_KVFFQpD-QACKRNrGz_BQFZOAAEfiOGygWMBAAMCAAN4AAM9BA)
 
@@ -182,6 +211,8 @@ draft: false
 
 不需要统一编址的概念来源于 IO 设备。IO 设备有两种编制方式，一种是独立编址，例如 x86，地址可以相同，但由于属于不同的地址空间，所以不会发生冲突。CPU 通过专门的 IO 指令例如 in，out 来访问 IO 端口；统一编址将部分主存空间分配给 IO 端口，使 IO 端口与内存单元共享哦同一地址空间，CPU 使用普通的访存指令即可访问 IO 设备。
 
+> 20261207 按：考虑挖出来某位是 rom，其他是 ram 之类的。
+
 ![3.2.9](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAh1qx8AIXHwvFyoYUFhjJHBCpui8jgACKxNrGz_BQFYo3j85whR2QwEAAwIAA3gAAz0E)
 
 > 某一 DRAM 芯片，采用地址复用技术，容量为 1024×8 位，该芯片的地址引脚和数据引脚总数至少是（ ）。
@@ -192,6 +223,8 @@ draft: false
 > - D. 17
 
 本题错选为 A。DRAM 采用地址复用技术，所以 8 数据线 +10/2 地址线=13。
+
+> 20261207 按：初见杀，注意 DRAM 默认地址复用即可。
 
 ![3.2.12](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAh5qx8CG93bHFN3yZ9FtKd6TCzcUFQACLhNrGz_BQFbqgjpmgoTKqwEAAwIAA20AAz0E)
 
@@ -211,7 +244,11 @@ draft: false
 
 第 12 题错选为 C。主存不包括 cache，而对于主存而言，其内部包含 BIOS，所以有一部分的 ROM。
 
+> 20261207 按：说到主存不包含 cache，突然反应过来，主存里有没有 SRAM？应该是有的，因为 DRAM 刷新是要用到 SRAM 的。但是感觉并不是主流说法，实在找不到说法再选。主存还是主要由 DRAM（以及部分 ROM）组成。
+
 第 13 题错选为 A。EPROM 采用的是电擦除，擦除次数有限，这里的随机存储器指的是 RAM，显然不可以作为 RAM。
+
+> 20261207 按：显然是 B 只能说。
 
 ![3.2.19](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAh9qx8DvKdjMPdCQ5tlaSCiTp3VoIAACMBNrGz_BQFa7aNWxcZzplQEAAwIAA3gAAz0E)
 
@@ -224,6 +261,8 @@ draft: false
 
 本题错选为 A，DRAM 采用地址引脚复用技术，那么问题来了，如果数据线增加 8 根呢？和地址线是表示 2^n 不同，数据线表示的就是数据本身，也就是 8 位需要 8 根地址线，假设原本有 D 根地址线，那么也就是 (D+8)/D 倍。
 
+> 20261207 按：经典地址复用技术。
+
 ![3.2.21](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAiFqx8EI7jwK0OTwyjPutDEd1Rgq4gACMRNrGz_BQFbXzrvhdNvkkQEAAwIAA20AAz0E)
 
 > 某 DRAM 芯片容量为 4M×4 位，下列说法中错误的是（ ）。
@@ -234,6 +273,8 @@ draft: false
 > - D. 芯片有 4 个数据引脚
 
 本题错选为 A。对于 A，DRAM 采用地址引脚复用技术，即 2^22，所以是 11；对于 B，由于采用的是地址引脚复用，所以仅需发送两次信号即可；对于 C，一行是 2^11，而数据是 4b，所以是 8Kb；对于 D，显然正确。
+
+> 20261207 按：引脚复用。
 
 ![3.2.26](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAiJqx8EfJ7inCppG-ciURrPxNxKvfgACMhNrGz_BQFaOwLNNtx53QgEAAwIAA3gAAz0E)
 
@@ -258,6 +299,8 @@ draft: false
 2. 类比遍历二维数组，假设恰好要取 0、4、8、12，会被一直卡
 3. 预取失败，也就是预测分支先执行了一些，结果浪费指令
 
+> 20261207 按：经典问题了，放在现在这个阶段真的没什么可说了。这个没什么可说的。
+
 ![3.3.2](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAiNqx8G5464nDrb_tXVOIHzjHmU6uwACMxNrGz_BQFYlfIj-JrTBigEAAwIAA3gAAz0E)
 
 > 80386DX 是 32 位系统，以 4B 为编址单位，当在该系统中用 8KB（8K×8 位）的存储芯片构造 32KB 的存储体时，应完成存储器的（ ）设计。
@@ -268,6 +311,8 @@ draft: false
 > - D. 字位均不扩展
 
 本题错选为 C。显然这道题只需要字扩展即可。本题属于想当然的低级错误。
+
+> 20261207 按：2026 真题，小小的一个简单反套路，考的低位。
 
 ![3.3.6](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAiRqx8MPxFbJiwYoHlq9jZxRqgVsVwACNRNrGz_BQFYK9YDPnv8WeQEAAwIAA3gAAz0E)
 
@@ -287,6 +332,8 @@ draft: false
 
 第 6 题错选为 B。对于这道题尤其需要注意高位和低位。这道题 4K×4 位需要 16 个，也就是位扩展 + 字扩展，其中字扩展需要 4，而 16KB 总共占 2^14 个地址，所以也就是需要第 13 和第 14 个地址（从 1 开始算起），对应到题目里，也就是 A2 和 A3。本题错在想当然认为存储用满。
 
+> 20261207 按：注意范围和读题高低位。切忌不可想当然地按照经验走。
+
 第 7 题错选为 A。43FFH+1-4000H=4400H-4000H=400H=0100 0000 0000H，也就是 2^10，注意题设采用的是 4 块芯片，所以 2^10×16bit/4，从而选择答案。本题错在把 4 当 4 算，而不是当成 16 进制去算。
 
 ![3.3.6](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAiVqx8M90GupShB8AAG35yKq0hcz48sAAjcTaxs_wUBWefRy1D3rIdMBAAMCAAN4AAM9BA)
@@ -299,6 +346,8 @@ draft: false
 > - D. 16
 
 第 6 题错选为 B。对于这道题尤其需要注意高位和低位。这道题 4K×4 位需要 16 个，也就是位扩展 + 字扩展，其中字扩展需要 4，而 16KB 总共占 2^14 个地址，所以也就是需要第 13 和第 14 个地址（从 1 开始算起），对应到题目里，也就是 A2 和 A3。本题错在想当然认为存储用满。
+
+> 20261207 按：放在现在来看，这类题就是不能错的题了。
 
 第 7 题错选为 A。43FFH+1-4000H=4400H-4000H=400H=0100 0000 0000H，也就是 2^10，注意题设采用的是 4 块芯片，所以 2^10×16bit/4，从而选择答案。本题错在把 4 当 4 算，而不是当成 16 进制去算。
 
@@ -313,6 +362,8 @@ draft: false
 
 本题错选为 A。CFFFFH+1-90000H=D0000H-90000H=40000H=0100 0000 0000 0000 0000H，即 2^18，16K=2^14，所以需要 16 片。
 
+> 20261207 按：一样，这类题不能错。
+
 ![3.3.11](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAidqx8NuUv2DG2no6mfqiGnVf5OXtAACOBNrGz_BQFZ4X9jw3GmrNwEAAwIAA3gAAz0E)
 
 > 【2010 统考真题】假定用若干 2K×4 位的芯片组成一个 8K×8 位的存储器，则地址 0B1FH 所在芯片的最小地址是（ ）。
@@ -325,6 +376,8 @@ draft: false
 本题不知道为啥放进来了，而可能是当时没思路。8K×8bit/2K×4bit=8 个，而其中每 2 个组成一个完整的字，所以实际上其实是 4 个 2K×8bit 的芯片，由于默认采用的是高位交叉编址，2^13-1=10 0000 0000 0000-1=1FFFH。也就是说 A12 和 A11 可以用来当符号位，所以根据 0000 1011 0001 1111H 来看，是 01 组，也就是第 2 组，第 2 组起始地址是 0000 1000 0000 0000H，也就是 0800H。
 
 需要注意，这种题是求一个范围！
+
+> 20261207 按：真题，再错可以滚了。总结一下，计算其实没什么好说的，更多是初见杀，更多其实注意的应该是概念问题。
 
 ![3.4.2](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAihqx8OJhCZhpsEJFk2jTfVsgXN_DgACORNrGz_BQFakkthwkJkB-wEAAwIAA20AAz0E)
 
@@ -344,7 +397,11 @@ draft: false
 
 第 2 题错选为 C。对于 A，磁盘驱动器由磁道/柱面、磁头号/盘面号、扇区号组成，对于这一题的记忆可以联想磁盘的寻址，也就是磁盘移动磁盘/柱面是最好耗时的，而改变盘面不会那么耗时。
 
+> 20261207 按：也是一定要记住这个，磁道/柱面、磁头号/盘面号。
+
 第 3 题没选出来。显然 D 是错的，CPU 交换信息必须要经过 cache/内存。
+
+> 20261207 按：D 不是一看就是错的吗？
 
 ![3.4.5](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAilqx8PRSxKL4qo0CfUC-u7-a4OMzQACOhNrGz_BQFa29FI9OxPRUQEAAwIAA3gAAz0E)
 
@@ -393,6 +450,8 @@ draft: false
 
 第 9 题不知道为啥放这里了。读取时间：4KB/20MB/s=0.2ms；延迟：0.2ms；平均寻道时间：6ms；磁盘转到那个地方：10000 转/分，也就是 1 转/0.0001 分，所以半转也就是 0.00005min 也就是 3ms。总共加起来，也就是 9.4ms。
 
+> 20261207 按：神了，过了一遍，发现全是初见杀。后续熟悉起来就是很简单的考点了。
+
 ![3.4.11](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAipqx8PzqsnQfLUPc6Q_hpf_PP71NAACOxNrGz_BQFYsSj-h60_Y5wEAAwIAA3gAAz0E)
 
 > 【2015 统考真题】若磁盘转速为 7200 转/分，平均寻道时间为 8ms，每个磁道包含 1000 个扇区，则访问一个扇区的平均存取时间大约是（ ）。
@@ -403,6 +462,8 @@ draft: false
 > - D. 20.5ms
 
 第 11 题不知道为啥放在这里。7200 转/分=120 转/s，即 1 转/ 1/120s，也就是平均转半圈需要 1/240s 所以 8ms+1/240s=12.167ms。
+
+> 20261207 按：一样，真题现在过完一遍，感觉也是简单考点了。
 
 ![3.5.14](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAitqx8QOLc8QhVwj4DWwS7GgJmgycQACPBNrGz_BQFashudZaIWkfwEAAwIAA3gAAz0E)
 
@@ -416,6 +477,10 @@ draft: false
 本题错选为 B。直接映射，随即替换和全写法均不需要额外位，cache 本身需要一个有效位，对于标记信息，也就是 12 位 tag，所以最终需要 12+1bit 也就是 13bit。
 
 对于这题分析一下要存储的信息是什么，直接映射也就是说分成 64 组，“组”这个信息是可以算出来的，所以不需要保存，真正需要比较的是 tag。
+
+> 20261207 按：放在现在属于很简单很简单的考点，我觉得完全没必要再看。做这类题就是小心谨慎，以及注意题目里给的细节。
+>
+> 比如说默认要有有效位之类的。
 
 ![3.5.20](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAixqx8QkTfPCLuiEtZAF_gABbxrT6DcAAj0Taxs_wUBW2sPzUM3Qc1kBAAMCAAN4AAM9BA)
 
@@ -437,7 +502,11 @@ draft: false
 
 A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D：46/16=2，236/16=14。显然对比之下可以发现，本题应该选择 B。这道题错误是因为没有意识到多少号单元实际上指的不是块号。
 
+> 20261207 按：是，和这个分析的一模一样，要注意是块号还是行号，这个我错过很多次，从这里的小题到未来的大题。什么时候是块号，什么时候是单元，都得搞明白。
+
 第 21 题错选为 C。一点一点分析，1 个字=32bit=4B，所以块内地址为 2，由于采用全相联，没有 cache 行号，所以有 30bit 用来存 tag。cache 本身需要 1 个有效位，回写法需要 1 个脏位，所以总共是 32 位。由于存放的数据是 1 字，所以总共 64 位。
+
+> 20261207 按：估计是漏算了 tag 位，1 刷的时候。谁需要考虑进来，也是一个很重要的问题。
 
 ![3.5.25](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAi1qx8RDROjsksI7XMIVfXVEEB9zVQACPhNrGz_BQFb0bQfn7px7tQEAAwIAA3gAAz0E)
 
@@ -459,11 +528,15 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 
 或者可以注意下这种做法，其实不是时间戳。对于这个是固定顺序：第逻辑 0 换，第逻辑 1 换，到第逻辑 N-1 换，然后从逻辑 0 换。Logn 个。
 
+> 20261207 按：主要是当时以为 FIFO 是按照物理顺序存下来的。
+
 第 26 题错选为 A。主存块通常和 cache 的大小块一致，但是也只是块，而非 cache 容量，以三级 cache 举例，1 级缓存 64KB，二级缓存 1MB，三级缓存 32MB，所以容量是和 cache 块大小是无关的；而主存块从小变大，cache 缺失率会先变低再变高。块太大会导致总房间数 N 变小，从而产生抖动。
 
 但是和页表相比，页表的块越大缺失率越低，这是因为页表只存地址，不存数据，完全不会影响。事实上应该从视角的角度出发，假设 cache 角度为 32KB，块大小为 64 字节时，有 512 个 cache 行，而块大小变为 4KB 时，仅有 8 个 cache 块；假设主存有 16GB，不管采用页大小 4KB（四百万），还是采用 2MB 的页（8000 多），都不会发现太少而抖动的情况。页变大之后，TLB 还可以几乎完全命中。
 
 这是为什么呢，本质上是因为 cache 缺失只需要去主存读，也就是只需要花几 ns，而页表缺失需要去外存读，可能需要几 ms。
+
+> 20261207 按：2018 年的真题大题改编而来。
 
 ![3.6.2](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAi5qx8RkgstRpoqNLG7TjP2qRh5TbQACPxNrGz_BQFZsP27wnOpWEwEAAwIAA3gAAz0E)
 
@@ -485,6 +558,8 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 
 第 3 题错选为 C。学了操作系统就知道这道题应该是 D 了。
 
+> 20261207 按：这两个问题，可以说是考研 408 全程的缩影了，现在基本可以搞得明白这些问题。
+
 ![3.6.12](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAi9qx8R22cLyjC4ESaGy5v2Jl3MsggACQBNrGz_BQFaTUvQi7EIfSwEAAwIAA3gAAz0E)
 
 > 【2010 统考真题】下列命令组合的一次访存过程中，不可能发生的是（ ）。
@@ -496,7 +571,9 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 
 本题错选为 C。ABC 显然成立，分析 D，由于调入 TLB 的必在 Page 内，即便该进程下处理机，也会有专门的硬件将 TLB 内的有效位修改为 0，所以不可能出现 D 这种情况。
 
-### 计组王道选择题 1 刷第 4 章
+> 20261207 按：如题所示。和这个一并著称的问题是什么呢？2015 年 OS 的那个真题，纯问概念，没有全局分配，全局置换。
+
+## 计组王道选择题 1 刷第 4 章
 
 ![4.1.5](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAjBqx8SZSIOc3mFdxQGyDcny2t8yagACUhNrGz_BQFZkiaYpDOKXSQEAAwIAA20AAz0E)
 
@@ -509,6 +586,8 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 
 本题错选为 D。对于 ABD，本质上都是在控制程序流；对于 C，中断隐指令是程序由操作系统调度由 CPU 本身执行的（也就是硬件执行的指令），所以并不是程序控制类指令。
 
+> 20261207 按：程序控制类指令？当然中断隐指令不是。
+
 ![4.1.8](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAjFqx8ToNeclhDDTiCUZ_TY8vYIMgwACUxNrGz_BQFadCPnFQmHtJAEAAwIAA20AAz0E)
 
 > 在指令格式中，采用扩展操作码设计方案的目的是（ ）。
@@ -520,6 +599,8 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 
 本题错选为 A。回顾扩展操作码的概念，其并不是减少指令字长度，而是采用哈夫曼树的思想。使操作码长度随地址码的减少而增加，并没有减少指令的长度。（比如说操作码 1bit，地址码 3bit，以及操作码 3bit，地址码 1bit）。
 
+20261207 按：本题属于初见杀的想当然。扩展操作码设计出来当然是为了增加指令数量的。
+
 ![4.2.1](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAjJqx8bWsD7VMZVrs57ejN4DIDW-RAACWBNrGz_BQFbrKmfup0oS9AEAAwIAA20AAz0E)
 
 > 指令系统中采用不同寻址方式的目的是（ ）。
@@ -530,6 +611,8 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 > - D. 三者都正确
 
 本题错选为 D。属于想当然错误。对于 A，显然采用扩展操作码增加译码难度；对于 C，采用不同寻址方式和程序控制无关系，程序控制一般都是采用相对寻址。
+
+> 20261207 按：想当然的初见杀，放到现在我第一反应也是 D，然后再想想，D 怎么可能是对的。AC 显然不是。对于这类要全选的题，也是要时刻注意是否是正确的，找反例。有的时候描述并不那么显眼，比如说 TCP/IP 网络层不实现差错控制，题目如果是实现了那么就是错的。
 
 ![4.2.3](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAjNqx8brLD2i8aaaIg98l1aNDOU2vAACWRNrGz_BQFYzlqqh9c1RggEAAwIAA3gAAz0E)
 
@@ -556,9 +639,15 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 
 第 3 题错选为 C。一般而言，寄存器的个数非常少，所以最短的地址（如果有）是寄存器寻址。注意，这里指的是地址码，而不是最终需要获取到的地址位。
 
+> 20261207 按：当然是寄存器寻址。寄存器个数很少。
+
 第 4 题错选为 C。何为简化，也就是原来需要 2 个地址码现在只需要 1 个。对于隐含寻址而言，其操作数地址默认来自于 ACC。举两个例子，对于 1 位操作数的指令而言，不需要指明地址，因为已经隐含在 ACC 里了，例如取反，对于 2 位操作数而言，只需要指令一个操作数地址，另一个隐含在 ACC 里，例如相加。
 
+> 20261207 按：当然是隐含寻址，隐含寻址连这个位都没有。
+
 第 5 题错选为 D。显然，获取操作数最快的应该是立即数寻址，数本身就是操作数。
+
+> 20261207 按：当然是立即数寻址。
 
 ![4.2.9](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAjRqx8cEfVCBUcG5VM1QtIwVzzO4RQACWhNrGz_BQFYi-IPh8JP6aQEAAwIAA20AAz0E)
 
@@ -571,6 +660,8 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 
 本题错选为 C。PC 自动 + “1”。
 
+> 20261207 按：D，初见杀式错误。看到这个突然想起来，PC+"1"，这个“1”值得称道啊！
+
 ![4.2.15](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAjVqx8dZ-Ocm84XYD2zjr-PiGmHV1wACXBNrGz_BQFYks-VcHSDXmwEAAwIAA3gAAz0E)
 
 > 某计算机的主存容量为 4M×16 位，且存储字长等于指令字长，若该机能完成 97 种操作，操作码位数固定，且有直接、间接、基址、变址、相对、立即六种寻址方式，则相对寻址的偏移量范围为（ ）。
@@ -581,6 +672,8 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 > - D. (−256, +255)
 
 本题错选为 D。由于存储字长=指令字长，所以有 16 位可以存储指令。97 种操作意味着需要 2^7=128，也就是 7 位；而寻址方式有 6 种，所以需要 2^3=8，也就是 3 位存储寻址方式。还剩下 16-7-3=6 位，采用补码表示即 -32-31。
+
+> 20261207 按：不过还需要注意偏移范围和寄存器内存的东西是什么。存的东西一般是：(PC)+m+offset✖️m。这个 offset，和整个偏移，可以注意描述。
 
 ![4.2.17](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAjZqx8d0EaHs8aqdrHv0S9lIan5iSgACXRNrGz_BQFY3NHU4mIL4GgEAAwIAA3gAAz0E)
 
@@ -607,13 +700,19 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 
 第 17 题错选为 B。寄存器寻址意味着操作数在寄存器内，寄存器寻址意味着操作数的地址在寄存器里，一定要看清楚题目问了什么。
 
+> 20261207 按：问的是操作数地址。
+
 第 18 题没有理解题目的意思，这题的意思是说选两个选项。PC 当前值为 240，由于自动 + “1”，并且由题目可知地址为 2B，所以到了 242，290-242=48，由于 48=0000 0000 0011 0000H=0030H，采用小端方式，
 
 上面的解释是错的，可以联想真题的大题，得知事实上应该 + 指令长度的大小，也就是 3B，所以这里的 + “1”意思是 +3B，也就是到 243，290-243=47=0000 0000 0010 1111=002FH，由于采用小端方式，所以存储为 2F 00；同理，243-200=-43，-43=1111 1111 1101 0100=FFD5H，采用小端方式，即 D5 FF。
 
 之所以想错，是因为想着指令字长不可变。
 
+> 20261207 按：+"1"，然后做这类题的时候，还可以注意一个东西，也就是扩展，位扩展的时候，是符号扩展，还是直接扩展，这个值得称道。
+
 第 19 题错选为 A。LSB 指的是低地址部分。将 FF00H 扩展为 FFFF FF00H，即 EA=C000 0000H+FFFF FF00H=BFFF FF00H，由于采用的是大端法表示，所以 AB 存储在 BFFF FF00H 里，CDH 存储在 BFFF FF01H 里，00H 存储在 BFFF FF02H 里，FFH 存储在 BFFF FF03H 里。
+
+> 20261207 按：这道题是 2019 还是 2020 真题改编，放在现在来看就属于妥妥的简单题了。
 
 ![4.2.21](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAjdqx8fgeB-YG6_KPNchqwE99OJnxQACXhNrGz_BQFbUymLOAAFtXccBAAMCAAN4AAM9BA)
 
@@ -624,7 +723,9 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 > - C. 若 bgt 指令是有符号整数的比较，则转移条件可以是 SF⊕OF = 0
 > - D. 转移目标地址的范围是相对于 bgt 指令的前 127 条指令到后 128 条指令之间
 
-本题错选为 D，理由也是没有捋清楚这里的 + “2”的具体意思以及没有捋清楚 CF，OF 等的作用。题设说明采用双字节字长指令，即 1 指令长=2B，由于采用 Imm8，也就是 8 位数，范围为 -128-127，带入公式可得偏移的具体单位最后/2，即 D 选项。若 bgt 采用的是无符号整数的比较，如果两个数字相加没有溢出或者相减没有溢出，在无符号数里必然为正数，所以 CF=0，加上一个 0，所以转移条件就是 CF+ZF=0。若 bgt 是有符号数的比较，则有符号数溢出的标志为 SF，假设两个小负数相加，那么 SF=1，OF=0，1 异或 0=1，可得该选项错误。
+本题错选为 D，理由也是没有捋清楚这里的 + 2 的具体意思以及没有捋清楚 CF，OF 等的作用。题设说明采用双字节字长指令，即 1 指令长=2B，由于采用 Imm8，也就是 8 位数，范围为 -128-127，带入公式可得偏移的具体单位最后/2，即 D 选项。若 bgt 采用的是无符号整数的比较，如果两个数字相加没有溢出或者相减没有溢出，在无符号数里必然为正数，所以 CF=0，加上一个 0，所以转移条件就是 CF+ZF=0。若 bgt 是有符号数的比较，则有符号数溢出的标志为 SF，假设两个小负数相加，那么 SF=1，OF=0，1 异或 0=1，可得该选项错误。
+
+> 20261207 按：本质没捋清楚什么是 +2。
 
 ![4.3.2](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAjhqx8f-ym6qp9q1MOT5E4oNSc3bkQACYBNrGz_BQFaEHeLWlv_wcwEAAwIAA3gAAz0E)
 
@@ -646,6 +747,8 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 
 第 3 题错选为 A。由于采用小端存储，根据题目，xxxx 对应的是 imm 的机器码，所以由于 immm=-3=FFFDH，且采用小端存储，所以 2D FD FFH。
 
+> 20261207 按：纯低级错误啊，这个时候还没完全理解 OF 和 CF 标志文，所以这两题才是有问题的。
+
 ![4.3.6](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAjlqx8gXyVAx4fDUUOrtbQ01x1tcqgACYRNrGz_BQFajNokMTJkTIgEAAwIAA3gAAz0E)
 
 > 程序 P 中有两个变量 i 和 j，被分别分配在寄存器 eax 和 edx 中，P 中语句“if(i<j) { … }”对应的指令序列如下（左边为指令地址，中间为机器代码，右边为汇编指令），其中 jle 指令的偏移量为 0d：
@@ -660,7 +763,9 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 > - C. 8048479H
 > - D. 804847bH
 
-本题错选为 B。注意存储地址，i 存储在 eax 里，j 存储在 edx 里，由于题目为 i< j，显然这是不成立的，所以根据下一条指令需要跳转。根据题设可知 804846cH 为 2 字节指令，所以 PC=804846EH，再 +0dH，可得 27=16+11，也就是 D。
+本题错选为 B。注意存储地址，i 存储在 eax 里，j 存储在 edx 里，由于题目为 $i<j$，显然这是不成立的，所以根据下一条指令需要跳转。根据题设可知 804846cH 为 2 字节指令，所以 PC=804846EH，再 +0dH，可得 27=16+11，也就是 D。
+
+> 20261207 按：这道题属于是被阴了，i 和 j 这道题是反着给的。
 
 ![4.3.11](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAjpqx8iXlLwsAXFuytOhMhSFoBD-BgACZBNrGz_BQFb1rGcqz4N1pAEAAwIAA3gAAz0E)
 
@@ -675,6 +780,8 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 
 对于函数的栈帧，ebp+8 为传参的第一个参数，ebp+4 为返回地址，ebp+0 为 call 函数上一层的老 ebp，ebp-4 开始是局部变量。
 
+> 20261207 按：我也明显感觉再看一遍之下选 D。
+
 ![4.4.2](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAjtqx8kFOZJmy06MDIt0LN7V3F_BGAACZhNrGz_BQFae-5hGsK6fVgEAAwIAA20AAz0E)
 
 > 下列描述中，不符合 RISC 指令系统特点的是（ ）。
@@ -686,7 +793,9 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 
 本题错选为 B。显然 B 是 CISC 的系统特点。
 
-### 计组王道选择题 1 刷第 5 章
+> 20261207 按：这个不应该错了，真题我记得 2009，2025 都考过类似的。
+
+## 计组王道选择题 1 刷第 5 章
 
 ![5.1.4](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAjxqx8khMSK3MEf8_-2Il76nq3CvhgACZxNrGz_BQFYml-tXOZfFMAEAAwIAA3gAAz0E)
 
@@ -713,6 +822,8 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 
 根据上述分析可知，指令寄存器即 IR，用于暂存指令（因为 PC 会自动 + “1”，没法留住当前指令），地址寄存器用于暂存地址，例如存储 X 的地址。
 
+> 20261207 按：自然是程序计数器，也就是 PC。
+
 ![5.1.7](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAj1qx8lKwCAoISCRmqwtiw5wgFk4ngACaBNrGz_BQFYVFSubEd4RjgEAAwIAA20AAz0E)
 
 > 指令（ ）从主存储器中读出。
@@ -723,6 +834,8 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 > - D. 有时根据程序计数器，有时根据地址寄存器
 
 本题错选为 B。指令从哪里读出，根据上一题的分析可知，指令总是从程序计数器，也就是 PC 内读出。对于转移指令，可能会改变 PC 值，但是指令仍然是从 PC 里读出来的；对于地址寄存器 MAR，它可能存乱七八糟的东西。
+
+> 20261207 按：显然是总是从 PC 里。
 
 ![5.1.10](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAj5qx8l8iREXsRf_xIsMp-1jzz6WBgACbRNrGz_BQFb8NafO5VDTeAEAAwIAA3gAAz0E)
 
@@ -735,6 +848,8 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 > - C. II 和 III
 > - D. I、II 和 III
 >
+> 20261207 按：1 和 3，本质 PC 位数 = 存储器容量除以指令字长。这个的话，很多年真题都考了，比如 2010,2020,2022？
+>
 > 下列关于程序计数器（PC）的叙述中，错误的是（ ）。
 >
 > - A. 机器指令中不能显式地使用 PC
@@ -742,16 +857,18 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 > - C. 调用指令执行后，PC 值一定是被调用过程的入口地址
 > - D. 无条件转移指令执行后，PC 值一定是转移目标地址
 >
+> 20261207 按：现在看来，显然选 B，自动加的是引号 1。
+>
 > 指令寄存器（IR）的位数取决于（ ）。
 >
 > - A. 存储器的容量
 > - B. 机器字长
 > - C. 指令字长
 > - D. 存储字长
+>
+> 20261207 按：IR 位数取决于什么？当然是指令字！
 
 ![5.1.10 订](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAj9qx8mo9AO6AtEHAngCe2omBk6_4AACbxNrGz_BQFYhCblp4F0z7QEAAwIAA3gAAz0E)
-
-> [原图非题目：主人手写解析笔记截图]
 
 其实也不算，只要搞清楚一个公式就好了：PC = 存储容量 / IR。
 
@@ -770,6 +887,10 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 
 本题错选为 C。取指令，将指令从 PC 送入 IR，并且解析出指令本身，PC+“1”；分析指令，分析指令的寻址方式，计算出指令的操作数地址；访存；运行；写回。
 
+> 20261207 按：间址周期是什么，自然是分析指令，分析完指令后 MDR 是什么，肯定是操作数地址。
+>
+> 本质就是要把五段式给记清楚。
+
 ![5.1.23](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAkFqx8oCWyne5KqPmHyBa679IqagxAACchNrGz_BQFb6KO0r9e4sHwEAAwIAA3gAAz0E)
 
 > 【2016 统考真题】某计算机的主存储器空间为 4GB，字长为 32 位，按字节编址，采用 32 位字长指令字格式。若指令按字边界对齐存放，则程序计数器（PC）和指令寄存器（IR）的位数至少分别是（ ）。
@@ -782,6 +903,8 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 本题错选为 C。主存空间为 4GB，也就是 4×2^30B=2^32B，字长 32bit=4B。指令 32bit=4B。所以，PC，即程序计数器，可以用 2^32/2^2=2^30，即 30bit 来存储，剩下 2 位可以默认 00，指令寄存器是指令本身，即 32bit，所以本题应该选 B。
 这里解释一下按字边界对齐存放，也就是 0，4，8，12…
 
+> 20261207 按：按照之前说的那套去理解就很简单了（也就是前面分析下来的）。
+
 ![5.2.6](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAkJqx8qpscumTDKlW0RyWmC9rXSF3gACdhNrGz_BQFYaEZnlh5ne_gEAAwIAA20AAz0E)
 
 > 下列关于指令执行过程的叙述中，错误的是（ ）。
@@ -792,6 +915,10 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 > - D. 中断周期是在指令执行完成后出现的
 
 本题错选为 D。ACD 显然正确，对于 B，考虑 CISC，指令长度可能不相等，所以取的字节数可能不相等。
+
+> 20261207 按：B 不是一看就是错的吗？还是当时对总体的理解不全面啊。
+>
+> 对于 C，指令长度相同，所有指令取指令操作相同，这个为什么是对的呢？因为是取指令，而不是分析指令，注意细微差别。
 
 ![5.2.10](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAkNqx8rAWGr1oaK05fM-_xdaNluCrgACeBNrGz_BQFaFw2zq6Ud_4AEAAwIAA3gAAz0E)
 
@@ -806,29 +933,11 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 
 显然对于 A，指令操作码译码出来的东西得到这个指令的作用是什么，对于 B，指令寻址和数据寻址，人类可以知道指令寻址的方式有顺序寻址和跳跃寻址，数据寻址的方式有那 10 种，但是 CPU 不知道。例如跳跃寻址本质其实是和相对寻址是一样的。对于 D，指令和数据所在的存储单元的物理地址由操作系统分配，是透明的（采用页式存储）
 
-![5.3.2](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAkRqx8rpMh3U9PZTbtKzMzN65RAEswACeRNrGz_BQFZpiBoaUuEqVQEAAwIAA3gAAz0E)
-
-> 下列操作中，从开始到完成所持续的时间不一定等于一个时钟周期的是（ ）。
->
-> I. 单总线数据通路中完成一次主存读操作
-> II. 单周期 CPU 中执行一条完整指令
-> III. 单总线数据通路中，寄存器 R1 经内部总线传至寄存器 R2
-> IV. 流水线数据通路中，数据从一个流水段寄存器传入下一个流水段寄存器
-> V. 单周期 CPU 中完成一次 ALU 运算
->
-> - A. I、V
-> - B. I、III、V
-> - C. II、III、IV
-> - D. IV、V
->
-> 下列关于单周期 CPU 和多周期 CPU 的描述中，错误的是（ ）。
->
-> - A. 单周期 CPU 更容易支持复杂指令（如乘法、除法）
-> - B. 单周期 CPU 部件冗余大、利用率低，多周期 CPU 则刚好相反
-> - C. 单周期 CPU 在 1 个时钟周期内执行一条指令，CPI = 1
-> - D. 多周期 CPU 至少需要 2 个时钟周期才能执行一条指令，CPI > 1
+> 20261207 按：好几年真题都考过一模一样的分析范式，把这个分析范式掌握了即可。
 
 本题错选为 C。辨析一下这里的概念。CPU 主要由 CU 和数据通路组成，数据通路主要有操作原件（ALU）以及状态原件（MAR，MDR，PC 等）。
+
+> 20261207 按：上面漏了一题。
 
 ![5.3.8](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAkRqx8rpMh3U9PZTbtKzMzN65RAEswACeRNrGz_BQFZpiBoaUuEqVQEAAwIAA3gAAz0E)
 
@@ -851,6 +960,12 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 
 第 9 题错选为 D。对于 A，单周期的 CPU 如果支持乘除法，那么会让整个单周期更慢。对于 D，无论怎么编排 D，总是接近 1，不可能=1。
 
+> 20261207 按：单周期 CPU，多周期 CPU 的辨析，也是要注意的。对于 A，因为得是按最长的，所以是有问题的，直接把 A 选上就好了。
+>
+> 为什么多周期 CPU 至少需要 2 个时钟周期呢？多周期 CPU 的核心思想，是把一条指令拆成几个阶段（比如取指 IF、译码 ID、执行 EX、访存 MEM、写回 WB），每个阶段占 1 个时钟周期，阶段之间用寄存器（如 IR、MDR 等）隔开。
+>
+> 也就是第一个时钟周期取指令，第二个时钟周期译码。比较特殊的指令比如说空指令，即使是 nop，也得先取再译码，所以消耗 2 个时钟周期。
+
 ![5.3.13](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAkZqx8sZISv6JgT502H8MvsJoZyplwACexNrGz_BQFYLJWg8AAHUBDsBAAMCAAN4AAM9BA)
 
 > CPU 的读/写控制信号的作用是（ ）。
@@ -862,6 +977,8 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 
 本题错选为 B。即 Cin 和 Cout 线。Cin 代表想要写，Cout 代表进位读。显然 ABC 均正确，例如想要读数据，Cin=1，然后应该是数据流向 CPU，存储器流向总线。
 
+> 20261207 按：除了读写还可以有其他功能。
+
 ![5.4.17](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAkdqx8zF5Er9Bg471greK9GwL7bv_AAChxNrGz_BQFaBCN08p2AVogEAAwIAA3gAAz0E)
 
 > 通常一条指令对应一个微程序，一个微程序的周期对应一个（ ）。
@@ -872,6 +989,8 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 > - D. 工作周期
 
 本题错选为 C。辨析一下这里的概念：一条机器指令=一个微程序=若干个微指令，微指令=若干个微命令，微命令=微操作。所以一个微程序周期等于一个机器指令周期，所以也就等于指令周期。
+
+> 20261207 按：背书题，机器指令=微程序=若干微指令，微指令=若干微命令，微命令=微操作。
 
 ![5.4.22](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAkhqx84HtLpL3NrjdNJgCpmmUgiGXAACihNrGz_BQFaSKqNKoEedUgEAAwIAA3gAAz0E)
 
@@ -886,6 +1005,8 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 
 对于这道题，5 个互斥类对应 5，也就是 3bit，对于后续的，7+1 需要 3bit，3+1 需要 2bit，12+1 需要 4 比特，5+1 需要 3bit，6+1 需要 3bit，总计 3+2+4+3+3=15，控制字段为 15bit。
 
+> 20261207 按：09-26 真题只考过 1 次，不过还是得注意一下的。
+
 ![5.4.23](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAklqx84bMaP9xYBVLvm7UtaTcU-njwACixNrGz_BQFbWLqpNz99TDgEAAwIAA3gAAz0E)
 
 > 【2014 统考真题】某计算机采用微程序控制器，共有 32 条指令，公共的取指令微程序包含 2 条微指令，各指令对应的微程序平均由 4 条微指令组成，采用断定法（后继地址字段法）确定下条微指令地址，则微指令中后继地址字段的位数至少是（ ）。
@@ -897,12 +1018,14 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 
 本题错选为 D。对于 CPU，想要翻译指令需要利用 CU，CU 有两种翻译指令的方式，一种是硬布线控制器，另一种式微程序控制器，即在 CU 内部再放一个微型控制器。主存（RAM）里存着机器指令；而 CPU 内部的控制存储器（ROM/CM）里，存着微指令。
 
-所以本题的意思是说普通的 PC 来指明下一条机器指令，那么 CU 内部也是自然有一个μPC，也就是微程序计数器。所以，当一条微指令执行完之后，μPC 怎么知道下一条微指令在哪呢？
+所以本题的意思是说普通的 PC 来指明下一条机器指令，那么 CU 内部也是自然有一个 μPC，也就是微程序计数器。所以，当一条微指令执行完之后，μPC 怎么知道下一条微指令在哪呢？
 
 1. 增量方式，即计数器方式，也就是μPC 自动 +1
 2. 断定方式，即下地址字段方式，也就是当前微指令显式地指定下一条微指令，微指令包含下址字段，可以直接给出下一条微指令。在断定法种，每一条微指令的格式被分成了两半，操作控制字段，也就是存放 0 和 1，顺序控制字段，也就是下地址字段，里面存放着在控制存储器里的绝对地址。
 
 所以要确定总共有多少条（后地址）的，找绝对地址。总共 32 条指令，32×4=128，而需要额外的公共取值 2 个，也就是 128+2，总共 130。
+
+> 20261207 按：其实就是注意一下什么是下地址即可。
 
 ![5.5.10](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAkpqx85t3_6eSxcowbSDf8vFf5HBbAACjRNrGz_BQFbVx8RP6yopzgEAAwIAA3gAAz0E)
 
@@ -916,6 +1039,8 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 本体错选为 C。对于 C，内部异常的“响应”是在指令的执行过程中。当指令一条指令结束后的末尾进行响应？对于 D，~~内部异常处理完之后返回异常执指令的下一条执行，而不是本条~~。
 
 对于内部中断有三种情况，故障，陷阱和终止，分别对应返回本条，下一条，不反悔。对于外部中断一定是返回下一条指令执行，因为检查是在每条指令执行结束之后。
+
+> 20261207 按：三种情况，现在再错那没招了，属于是比较热的考点。
 
 ![5.6.12](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAktqx86jTr0Yx1MdTohhH17ebPxFuQACjhNrGz_BQFZdnaZueKYzJgEAAwIAA3gAAz0E)
 
@@ -949,9 +1074,14 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 对于 load-use 技术，指令 1，去内存里把数据读出来装进 R1，指令 2，立即使用刚刚读进 R1 的数据进行加法。指令 1 在 EX 阶段计算出来数据的地址，再 MEM 阶段访存取这个数据；指令 2 在 EX 阶段就要计算上一阶段取的数据（如果没有阻塞的话，则上一个指令处于 MEM），但是数据还在访问，怎么能取呢？所以阻塞指令二一个阶段，等待数据取完之后，把指令 1 的 MEM 通过软件方式发到指令 2 的 EX。
 
 这里需要注意，并不是所有的指令的 EX 阶段都是计算数，也有可能是计算数地址，然后在 MEM 访存。
+
+> 20261207 按：有什么问题吗？没什么问题。
+
 第 13 题错选为 A。经典 load-use，阻塞 1。
 
-### 计组王道选择题 1 刷第 6 章
+> 20261207 按：这类题真题考过很多次，比较值得注意的就是要认真仔细地读题。有没有说三种冒险如何处理，读题才是解决 408 的关键。
+
+## 计组王道选择题 1 刷第 6 章
 
 ![6.1.5](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAkxqyJlg7QvxDb48aia6EWhsBd7YpwACxxFrG6T-SFaXKtYQRlD8mwEAAwIAA3gAAz0E)
 
@@ -971,25 +1101,15 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 
 第 5 题错选为 B。取指令，分析指令（间指），也就是通过数据总线传输，all is data。
 
+> 20261207 按：all is data。
+
 第 6 题错选为 A。A 表述不全，除了主存地址之外还可以有 D 所说的东西。
 
-![6.1.9](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAkxqyJlg7QvxDb48aia6EWhsBd7YpwACxxFrG6T-SFaXKtYQRlD8mwEAAwIAA3gAAz0E)
-
-> 间址寻址第一次访问内存所得到的信息经系统总线的（ ）传送到 CPU。
->
-> - A. 数据总线
-> - B. 地址总线
-> - C. 控制总线
-> - D. 总线控制器
->
-> 系统总线中地址线的功能是（ ）。
->
-> - A. 选择主存单元地址
-> - B. 选择进行信息传输的设备
-> - C. 选择外存地址
-> - D. 指定主存和 I/O 设备接口电路的地址
+> 20261207 按：首先什么是地址总线？是不是主存和 IO 之间，所以肯定是 D。
 
 本题错选为 D。本题考虑来源于总线复用，但是也应该是控制总线，而不是控制单元。
+
+> 20261207 按：题漏了，应该是第 6.1.9 题。主存通过什么识别信息是地址还是数据？自然是总线类型。为什么总是想选 CU 呢？CU 是 CPU 内的东西，而不是主存上。
 
 ![6.1.11](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAk5qyJpl5RIaSSJyZsny86p3uYeJpgACzBFrG6T-SFZIVBMcJBIETAEAAwIAA3gAAz0E)
 
@@ -1030,6 +1150,8 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 
 第 14 题错选为 D。
 
+> 20261207 按：放在现在来看，自然是轻轻松松。主要是看看第 14 题控制总线是什么，控制总线传的永远是信号，所以只有 2,3。
+
 ![6.2.6](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAk9qyJq2bnCGV7oNsogQ3WNG-4CouwACzRFrG6T-SFZFqusJPfXXHAEAAwIAA20AAz0E)
 
 > 在异步总线中，传送操作（ ）。
@@ -1040,6 +1162,8 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 > - D. 按需分配时间
 
 本题错选为 A。异步总线方式按需分配。整理一下四种方式。
+
+> 20261207 按：异步总线按需分配。
 
 ![6.2.11](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAlBqyJran9UdPBxojowRbxXJnaCDPQACzhFrG6T-SFZEVv_7FWJ7mAEAAwIAA3gAAz0E)
 
@@ -1052,6 +1176,8 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 
 本题错选为 C。（本题算是略超纲，从 16 年之后就基本不考了）本题错误在于没有考虑异步串行通信的起始位和结束位。
 
+> 20261207 按：如题，这道题是 2016 真题大题改编。
+
 ![6.2.17](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAlFqyJwYppNdmHdUtKCedvNma3FXWAAC0RFrG6T-SFafESIt6vM-2gEAAwIAA3gAAz0E)
 
 > 【2017 统考真题】下列关于多总线结构的叙述中，错误的是（ ）。
@@ -1063,7 +1189,9 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 
 本题错选为 C。超纲题。
 
-### 计组王道选择题 1 刷第 7 章
+> 20261207 按：我当时选错是因为不理解什么是桥接器，用桥接器的原因是总线速度不匹配。
+
+## 计组王道选择题 1 刷第 7 章
 
 ![7.2.2](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAlJqyJ7cXwABz71M8MoK6q6EYriMUOQAAtMRaxuk_khWYd4YDyGUG14BAAMCAAN4AAM9BA)
 
@@ -1092,9 +1220,15 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 
 第 2 题错选为 B。IO 接口=设备控制器。
 
+> 20261207 按：IO 接口是什么，也就是设备控制器。自然选 D。
+
 第 3 题错选为 B。对概念理解有误，显然在统一编制的时候，不需要额外的地址线，只是将某一片特定的区域划给设备；而在独立编址下，需要。对于统一编址，例如 RICS，只能用 load 和 use 访存。
 
+> 20261207 按：AB 肯定是错的。独立编址下，主存和 I/O 端口同样是共用地址线的！它们靠的是不同的控制信号（比如专用的 M/IO# 控制线，或者不同的读写控制信号）以及不同的指令来区分，不是靠分开的地址线。这个一下没想到，属于知识点遗漏。
+
 第 4 题错选为。IO 接口的寄存器即 IO 端口，需要具备 3 个最基本的功能：数据寄存器，控制寄存器和状态寄存器。
+
+> 20261207 按：2,3,5 一定是有的。选 C。
 
 ![7.2.10](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAlRqyJ-hu0AOUoOgDPnfRIGTMbM_DwAC1BFrG6T-SFY44S0IDAne5gEAAwIAA3gAAz0E)
 
@@ -1114,7 +1248,15 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 
 第 10 题错选为 C。
 
+> 20261207 按：不要看到 CD 就想选，好好动动脑子想。
+
 第 11 题错选为 B。打印控制接口和交换机之间交换的信息，指的是 IO 接口和 IO 设备之间。中断“请求”是 IO 接口发给 CPU 的，自然不需要再 IO 接口和 IO 设备之间传输。
+
+> 20261207 按：这类题错过无数次了，肯定是选 D 啊，把状态画出来，也知道中断请求是打印控制接口和 CPU 交换的。
+>
+> 然后得额外注意一下，中断请求信号（INTR）是 I/O 接口（外设）→ 中断控制器 → CPU 发出的，中断响应信号（INTA）是 CPU → 中断控制器发出的，把 2023 年真题掏出来，中断结束信号（EOI）是 CPU → 中断控制器。（后面两个不可以说直接到外设，可以注意一下。毕竟 CPU 怎么能直接和外设交流呢？）
+>
+> 所以现在是不是搞明白了？确实。
 
 ![7.2.13](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAlVqyJ_MOHQl42t8GIfmYcjdjsQZ4AAC1RFrG6T-SFYO2CgvacP9igEAAwIAA20AAz0E)
 
@@ -1127,6 +1269,8 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 
 本题错选为 C。对于 A，举一个很简单的例子，例如键盘，纯字符设备。
 
+> 20261207 按：A 肯定是错的，不用说了。
+
 ![7.2.16](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAlZqyJ_xNrOiURb_4ndPo2CdwS1XRQAC1hFrG6T-SFb-0xX91kWtVAEAAwIAA3gAAz0E)
 
 > 【2017 统考真题】I/O 指令实现的数据传送通常发生在（ ）。
@@ -1138,6 +1282,8 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 
 本题错选为 A。IO 端口是 IO 设备的寄存器。假设 IO 设备需要向内存发送数据，那么先将数据写道 IO 端口（数据寄存器上），然后发往 CPU 内的寄存器，即 D。
 
+> 20261207 按：这就是我之前说的错很多的东西。
+
 ![7.3.2](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAldqyKA5g6yhczGyWCdGnhsPwqC1lQAC1xFrG6T-SFbsyf57VvSmewEAAwIAA20AAz0E)
 
 > 下列关于中断的说法中，错误的是（ ）。
@@ -1148,6 +1294,8 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 > - D. 重叠处理中断的现象称为中断嵌套
 
 本题错选为 A。对于 A，中断服务程序最开始三个是硬件实现的。中断向量是中断服务程序的入口地址，而不是中断向量的地址。
+
+> 20261207 按：初见杀问题。中断向量是入口地址，中断向量地址是入口地址的地址。
 
 ![7.3.4](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAlhqyKCmGenxD1CozX1hDYB9V0ijKwAC2BFrG6T-SFZliTiKTyRSJQEAAwIAA3gAAz0E)
 
@@ -1178,9 +1326,15 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 
 ‘中断屏蔽字’，管的是门内的人能不能被外面的人强行打断！
 
+> 20261207 按：3 肯定是错的。然后这时候就套到中断模型上，也就是中断响应（判优）和中断处理。响应优先级和处理优先级是两码事。
+
 第 5 题错选为 C。高速外设不一定是使用 DMA 方式，只是最好是 DMA 方式。也可以采用其他方式，只是 CPU 会累一点。当然也可以采用管道方式。
 
+> 20261207 按：如原来分析。
+
 第 6 题错选为 B。中断向量地址是中断服务程序入口地址的地址，属于背书。
+
+> 20261207 按：如原来分析。
 
 ![7.3.12](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAllqyKDdndZuaWtJv13eHWXi34fabQAC2RFrG6T-SFYsknV69jNhRgEAAwIAA3gAAz0E)
 
@@ -1192,6 +1346,8 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 > - D. 只要有中断请求发生，一条指令执行结束后 CPU 就进入中断响应周期
 
 本题错选为 A。辨析一下外中断和内中断。在一条指令执行的时候，外中断只能发生在一条指令执行的末尾，而内中断会发生在一条指令执行的时候（例如缺页异常）。对于 D 有两种可能性，关中断/中断屏蔽。
+
+> 20261207 按：D 的话问题是错在关中断之类的。但是 A 为什么是对的呢？A 当然是对的！
 
 ![7.3.14](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAlpqyKEIuJdshwvO4647-0SyCERPyQAC2hFrG6T-SFaMC4C2Te5KXgEAAwIAA3gAAz0E)
 
@@ -1211,7 +1367,11 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 
 第 14 题错选为 D。对于 A 是 C 的物理限制。多个中断同时发生，需要硬件判断器来判优，从而让 CPU 来轮流处理。
 
+> 20261207 按：本质上是 C。
+
 第 15 题错选为 A。背书。
+
+> 20261207 按：响应周期，响应周期自然是隐指令。
 
 ![7.3.17](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAltqyKE3T5z1oermiQ1nQteooIADSAAC2xFrG6T-SFbkL6rFm2ZUygEAAwIAA3gAAz0E)
 
@@ -1224,6 +1384,8 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 
 本题错选为 B。这里指的是中断屏蔽字，ABC 都是物理硬件的事，而谁最先，也就是门内谁可以打断谁。考虑这样一种情况，中断优先级是 A>B>C，如果没有设置中断屏蔽，那么 C 在执行过程中可以被 A 和 B 打断。如果设置中断屏蔽（例如屏蔽 A 打断的权利），那么 C 在执行过程中就不会被 A 打断。
 
+> 20261207 按：经典题了，中断屏蔽改的不可能是响应优先级，请求优先级。
+
 ![7.3.23](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAlxqyKFXDJI89tPNTzxOTuwOXIQC2AAC3BFrG6T-SFYDZ5aTDFZvMAEAAwIAA3gAAz0E)
 
 > 以下关于 DMA 方式进行 I/O 的描述中，正确的是（ ）。
@@ -1234,6 +1396,8 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 > - D. 一个完整的 DMA 过程，完全由 CPU 采用周期挪用法控制
 
 本题错选为 C。前处理和后处理。
+
+> 20261207 按：当然是 A。
 
 ![7.3.25](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAl1qyKGFhAv0UOX63KWPtcd1p-ytlAAC3xFrG6T-SFbCg3Dh1P-ckQEAAwIAA3gAAz0E)
 
@@ -1248,6 +1412,8 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 
 这里需要辨析一下 DMA 和普通中断的区别，DMA 盯上的是机器周期/总线周期，而普通外中断盯上的是指令周期的缝隙。DMA 要求的是夺取 CPU 的控制权，即可以采用周期挪用/停止 CPU 访问/DMA 与 CPU 交替访问的方式。
 
+> 20261207 按：A 是对的。DMA 周期可以理解为和总线周期相关。
+
 ![7.3.27](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAl5qyKHJPH5nKkBEdMrklFamAyQbMgAC4BFrG6T-SFajCJtK9SJH1gEAAwIAA20AAz0E)
 
 > 中断发生时，程序计数器内容的保存和更新是由（ ）完成的。
@@ -1259,6 +1425,8 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 
 本题错选为 B。这里捋一遍中断的全流程：关中断；保存断点，也就是保存旧地址的 PC 以及 PSW；中断服务程序寻址，也就是找到新的 PC，直接覆盖；接下来是软件，把所有东西压栈，然后后续步骤。
 
+> 20261207 按：程序计数器是什么，是 PC，那 PC 是被硬件保存的，也就是被 CPU 保存的。
+
 ![7.3.29](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAl9qyKIKBD6po12p-xXEH5x2yoB8CgAC4hFrG6T-SFZqOYsTPtQQfAEAAwIAA3gAAz0E)
 
 > 在 DMA 方式下，数据从内存传送到外设经过的路径是（ ）。
@@ -1268,7 +1436,9 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 > - C. 内存→数据通路→数据总线→外设
 > - D. 内存→CPU→外设
 
-本题错选为 A。属于低级错误。DMAC 可以理解为 DMA 的数据寄存器，数据通路是 CPU 的概念，CPU 内部主要由 CU 和数据通路构成，数据通路又可以分成数据和状态两大类，其中 ALU 属于前面的。
+本题错选为 A。属于低级错误。DMAC 可以理解为 DMA 的数据寄存器，数据通路是 CPU 的概念，CPU 内部主要由 CU 和数据通路构成，数据通路又可以分成数据元件和操作元件两大类，其中 ALU 属于前面的。
+
+> 20261207 按：如原来的分析。不过什么是数据通路呢？数据通路就是数据在 CPU 内部流动、传输和加工的路径。注意概念！
 
 ![7.3.32](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAmBqyKIdMv5-bJ2ZO-2BgWE7FtOw1QAC4xFrG6T-SFYc7w0l6BZA_AEAAwIAA3gAAz0E)
 
@@ -1297,6 +1467,16 @@ A：52/16=3，102/16=6；B：48/16=3，308/16=19；C：60/16=3，160/16=10；D�
 
 第 32 题错选为 D。没必要传输 C，显然对于 DMA 方式，直接放在内存即可，不需要涉及到 CPU 寄存器
 
+> 20261207 按：自然是通用寄存器。和 CPU 内的寄存器完全无关好吧。
+
 第 33 题错选为 D。属于低级错误。BCD 均为异常。
 
 第 34 题错选为 C。辨析硬件和软件分别需要做的事情。
+
+> 20261207 按：真题，没什么好说的了。
+
+## 最后一轮错题总结
+
+我觉得一些概念还是生疏了啊！尤其还是最后和操作系统结合很紧密的地方。
+
+408 最后还是过知识点。

@@ -1,6 +1,6 @@
 ---
 title: OS 王道选择题 1 刷（补）
-published: 2026-10-01
+published: 2026-03-28
 description: "考研冲刺前的总结 —— 错题本（408） · OS 王道选择题 1 刷（补）"
 image: /covers/npee-wq408.webp
 category: 考研
@@ -13,9 +13,8 @@ subject: "408 错题本"
 unlisted: true
 draft: false
 ---
-## OS 王道选择题 1 刷（补）
 
-### OS 王道选择题 1 刷第 1 章
+## OS 王道选择题 1 刷第 1 章
 
 ![1.1.1](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAmFqyKJRP3iSOsxLktd9qmkrvnQ3BAAC5BFrG6T-SFZyBAtFmLrJiAEAAwIAA3gAAz0E)
 
@@ -37,7 +36,11 @@ draft: false
 
 关于第 1 题，是因为没背书，答案在第 1 页的黑字部分。
 
+> 20261207 按：背书，计算机资源。
+
 关于第 2 题，可能是因为没学后面的。OS 负责管理内存，CPU，文件系统（外村），I/O。源程序虽然以文件形式存储在外存中，但是其代码语义等信息不归操作系统管。
+
+> 20261207 按：自然是源程序，学完操作系统之后就会了。
 
 ![1.2.3](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAmJqyKJjM7RgMsFCIZpOygths-q9MgAC5RFrG6T-SFYMdqPBOWGipQEAAwIAA3gAAz0E)
 
@@ -50,6 +53,12 @@ draft: false
 
 错选为 A。因为多道程序需要访问相同的临界资源，所以他们之间是相互制约的。对于顺序性，每道程序的内部是顺序的，但是程序间的执行顺序不是顺序的。
 
+> 20261207 按：顺序性。
+>
+> 突然想起来反套路，关于第 2 章的，单道程序确实具备可复现性，顺序性，不要混淆了。
+>
+> 学 408 就是要么学透了，要么就不要学太久，显然现在就是一定要学明白。
+
 ![1.2.5](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAmNqyKKbIqVNnTaIORnb7vyohqxZDAAC5hFrG6T-SFaKjY-Jbb0TlwEAAwIAA3gAAz0E)
 
 > 实时操作系统必须在（ ）内处理来自外部的事件。
@@ -60,6 +69,8 @@ draft: false
 > - D. 时间片
 
 错选为 D。时间片的概念来自于 RR 调度，也就是分时操作系统。在分时操作系统下，每个对象轮流分配处理机，就好像他们单独拥有这台机子一样。即便在分时操作系统下，也不一定是在时间片内处理完所有的信息，此时就体现了中断的作用。
+
+> 20261207 按：自然是被控制对象规定的时间。
 
 ![1.2.8](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAmRqyKKs7zA8G_YoTi__eKvwjFkvGgAC5xFrG6T-SFbGbGbHbG4YagEAAwIAA20AAz0E)
 
@@ -74,6 +85,8 @@ draft: false
 
 分时操作系统响应时间取决于用户数量，但总体而言是公平的。
 
+> 20261207 按：批处理肯定是错的。
+
 ![1.2.16](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAmVqyKLrgkMP_w25vnEQ3JoTeje5SAAC6RFrG6T-SFZozQ8epV6JYwEAAwIAA3gAAz0E)
 
 > 引入多道程序设计技术的前提条件之一是系统具有（ ）。
@@ -84,6 +97,8 @@ draft: false
 > - D. 分时功能
 
 本题错选为 A。多道程序系统意味着程序并发执行（非并行），而并发意味着轮流上处理机调度，所以必须拥有中断功能。
+
+> 20261207 按：中断功能，背书题。
 
 ![1.3.2](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAmZqyKMLbiRsnr-Cgiuen_yK_6Ng1QAC6hFrG6T-SFbkXklhzFSrAgEAAwIAA3gAAz0E)
 
@@ -118,11 +133,17 @@ draft: false
 
 第 2 题错选为 B。批处理系统的主要缺点是无法实时交互，I/O 指令必须在内核态进行，操作系统采用多道程序设计技术主要原因是提高利用，而非可靠。通道技术是 I/O 形式的第 4 钟（考纲已移除），是硬件技术。
 
+> 20261207 按：批处理主要功能是无法实时交互，课本上的问题了。资源消耗大确实消耗的也大就是。
+
 第 3 题错选为 A。对于 1 和 2，屏蔽中断指令是内核态运行的，用户不可以修改。对于 4，考虑这样一个场景，假设用户任务返回的是终止（异常），原程序已经无法执行，返回没有意义，操作系统继续处理。
+
+> 20261207 按：一眼 134 是对的啊。对于 4 这个，显然就是想多了。完成系统调用后肯定就回去。
 
 第 4 题错选为 B。没有中断处理意味着操作系统完全无法进行干预。对于 B，考虑宏内核和微内核，微内核为进程提供系统调用命令是是现在外部的。
 
 操作系统至少要提供：低级进程通信，调度，低级 I/O，中断处理等。
+
+> 20261207 按：中断。
 
 ![1.3.10](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAmdqyKMmNl7qj496WiU7vtOtM3bEVgAC6xFrG6T-SFYt_e1K1p9LbAEAAwIAA3gAAz0E)
 
@@ -136,6 +157,8 @@ draft: false
 
 本题错选为 C。设备驱动也需要在内核态执行，具体可以见操作系统的 I/O 管理——进程调用，设备独立性软件，驱动程序，中断处理，具体的硬件处理。
 
+> 20261207 按：一看就是 D 啊。
+
 ![1.3.14](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAmhqyKM9CmQ4hPBlPRUT2YPrnSzfbAAC7BFrG6T-SFbHjy5KLwuGpgEAAwIAA3gAAz0E)
 
 > 下列关于系统调用和一般过程调用的说法中，正确的是（ ）。
@@ -146,6 +169,8 @@ draft: false
 > - D. 两者的调用过程与被调用过程一定都运行在用户态
 
 本题错选为 A。保存 PSW 是中断处理中硬件完成的部分，一般过程调用不需要保存程序状态字指令。被调用过程的意思是说这个东西本身，也就是函数本身，而不是 trap 指令。我使用 trap 指令这个过程是调用过程，被调用过程是内核执行的东西。
+
+> 20261207 按：自然应该选 B。
 
 ![1.3.17](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAmlqyKNNDC2vw67G9mp54F10akCRiwAC7RFrG6T-SFYiG_9ZljkSwwEAAwIAA3gAAz0E)
 
@@ -158,6 +183,8 @@ draft: false
 
 本题错选为 A。用户态发生系统调用，系统调用的被调用态在内核态。进程切换必然是发生在内核态。外中断可能在用户态发生，这个时候应该转到内核态处理。进程切换泽必须需要在内核态。
 
+> 20261207 按：这个也是 408 的经典考点了，在某事件开始前，在某事件开始后。做 408 一定是疑神疑鬼，做政治自然是满脸糊涂。
+
 ![1.3.21](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAmpqyKNkkJ9IrgbSZ--7RkgpoMPnQAAC7hFrG6T-SFYh3X_n6z0-8AEAAwIAA3gAAz0E)
 
 > 【2015 统考真题】处理外中断时，应该由操作系统保存的是（ ）。
@@ -168,6 +195,8 @@ draft: false
 > - D. Cache 中的内容
 
 本题错选为 A。程序计数器的内容在中断处理的第 2 步由硬件保存（中断隐指令）通用寄存器在中断处理的后续步骤被操作系统保存。
+
+> 20261207 按：自然是通用寄存器。CD 不需要保存，A 是硬件干的。
 
 ![1.3.25](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAmtqyKOULUjFqD_hzBcspwm0eaM_9AAC7xFrG6T-SFZZkFIJQFA8IAEAAwIAA3gAAz0E)
 
@@ -194,7 +223,11 @@ draft: false
 
 第 25 题错选为 C。考虑 RR 调度，123 同时需要满足，更新这三者来判断是否进程需要被 RR 调度下掉。
 
+> 20261207 按：初见杀。
+
 第 26 题错选为 A。操作系统需要提供对外设的访问。对于 3，可以理解为 Linux 系统，Windows 系统等。
+
+> 20261207 按：其实想想也知道 2 是对的。
 
 ![1.6.6](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAmxqyKPJgPn0mqD2ve4H2kgsyxfc3AAC8BFrG6T-SFYcrRGmt1NGOQEAAwIAA3gAAz0E)
 
@@ -208,6 +241,8 @@ draft: false
 > - D. IV 和 V
 
 本题错选为 B。实际考察的是操作系统必须的功能。
+
+> 20261207 按：操作系统必须要的几个功能，自然是 1,2,3,4。
 
 ![1.6.8](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAm1qyKPwx01sEPe5H-6ewb5Dyopn2AAC8RFrG6T-SFappQ54VdXT6AEAAwIAA3gAAz0E)
 
@@ -224,6 +259,8 @@ draft: false
 
 本题错选为 D。微内核并不高效，因为进行一些操作的时候需要频繁变态。
 
+> 20261207 按：微内核并不高效，这个需要死死记住。
+
 ![1.6.11](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAm5qyKQB5T0pH9igh1J24_PEicnJ_QAC8hFrG6T-SFbj-FpOPwK9FQEAAwIAA3gAAz0E)
 
 > 对于计算机操作系统引导，描述不正确的是（ ）。
@@ -234,6 +271,8 @@ draft: false
 > - D. 若计算机中安装了双系统，引导程序会与用户交互加载有关系统
 
 本题错选为 B。背书。并不会将操作系统所有东西都加载到内存里，只会把必要的部分加载进来，也就是内核。
+
+> 20261207 按：BIOS，自检，主（加载带有操作系统的硬盘 / 读取 MBR），分（扫描分区表），管（加载启动管理器），核（加载操作系统内核），始（操作系统初始化）
 
 ![1.6.13](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAm9qyKRZI9ytf1VbtzW3Wz3e85nA4AAC8xFrG6T-SFbpYREVgRgIOAEAAwIAA3gAAz0E)
 
@@ -256,6 +295,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 - 核：加载核心内核（Kernel 接管，重建中断）
 - 始：内核初始化（页表/PCB/设备表）→ 唤醒 init 首个用户进程
 
+> 20261207 按：如上述所说。
+
 ![1.6.16](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAnBqyKUQ9WTg71exGJKOe7dGeYIw_wAC9BFrG6T-SFZ7eYF-qmWhQwEAAwIAA3gAAz0E)
 
 > 下列关于虚拟机的说法中，正确的是（ ）。
@@ -268,6 +309,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 > - D. I、II 和 III
 
 本题错选 B，为低级错误，看错选项。考虑第二类虚拟机，依赖于宿主计算机的，不可以。考虑第一类虚拟机，底层硬件被第一类虚拟机管理程序综合管理的，所以也不行。
+
+> 20261207 按：真正的并行，并非。
 
 ![1.6.18](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAnFqyKUjHFbLjvhgCQ9AbpqkGMNyAgAC9RFrG6T-SFZteog_Wff9GwEAAwIAA3gAAz0E)
 
@@ -284,7 +327,9 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 本题错选为 A。VMM 代码量远低于操作系统的量，比如说只需要实现一些特定的协议转换就可以了。
 
-### OS 王道选择题 1 刷第 2 章
+> 20261207 按：如原始分析。
+
+## OS 王道选择题 1 刷第 2 章
 
 ![2.1.8](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAnJqyKVAu-bhRYFJppKRd2Gy8x38ogAC9hFrG6T-SFaRIl2NSiodwAEAAwIAA3gAAz0E)
 
@@ -296,6 +341,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 > - D. 将进程插入就绪队列
 
 本题错选为 B。进程在被创建后，进入就绪队列，为进程分配 CPU 是调度程序做的事情。
+
+> 20261207 按：C 的意思是就绪到执行态。
 
 ![2.1.10](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAnNqyKVlMhoPMND0hfcDoxgcHgcs6AAC9xFrG6T-SFbG01xTOF4zowEAAwIAA3gAAz0E)
 
@@ -310,6 +357,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 本题错选为 B。用户登录意味着创建了一个用户进程，打开浏览器程序相当于点击 exe，点击 exe 肯定会创建新进程。
 
+> 20261207 按：初见杀。
+
 ![2.1.13](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAnRqyKV4FIiWrPGuyKlMZRqTohk7ZgAC-BFrG6T-SFbXz5xJpVZxFQEAAwIAA3gAAz0E)
 
 > 在单处理器系统中，若同时存在 10 个进程，则处于就绪队列中的进程最多有（ ）个。
@@ -320,6 +369,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 > - D. 10
 
 本题错选为 D。即便考虑闲逛进程，闲逛进程也是这 10 个进程之一，而非独立出去的。
+
+> 20261207 按：想多了就是，一定是在处理机上的。
 
 ![2.1.22](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAnVqyKWG-GarUOwsidw6YYjyENPrTwAC-hFrG6T-SFb9gtJoRVC_dAEAAwIAA3gAAz0E)
 
@@ -337,6 +388,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 保留区 - 代码段 - 只读/全局变量 - 堆，内存映射，栈（局部变量）- 内核。
 
+> 20261207 按：这个 2025 真题考过，本来以为属于很轻松的知识点，结果那道题初见扣了 3 分。还是想明白哪在哪。
+
 ![2.1.29](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAnZqyKWWfzTe3WWj8luHN7CNjjKuLgAC-xFrG6T-SFZnjh09knGZGgEAAwIAA3gAAz0E)
 
 > 下列进程间通信方式中，数据传输速度最快的是（ ）。
@@ -347,6 +400,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 > - D. 管道
 
 本题错选为 B。通过信号量通信需要发送信号量和接收信号量，在这过程中会消耗时间，而采用共享内存直接访问即可。
+
+> 20261207 按：自然是共享内存最快，都共享了。
 
 ![2.1.34](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAndqyKWmX8zDIVN534m8_09vqMwsyQAC_BFrG6T-SFZfP2vCT1SKFgEAAwIAA3gAAz0E)
 
@@ -363,6 +418,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 2. 线程没有自己的资源，其资源是来自于进程的
 3. 由于 2，所以进程是分配资源的单位
 
+> 20261207 按：确实如此。线程有自己的栈，但是没有自己的独立地址，甚至连独立的逻辑地址都没有，别被坑了，这个独立的栈，占有的还是共有空间。
+
 ![2.1.49](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAnhqyKW9MAABXJQSwtFgZox2vAt1570AAv0Raxuk_khWEcjOSuo4PIQBAAMCAAN4AAM9BA)
 
 > 在内核级线程相对于用户级线程的优点的如下描述中，错误的是（ ）
@@ -373,6 +430,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 > - D. 对多处理器系统，核心可以同时调度同一进程的多个线程并行运行
 
 本题错选为 C。看题目，主角是内核级线程。
+
+> 20261207 按：一样，看题目，主角是内核级线程。
 
 ![2.1.58](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAnlqyKXSNePCrNnHglSLFM0nNoOtnwAC_hFrG6T-SFYg0tDNxvWhlAEAAwIAA3gAAz0E)
 
@@ -385,6 +444,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 本题错选为 D。设备分配显然并非创建进程，而是可能可以让其他进程从就绪态变成运行态。
 
+> 20261207 按：初见杀。
+
 ![2.1.60](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAnpqyKXmevl_QdhdVAbcmw8U8w3pPQAC_xFrG6T-SFYUTGoEUQ-SwQEAAwIAA3gAAz0E)
 
 > 【2012 统考真题】下列关于进程和线程的叙述中，正确的是（ ）。
@@ -395,6 +456,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 > - D. 同一进程中的各个线程拥有各自不同的地址空间
 
 本题错选为 D，本质依旧是对线程与进程的不了解。
+
+> 20261207 按：现在再错可以没母了。2026 真题也考了线程和进程相关的，反正深度注意就行。
 
 ![2.2.9](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAntqyKYuboeBhFhkKoMuyVj5y2iJQAADEmsbpP5IVr_8CY_FyIOVAQADAgADeAADPQQ)
 
@@ -407,6 +470,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 本题错选为 A。依旧是对线程和进程的不充分理解。对于打开文件表，这个是分配给进程的。对于页基址寄存器，一个进程分配一个页表，所以不变。而线程私有的需要变。
 
+> 20261207 按：也是初见，对线程和进程的不充分理解。
+
 ![2.2.27](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAnxqyKaZB76vIDP80wSCDc_zp3Q6awACARJrG6T-SFb7ERR9-QABhysBAAMCAAN4AAM9BA)
 
 > 有 5 个批处理作业 A, B, C, D, E 几乎同时到达，其预计运行时间分别为 10, 6, 2, 4, 8，其优先级（由外部设定）分别为 3, 5, 2, 1, 4，这里 5 为最高优先级。以下各种调度算法中，平均周转时间为 14 的是（ ）调度算法。
@@ -417,6 +482,10 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 > - D. 短作业优先
 
 错选为 B。本题应该是脑子里认为是 B，然后即便是算出来了 D，也脑子想想就改为了 B
+
+> 20261207 按：计算题，就不看了，做错那都是很低级的神秘问题）。
+>
+> 不过其他还有一个要注意的事情就是优先级，优先级得具体分析，数字大的是大优先级还是小的是优先级。
 
 ![2.2.40](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAn1qyKbLdP4KsWtSkWzkUASyIB9AJQACAhJrG6T-SFa5nGlvLYpRqwEAAwIAA3gAAz0E)
 
@@ -433,6 +502,10 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 错选为 A
 
 注意 P2 比 P1 晚来 5min。
+
+> 20261207 按：除了这个之外，还需要注意我即便是注意到了那个晚来，也有一个很神秘的问题，就是忽略了中间的空档。
+>
+> 做这类题一定是要检查的，或者说所有计算题都要检查。
 
 ![2.2.48](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAn5qyKdEP0dhaTejjyu-H_2sVpQ5KwACAxJrG6T-SFZmxUyrL8mDGgEAAwIAA3gAAz0E)
 
@@ -466,6 +539,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 第 48 题错选为 D。平均等待时间，而非平均周转时间。
 
+> 20261207 按：这三题放在现在来看，确实没什么好讲的，不过要注意 2019 年这个，平均等待时间，而不是平均周转时间。这类题就是要铅笔做题，防止老头阴人。
+
 ![2.3.5](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAn9qyKhO6OrDJca8q_5_iTu-ac5TtgACCBJrG6T-SFbH-Pkb3X4XCQEAAwIAA3gAAz0E)
 
 > 两个旅行社甲和乙为旅客到某航空公司订飞机票，形成互斥资源的是（ ）。
@@ -477,6 +552,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 本题错选为 B。航空公司可以有很多订阅渠道，所以不是互斥资源。而每一张飞机票只能卖给一个人。
 
+> 20261207 按：如原来的分析。
+
 ![2.3.18](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAoBqyKhqf3QSf9BPx_HmRH-GL7PQWgACCRJrG6T-SFaM3-pq-AABy1QBAAMCAAN4AAM9BA)
 
 > 用 P、V 操作实现进程同步，信号量的初值为（ ）。
@@ -487,6 +564,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 > - D. 由用户确定
 
 错选为 B。这题应该是受到了以前什么同步先 V 后 P 的影响，摒弃这种思想，改为：互斥指的是对临界区的访问，而同步是制约先后顺序的。考虑这样一个场景：一个消费者和一个生产者，生产者可以消耗 x 个空间，这个 x 就是用户指定的。
+
+> 20261207 按：实现同步，那么肯定是用户指定。
 
 ![2.3.22](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAoFqyKh7QQlSTdAi8d60w7QZG1DLCgACChJrG6T-SFaFHs-bYz3qcgEAAwIAA20AAz0E)
 
@@ -501,6 +580,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 对于 C，考虑这样一个场景 A 进程：P(S1);P(S2); V(S2); V(S1);，B 进程：P(S2);P(S1);V(S1);P(S2)；这样就显然了。（题目的阅读理解）
 
+> 20261207 按：题目阅读理解，对于 D 只是不安全，并不会一定死锁。不安全不等于一定死锁。
+
 ![2.3.27](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAoJqyKiPTm6--LkV9MrIjbfT4Ay1sgACCxJrG6T-SFb_wDslRtu-VwEAAwIAA3gAAz0E)
 
 > 一个系统中共有 5 个并发进程涉及某个相同的变量 A，变量 A 的相关临界区是由（ ）个临界区构成的。
@@ -511,6 +592,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 > - D. 6
 
 错选为 A。临界区指的是进程访问临界资源的代码。
+
+> 20261207 按：2024 真题大题改编。
 
 ![2.3.29](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAoNqyKigAdvLhFMqQCTTiYm8qi9nhwACDBJrG6T-SFaIDTzD4RibvQEAAwIAA3gAAz0E)
 
@@ -540,7 +623,10 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 > - D. 1
 
 29 题错选为 D。管程可以理解为对 PV 操作的类封装。对于 C，考虑读者写者问题的读者。
+
 对于 B，对于一个读者而言，只能互斥的访问+-count。
+
+> 20261207 按：管程最后还是得再看看。
 
 30 题错选为 B。假设现在只有 1 个资源，我申请了这个资源，这个资源先减 1，变为 0，我再被分配到这个资源。下一个人申请了这个资源，这个资源先减 1，变成 -1，然后没资源了。所以应该是 A。
 
@@ -548,6 +634,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 1. 即便是闲逛进程，也占用了 n 个里面的一个
 2. 闲逛进程应该是不会进入阻塞态的。
+
+> 20261207 按：这两题倒没什么好说的，后者就是想多了，前者就是依旧没定点分析。
 
 ![2.3.42](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAoRqyKi7FNdap8rA8pD29AABxN97EMsAAg0Saxuk_khWHpCmx00HYaABAAMCAAN4AAM9BA)
 
@@ -559,6 +647,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 > - D. 9
 
 本题错选为 C。互斥使用缓冲区的互斥信号量，而非同步信号量。
+
+> 20261207 按：mutex。
 
 ![2.3.50](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAoVqyKjR8fjgSHM5y-nEL_nMWfaEngACDhJrG6T-SFbU8uGXXUjLFAEAAwIAA3gAAz0E)
 
@@ -598,6 +688,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 > - D. x += 1 与 x += 3
 
 本体错选为 A。a 为线程的私有变量，所以不需要加锁。对于同一个进程的相同全局变量需要加锁。
+
+> 20261207 按：直到二刷真题的时候，才彻底地理解这个。得看线程和进程。
 
 ![2.4.23](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAoZqyKjk5vXAZR56o93fH0v91PtxwQACDxJrG6T-SFaCygoflSjKcwEAAwIAA3gAAz0E)
 
@@ -640,6 +732,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 并且，在做题目的时候，先思考一下经典模型，再去想是不是新东西。
 
+> 20261207 按：一样，思考经典模型，一定是套到经典模型上去分析思考。
+
 ![2.4.26](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAodqyKj4uVc22AJhp4b-mo8iNh28bQACEBJrG6T-SFaGiyBuAAHDjwsBAAMCAAN4AAM9BA)
 
 > 假设具有 5 个进程的进程集合 P = {P₀, P₁, P₂, P₃, P₄}，系统中有三类资源 A, B, C，假设在某时刻有如下状态，见下表。
@@ -665,7 +759,7 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 ![2.4.26 订](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAohqyKkS8783oU_qlpeHlj6OGpNpOwACERJrG6T-SFa2a5iFy7YtEgEAAwIAA3gAAz0E)
 
-> [原图非题目：主人手写订正演算笔记截图（含手写数字、删除线与圈注）]
+> 20261207 按：这类计算也很神秘啊，我也不知道为什么我最开始的时候，会一直错这类简单计算，所以解决方法很简单，检查几次就行。
 
 ![2.4.39](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAolqyKkgptnNPHCpVM9PK81QORF9yAACEhJrG6T-SFbej9m9j4rIgwEAAwIAA3gAAz0E)
 
@@ -677,6 +771,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 > - D. Ⅰ、Ⅱ、Ⅲ
 
 错选为 B。死锁避免指的是银行家算法那一套，死锁检测则是先分配，然后检测是否死锁。对于 1，限制用户申请资源的顺序是死锁预防干的事情。
+
+> 20261207 按：顺序。
 
 ![2.4.43](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAopqyKkxYJpNJ2AGoFJm3a_Jk0NWcQACFBJrG6T-SFbYWD2YzhF7jwEAAwIAA3gAAz0E)
 
@@ -699,9 +795,9 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 ![2.4.43 订](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAotqyKlCPTn9w1FdPIhxfNSaTlvZDAACFRJrG6T-SFaNE6fzK0c0xQEAAwIAA3gAAz0E)
 
-> [原图非题目：主人手写订正演算笔记截图（含手写数字、删除线与圈注）]
+> 20261207 按：如原来所说，这种莫名其妙会错，解决方法也就只有检查。
 
-### OS 王道选择题 1 刷第 3 章
+## OS 王道选择题 1 刷第 3 章
 
 ![3.1.4](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAoxqyKlgtYiGRNhh0H0a59eZiGAOAwACFhJrG6T-SFajkc8-PSRwgwEAAwIAA3gAAz0E)
 
@@ -929,7 +1025,7 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 错选为 D。本题为概念背诵。固定分配了再去别人那里抢位置，棍母了。
 
-### OS 王道选择题 1 刷第 4 章
+## OS 王道选择题 1 刷第 4 章
 
 ![4.2.3](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAp1qyKubbG1v1p6YUl7l2WXSU9nbhAACKRJrG6T-SFaV1IA9Fn1eYAEAAwIAA3gAAz0E)
 
@@ -1095,7 +1191,7 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 第 15 题没做出来。本题是选分配空闲的数据结构，传统的分配方式有空闲表法，空闲链表法，位示图和成组链表法，显然 1 和 3 正确。由于 FAT 表项与磁盘块一一对应，所以也可以记录空块。索引节点是专门为了实现文件名和文件信息发分开的数据结构，存储文件描述信息。
 
-### OS 王道选择题 1 刷第 5 章
+## OS 王道选择题 1 刷第 5 章
 
 ![5.1.5](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAqpqyKx-taObiPkN9Pl0C_ZY2t_fowACOBJrG6T-SFZApiqxAVFWagEAAwIAA3gAAz0E)
 
