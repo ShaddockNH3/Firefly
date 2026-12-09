@@ -1,6 +1,6 @@
 ---
 title: OS 王道选择题 1 刷（补）
-published: 2026-03-28
+published: 2026-04-04
 description: "考研冲刺前的总结 —— 错题本（408） · OS 王道选择题 1 刷（补）"
 image: /covers/npee-wq408.webp
 category: 考研
@@ -810,6 +810,26 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 错选为 D。固定分区是直接采用的固定地址（也就是固定把这一块分给你，或者意思是说，提前分区分好了这一块大小，只能拿这么大大小的）
 
+> 20261208 按：需要硬件变换，首先 2 要不要，2 肯定是要的，因为得搞到固定的分区里。
+>
+> 本质只有 1 不要。所以和这道题我分析错了。
+>
+> 固定分区不需要硬件地址变换机构？因为由装入程序（软件）一次性把逻辑地址加上该分区的起始地址，直接改成物理地址就行了。这就是静态重定位，不需要专门的硬件地址变换机构。
+
+静态重定位（可重定位装入）全流程
+
+1. **编译与链接：** 编译器和链接程序把源代码变成一个完整的装入模块，里面的指令和数据地址全部是从 `0` 开始编排的**逻辑地址**（相对地址）。
+2. **分配内存空间：** 操作系统查看内存分区表，给这个进程挑一块大小合适的空闲分区，拿到它的起始物理地址（假设是 `1000`）。
+3. **装入时一次性改地址（核心）：** **装入程序（软件）**一边把模块往内存里搬，一边顺手把里面所有的逻辑地址都加上起始地址 `1000`（`物理地址 = 逻辑地址 + 1000`），把**算好的绝对物理地址**直接写死在内存里。
+4. **CPU 直接运行：** 进程上 CPU 运行时，指令里已经是现成的物理地址了，CPU 直接拿去访存，**完全不需要硬件地址变换机构**。但代价是：进程在运行期间**不能在内存中搬家（移动）**，而且必须一次性把全部空间分配好，不能再动态申请扩展。
+
+动态重定位（动态运行时装入）全流程
+
+1. **编译与链接：** 和上面一样，先生成逻辑地址从 `0` 开始的装入模块。
+2. **原样装入内存：** 操作系统分配好内存区域（假设起始物理地址还是 `1000`），装入程序**不做任何地址修改**，直接把带着逻辑地址的程序原封不动地搬进内存，同时把起始地址 `1000` 记在进程的 PCB 里。
+3. **调度并加载寄存器：** 当这个进程被调度获得 CPU 时，操作系统把 PCB 里记着的起始地址 `1000` 塞进 CPU 的重定位寄存器（基址寄存器）里。
+4. **运行时硬件实时算地址（核心）：** CPU 执行每条指令访问内存时，发出的依然是逻辑地址；此时由**硬件地址变换机构**实时把 `逻辑地址 + 重定位寄存器(1000)` 相加，算出物理地址去访存。
+
 ![3.1.11](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAo1qyKl04Gz4b6xtJYkzN-8ykvQ-qAACFxJrG6T-SFa0NKoGkzI5LQEAAwIAA3gAAz0E)
 
 > 动态重定位的过程依赖于（ ）。Ⅰ. 可重定位装入程序 Ⅱ. 重定位寄存器 Ⅲ. 地址变换机构 Ⅳ. 目标程序
@@ -820,6 +840,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 > - D. Ⅰ、Ⅱ、Ⅲ和Ⅳ
 
 错选为 D。不依赖于目标程序，目标程序本质是在磁盘里的东西，而且是逻辑地址。
+
+> 20261208 按：当然是 123，对于 4，之前那个硬件变换问题是如果是叶，那么是硬件自动完成。
 
 ![3.1.14](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAo5qyKmCDhsJaL4Sb3JUJqSUFGwYwAACGRJrG6T-SFa98AmfvN0-BwEAAwIAA3gAAz0E)
 
@@ -839,7 +861,11 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 第 14 题错选为 B。重定位寄存器是寄存器，很贵，只有一个
 
+> 20261208 按：如题。
+
 第 15 题错选为 D。属于低级错误。
+
+> 20261208 按：当然是合并空闲区。
 
 ![3.1.26](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAo9qyKmUFmhZMCyBSmPMTB3mV_-liwACGhJrG6T-SFY-04uPMvnVWwEAAwIAA3gAAz0E)
 
@@ -852,6 +878,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 错选为 B。二刷也是错的。
 
+> 20261208 按：注意绘制题目，共享段表，那么自然是 A。
+
 ![3.1.28](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACApBqyKm0juKJby-KWG_bGaY4oBnIaQACGxJrG6T-SFY5A6BQN-lmhgEAAwIAA3gAAz0E)
 
 > 采用分页或分段管理后，提供给用户的物理地址空间为（ ）。
@@ -862,6 +890,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 > - D. 一样大
 
 错选为 B。2 刷也是错的这题。
+
+> 20261208 按：如题。
 
 ![3.1.39](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACApFqyKnFRQkPa48W5xcY1O-CEdX3SAACHBJrG6T-SFayG6t5sjCeaAEAAwIAA3gAAz0E)
 
@@ -874,6 +904,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 错选为 D。分页式管理和外存无关，划分大小必须相同。
 
+> 20261208 按：必须相同。
+
 ![3.1.41](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACApJqyKnWICfEE6MBIl3Gf8dD13X65gACHhJrG6T-SFYsIViK5gABjwgBAAMCAAN4AAM9BA)
 
 > 对主存储器的访问，（ ）。
@@ -884,6 +916,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 > - D. 以用户的逻辑记录为单位
 
 错选为 A。主存访问以 B，交换数据之类的是 A。
+
+> 20261208 按：注意是访问，而不是交换。
 
 ![3.1.48](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACApNqyKnmm6wg7lkFFFaXbrGzPR5s2QACHxJrG6T-SFYXNlXPXkan9AEAAwIAA3gAAz0E)
 
@@ -897,6 +931,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 错选为 B。2 刷也是错的。2 的意思是说，对于一些进程（这些进程分别在就绪态，运行态，阻塞态），只有在运行态的页表在内存里，这句话显然是错误的。对于这些只要在就绪，运行，阻塞的，都有存一份 pcb 在内核里，pcb 里存着页表基址，只要运行的时候把值赋值给 cpu 的 PTR 寄存器就可以了。
 
 辨析一下，PTR 寄存器是页表基址寄存器，基址寄存器其实等同于重定位寄存器。
+
+> 20261208 按：现在看来就是纯送分了。
 
 ![3.1.57](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACApRqyKo6HCcY9n79PX6Bu7jS9RxmGAACIBJrG6T-SFZQIhh9k0ry6QEAAwIAA3gAAz0E)
 
@@ -920,6 +956,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 第 58 题错选为 C。并非越界访问（）这个简单想想就知道是错的了，你都越界了怎么访问这个页。
 越界访问的意思是说 CPU 试图访问一个超出合法界限范围的内存地址，这道题指向同一个页帧，也不会发生指向 A 页帧取 B 页帧的情况（因为本来就是一个页帧）
 
+> 20261208 按：对啊，和 3 有什么关系。
+
 ![3.2.2](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACApVqyKpmn90IMDm_tAHl9z2w4V5W7gACIRJrG6T-SFYtH_oemXjzagEAAwIAA3gAAz0E)
 
 > 请求分页存储管理中，若把页面尺寸增大一倍而且可容纳的最大页数不变，则在程序顺序执行时缺页中断次数会（ ）。
@@ -930,6 +968,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 > - D. 可能增加也可能减少
 
 错选为 C。页面变大，存的东西变多了。
+
+> 20261208 按：页面变大，存的东西变多了。
 
 ![3.2.13](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACApZqyKqhMOtyAUbbsbUy0I9KQgABee8AAiISaxuk_khWu5bO__EVhSQBAAMCAAN4AAM9BA)
 
@@ -969,6 +1009,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 错选为 D。详见 2 刷。
 
+> 20261208 按：自然肯定是不会少于 n，我也不知道为什么我会选 m。
+
 ![3.2.18](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAphqyKrtlNEu3rBhv0wckW5OjGlAlAACJBJrG6T-SFZo3wSn4O8MogEAAwIAA3gAAz0E)
 
 > 设主存容量为 1MB，外存容量为 400MB，计算机系统的地址寄存器有 32 位，那么虚拟存储器的最大容量是（ ）。
@@ -979,6 +1021,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 > - D. 2³²B
 
 错选为 B。虚拟存储不依赖物理存储。
+
+> 20261208 按：虚拟存储器不依赖物理。
 
 ![3.2.23](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAplqyKr-mfsSOgvSt0ZcPX8KxXs_qgACJRJrG6T-SFax53tL4t2M3AEAAwIAA3gAAz0E)
 
@@ -991,6 +1035,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 棍母，错选为 A，详见 2 刷。
 
+> 20261208 按：确实滚木，本质上是 D。
+
 ![3.2.31](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAppqyKtTkPuF2nxee7jJpyWrah2sRAACJhJrG6T-SFYrv3fnfTQ38wEAAwIAA3gAAz0E)
 
 > 下列选项中，（ ）不是页面换进换出效率的影响因素。
@@ -1001,6 +1047,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 > - D. CPU 与内存交换的速度
 
 错选为 B。对于 B，感觉不可以从文件系统的角度理解。文件系统那个角度是关闭文件，关闭文件不等于立刻把文件写回，但是这里是换页面，写回速度越慢可能会导致换的速度越慢。CPU 和内存交换的速度是 CPU 和内存之间的关系，而题目里是内存和磁盘之前的关系。
+
+> 20261208 按：判断交换范围。
 
 ![3.2.46](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAptqyKtlMmzekBuFX0xG5rsg38t1YwACJxJrG6T-SFaEarwpFZa49gEAAwIAA3gAAz0E)
 
@@ -1014,6 +1062,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 错选为 D。2 刷也错了。
 
+> 20261208 按：当然，现在看来当然 1 是错的。已经缺页后了。
+
 ![3.2.49](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACApxqyKt4bZZWhZ4SywkJXAiY3JRCjwACKBJrG6T-SFYiBwq4I86jjAEAAwIAA3gAAz0E)
 
 > 【2015 统考真题】在请求分页系统中，页面分配策略与页面置换策略不能组合使用的是（ ）。
@@ -1024,6 +1074,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 > - D. 固定分配，局部置换
 
 错选为 D。本题为概念背诵。固定分配了再去别人那里抢位置，棍母了。
+
+> 20261208 按：滚木。
 
 ## OS 王道选择题 1 刷第 4 章
 
@@ -1038,6 +1090,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 本题错选为 B。FAT32 所有的信息都包含在其本身，而不需要包括其本身的物理位置。
 
+> 20261208 按：其实直到强化阶段后，才搞明白 FAT32，UFS 系统之类的。
+
 ![4.2.5](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAp5qyKuttrewVUwQo9JCgNr1_o5vhgACKhJrG6T-SFZrq7vnOj8IgwEAAwIAA3gAAz0E)
 
 > 下列选项中，（ ）不是为了提升文件系统性能的操作。
@@ -1048,6 +1102,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 > - D. 异步 I/O
 
 本题错选为 A。异步 IO 是节约 CPU 的。
+
+> 20261208 按：文件系统，异步 IO 节约 CPU。
 
 ![4.2.10](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAp9qyKu7P0saQg4BBc90VnI4lBTF-gACKxJrG6T-SFagVaCDOzhevQEAAwIAA3gAAz0E)
 
@@ -1060,6 +1116,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 本题错选为 A，需要注意读入，两个过程，open 和 read。
 
+> 20261208 按：注意 open 和 read，这个错过很多次了啊。
+
 ![4.2.25](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAqBqyKvLgcvnsIIfpeyhdKpqUZbjLAACLBJrG6T-SFaX9EMcFJZvlwEAAwIAA3gAAz0E)
 
 > 设有一个记录文件，采用隐式链接分配方式，逻辑记录的固定长度为 100B，在磁盘上存储时采用记录成组分解技术。盘块长度为 512B。若该文件的目录项已经读入内存，则对第 22 个逻辑记录完成修改后，共启动了磁盘（ ）次。
@@ -1070,6 +1128,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 > - D. 6
 
 本题没做出来。首先是 open 过程，本题已经 open 好了，然后是 write，第 22 个逻辑记录也就是 5，5，5，5，2，启动五次，然后写，写完要写回去。
+
+> 20261208 按：一样，open，read 的问题。
 
 ![4.2.28](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAqFqyKva0cjmR7lLTxwLnNQKnejzXQACLRJrG6T-SFZehIRyVFmSsQEAAwIAA3gAAz0E)
 
@@ -1082,6 +1142,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 本题错选为 A。采用 FAT+ 显示链接分配，也就意味着该文件系统采用 FAT。FAT 文件系统的特点是臃肿，只有数据信息不在 FAT 里。512MB/8KB=2^16 个，即 16bit 来记录，一条文件信息需要记录 2B 的数据。由于 FAT 表必须连续且不可拆，所以最多有 2^16 条文件记录，所以 2^16×2B=128KB。
 
+> 20261208 按：系统性理解问题。
+
 ![4.2.38](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAqJqyKvs3_TxQkarVkmDE6Ammg6ahgACLhJrG6T-SFYj3MS5L2xPhQEAAwIAA3gAAz0E)
 
 > 某用户程序发起 open() 系统调用，下列对该过程的描述中最准确的是（ ）。
@@ -1092,6 +1154,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 > - D. open() 调用的参数的文件名不同时，必然会打开不同的文件实体
 
 本题错选为 C。
+
+> 20261208 按：肯定是 B，得考虑其他文件有没有开。
 
 ![4.2.40](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAqNqyKv8wqgHnEFujKYoRCmTlielfgACLxJrG6T-SFZnygGsXUrqugEAAwIAA3gAAz0E)
 
@@ -1113,7 +1177,11 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 第 40 题错选为 B。先检查合法性然后再 read；发动请求交换后然后再将得到的物理转换为逻辑。
 
+> 20261208 按：校验后再 read。一般而言是先传参后校验，可以这么理解，不传参怎么校验？
+
 第 41 题错选为 C。经典错误。用户优先级和调度那块有关。
+
+> 20261208 按：用户优先级和调度相关，和文件无关。
 
 ![4.2.44](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAqRqyKwRSD3EQGpjhYh-WT-rcqZIuwACMBJrG6T-SFbVCZj_4ldj-QEAAwIAA3gAAz0E)
 
@@ -1126,6 +1194,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 本题错选为 B。
 
+> 20261208 按：符号链接与硬链接的区别。
+
 ![4.2.47](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAqVqyKwgYGIevo1BIr1O8S0cJiga7gACMRJrG6T-SFbiJrNuMdW8IwEAAwIAA3gAAz0E)
 
 > 对一个文件的访问，常由（ ）共同限制。
@@ -1136,6 +1206,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 > - D. 文件属性和口令
 
 本题错选为 B。
+
+> 20261208 按：用户优先级，滚木。
 
 ![4.2.56](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAqZqyKwwlI0WBCJyUH9qDYoQkXxPCgACMhJrG6T-SFaL0el8qYa_GwEAAwIAA3gAAz0E)
 
@@ -1148,6 +1220,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 本题没选出来。采用 inode 结点也就意味着采用 UFS 文件系统，UFS 文件系统的 inode 结点存储在文件系统分配的地方，通常是磁盘刚开始那块。Inode 结点总数意味着这个操作系统最多拥有多少个文件数量，所以 A 无关。对于 B，间接地址索引的级数越多，意味着乘级越大；对于 C，地址项越多意味着对于单个级别有越大的索引范围；对于 D，文件块越大可以存储的文件越多。
 
+> 20261208 按：当然是 A，inode，ufs 角度考虑。
+
 ![4.2.60](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAqdqyKxCTC4_LoK-k5ivKinWWekAAbgAAjMSaxuk_khW-pBlMxkKYWUBAAMCAAN4AAM9BA)
 
 > 【2017 统考真题】某文件系统中，针对每个文件，用户类别分为 4 类：安全管理员、文件主、文件主的伙伴、其他用户；访问权限分为 5 种：完全控制、执行、修改、读取、写入。若文件控制块中用二进制位串表示文件权限，为表示不同类别用户对一个文件的访问权限，则描述文件权限的位数至少应为（ ）。
@@ -1158,6 +1232,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 > - D. 20
 
 本题错选为 A。文件要完全表示。
+
+> 20261208 按：初见杀，初见杀错过之后这个就不大可能错了。
 
 ![4.3.10](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAqhqyKxULxulSsYyAsvTf-MpkgtlYQACNhJrG6T-SFbOm6jIYbYeAwEAAwIAA3gAAz0E)
 
@@ -1191,6 +1267,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 第 15 题没做出来。本题是选分配空闲的数据结构，传统的分配方式有空闲表法，空闲链表法，位示图和成组链表法，显然 1 和 3 正确。由于 FAT 表项与磁盘块一一对应，所以也可以记录空块。索引节点是专门为了实现文件名和文件信息发分开的数据结构，存储文件描述信息。
 
+> 20261208 按：神秘真题，现在没什么大问题。管理空闲的，自然是 1,3,4，这个文件分配表注意是 FAT，所以可以注意。
+
 ## OS 王道选择题 1 刷第 5 章
 
 ![5.1.5](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAqpqyKx-taObiPkN9Pl0C_ZY2t_fowACOBJrG6T-SFZApiqxAVFWagEAAwIAA3gAAz0E)
@@ -1204,6 +1282,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 本题错选为 D。设备控制器=IO 设备=IO 接口。
 
+> 20261208 按：设备控制肯定是 IO 逻辑。
+
 ![5.1.11](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAqtqyKyVEWWN2DtAAAGnR59hvXL5JuwAAjkSaxuk_khWFgt45A46AaoBAAMCAAN4AAM9BA)
 
 > DMA 传输前需要进行预处理，传输后需要进行后处理，则下列说法中正确的是（ ）。
@@ -1215,6 +1295,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 本体错选为 B。见 2 刷。
 
+> 20261208 按：这道题错了三四次了感觉。这道题应该选 D。
+
 ![5.1.16](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAqxqyK0OqDdB378FW1qggw0cFh_QrAACOxJrG6T-SFa9uNj0EdmaHwEAAwIAA3gAAz0E)
 
 > 将系统调用参数翻译成设备操作命令的工作由（ ）完成。
@@ -1225,6 +1307,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 > - D. 设备驱动程序
 
 本题错选为 D。参数翻译为操作命令由设备无关性软件完成，驱动程序将这些命令翻译成操作系统听得懂的东西。
+
+> 20261208 按：无关软件，翻译成操作系统听的懂的。
 
 ![5.1.23](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAq1qyK0glm7vPwpbCr7R2abCj2PR7QACPBJrG6T-SFZCSEEAAdZq3ZYBAAMCAAN4AAM9BA)
 
@@ -1246,6 +1330,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 第 24 题错选为 C，见 2 刷的流程分析。
 
+> 20261208 按：滚木真题，过。
+
 ![5.2.1](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAq5qyK00Wg9wT2tfhRPbJJ0EOaXCawACPRJrG6T-SFYgG1KW3PhqIgEAAwIAA20AAz0E)
 
 > 设备的独立性是指（ ）。
@@ -1256,6 +1342,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 > - D. 每台设备都有唯一的编号
 
 本体错选为 B。设备独立性可以理解为设备独立性软件那块。
+
+> 20261208 按：当然是 C，系统对设备的管理怎么可能是独立的呢？
 
 ![5.2.9](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAq9qyK1NiYyUcNl-QsYZDm8hOCiSrwACPhJrG6T-SFaV88IlfsVQsAEAAwIAA3gAAz0E)
 
@@ -1268,6 +1356,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 本题错选为 C。使用单缓冲，本题显然情景为稳定的时候，而不是一开始的时候。
 
+> 20261208 按：这类题需要注意描述就是了。
+
 ![5.2.13](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACArBqyK1jrdGAVzDyMjCP3YAoA48aeQACPxJrG6T-SFYem2jm3piruQEAAwIAA3gAAz0E)
 
 > 考虑单用户计算机上的下列 I/O 操作，需要使用缓冲技术的是（ ）。I. 图形用户界面下使用鼠标 II. 多任务操作系统下的磁盘驱动器（假设没有设备预分配）III. 包含用户文件的磁盘驱动器 IV. 使用存储器映射 I/O，直接和总线相连的图形卡
@@ -1279,6 +1369,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 本体错选为 B。
 
+> 20261208 按：都要吧。
+
 ![5.2.19](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACArFqyK10luGFKprxzETazZvFYntsZAACQRJrG6T-SFalbEdbOVG3iwEAAwIAA3gAAz0E)
 
 > 虚拟设备是靠（ ）技术来实现的。
@@ -1289,6 +1381,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 > - D. 控制器
 
 本题错选为 B。
+
+> 20261208 按：虚拟设备当然是 C。
 
 ![5.2.22](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACArJqyK2L8DKjRYlmpkhWzWuXWi4ZQwACQhJrG6T-SFav8A6NyNccUQEAAwIAA3gAAz0E)
 
@@ -1310,6 +1404,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 第 23 题错选为 C。背书题，为 A。
 
+> 20261208 按：外围计算机的意思是除了前者的，那么自然是 D。下一题是背书题。
+
 ![5.2.25](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACArNqyK2f3Bn40hSsX7wme45rcim5ewACQxJrG6T-SFYKcGpMWkzhhgEAAwIAA3gAAz0E)
 
 > 下面关于 SPOOLing 系统的说法中，正确的是（ ）。
@@ -1320,6 +1416,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 > - D. SPOOLing 系统中的用户程序可以随时将输出数据送到输出井中，待输出设备空闲时再由 SPOOLing 系统完成数据的输出操作
 
 本题错选为 A。
+
+> 20261208 按：D。B 错在仅，C 错在用户程序暂停。
 
 ![5.2.31](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACArRqyK2v9SgD5p5z6tcdOqB5sFVPGgACRBJrG6T-SFbNtLtnE4jv1gEAAwIAA3gAAz0E)
 
@@ -1332,6 +1430,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 本题错选为 D。设备独立性软件做的事情是将用户操作转换为设备操作。向设备寄存器内写命令是将设备操作转换为操作系统操作。对于 3 是属于用户层软件做的事情。
 
+> 20261208 按：3 是用户层软件。
+
 ![5.2.34](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACArVqyK3Gjm3Xix3qF8Af5k5_fw-mYQACRhJrG6T-SFZCScCk3etYkgEAAwIAA3gAAz0E)
 
 > 对设备驱动程序的处理过程进行排序，正确的处理顺序是（ ）。①对服务请求进行校验 ②传送必要的参数 ③启动 I/O 设备 ④将抽象要求转化为具体要求 ⑤检查设备的状态
@@ -1342,6 +1442,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 > - D. ④①②⑤③
 
 本题错选为 D。
+
+> 20261208 按：传参后才能校验。
 
 ![5.3.1](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACArZqyK3YwdMxKIgCG9rzXpVYXl5_xgACRxJrG6T-SFYvjjobzbdWbQEAAwIAA3gAAz0E)
 
@@ -1354,6 +1456,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 本体错选为 A。
 
+> 20261208 按：思考，B 看起来这么对怎么不选。
+
 ![5.3.3](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACArdqyK306VnCP7LWnr_2ujRHpxQS8AACSBJrG6T-SFZprx8r79Qx-gEAAwIAA3gAAz0E)
 
 > 既可以顺序读/写，又可以按任意次序读/写的存储器有（ ）。I. 光盘 II. 磁带 III. U 盘 IV. 磁盘
@@ -1365,6 +1469,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 
 本题错选为 C，注意光盘，例如选特定动画片的集
 
+> 20261208 按：光盘其实是直接存取存储器，和磁盘相关。
+
 ![5.3.5](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACArhqyK4HGLcPtUm62R7y-zVcWuXYlgACSRJrG6T-SFYkfmriXA0fbAEAAwIAA3gAAz0E)
 
 > 下列各种算法中，（ ）算法和其他算法存在根本的不同。
@@ -1375,6 +1481,8 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 > - D. CLOCK
 
 本题错选为 B。显然 CLOCK 是内存管理的东西。
+
+> 20261208 按：CLOCK 是内存管理相关的。
 
 ![5.3.16](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACArlqyK4ZmgtczIXeW3Kzby_ASx10jwACSxJrG6T-SFYF1sTqDFKO4QEAAwIAA3gAAz0E)
 
@@ -1395,3 +1503,9 @@ B→"自"→"主"→"分"→"管"→"核"→"始"
 第 16 题错选为 C。
 
 第 17 题没做出来。
+
+> 20261208 按：这两题没什么好说的其实。
+
+## 最后一轮错题
+
+感觉还是很清晰的，但是问题是本本主义。对于不确定的题目，一定一定要套到我自己脑子里的模型里去过一遍，就能做得出来。

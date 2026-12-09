@@ -1,6 +1,6 @@
 ---
 title: 计网王道选择题 1 刷（补）
-published: 2026-10-01
+published: 2026-05-02
 description: "考研冲刺前的总结 —— 错题本（408） · 计网王道选择题 1 刷（补）"
 image: /covers/npee-wq408.webp
 category: 考研
@@ -13,9 +13,8 @@ subject: "408 错题本"
 unlisted: true
 draft: false
 ---
-## 计网王道选择题 1 刷（补）
 
-### 计网王道选择题 1 刷第 1 章
+## 计网王道选择题 1 刷第 1 章
 
 ![1.1.12](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACArpqyK5D9a2TEol7YRZoCh6HEXuMbwACTBJrG6T-SFYBA_72TcK6vQEAAwIAA3gAAz0E)
 
@@ -38,6 +37,8 @@ draft: false
 
 对于 D，H1 向 H2 发送 15kb 的数据，使用报文交换，即 15kb/2.5kb/s=6s，所以总共需要 12s；使用分组交换，15kb/5kb=3 组，所以需要 4×2s=8s。
 
+> 20261208 按：初见杀以及当时懒得算。那个时候没有理解分组交换怎么算。
+
 ![1.2.4](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACArtqyK5gP0Thl8q6j0iL2jzZqyo1ZAACTRJrG6T-SFb896aLY-5BPQEAAwIAA3gAAz0E)
 
 > OSI 参考模型中的实体指的是（ ）。
@@ -48,6 +49,8 @@ draft: false
 > - D. 同一节点中相邻两层相互作用的地方
 
 本题错选为 A。本题为背书，实体指的是实现该层。
+
+> 20261208 按：实体指的是 C。
 
 ![1.2.12](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACArxqyK56xMVU1Q_JJN1XU_BGs3DvcQACThJrG6T-SFa_WFYjQpWd4gEAAwIAA3gAAz0E)
 
@@ -67,7 +70,11 @@ draft: false
 
 第 12 题错选为 A，为超级低级错误，脑子不知道怎么想的选的 D。
 
+> 20261208 按：当然是 D，这道题给的教训就是选完选项回头扫一遍。
+
 第 13 题错选为 A，对于 A，事实上是电气特性。这里辨析一下，机械特性指的是物理尺寸，电气特性指的是电压等，功能特性指的是什么线做什么，规程特性指的是时序。避免快速发送方淹没慢速接收方，指的是流量控制。
+
+> 20261208 按：当然 D 是错的，这是流量控制。
 
 ![1.2.15](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAr1qyK6X8oubL8H8LFHvgZwwPHHRXwACTxJrG6T-SFbeaRifpc1SdQEAAwIAA3gAAz0E)
 
@@ -79,6 +86,8 @@ draft: false
 > - D. 保证数据正确的顺序和完整性
 
 本题错选为 A。A 是应用层的功能，需要记住，用户处在最高位；对于 B，B 是物理层的功能；对于 C，C 是网络层的功能。
+
+> 20261208 按：OSI 和 TCP/IP 的关系，数据链路层是要 D 的。
 
 ![1.2.23](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAr5qyK-hTi3sV32xO0dgcDCUswJ-CQACURJrG6T-SFbEi3bJESMjhQEAAwIAA3gAAz0E)
 
@@ -107,6 +116,8 @@ draft: false
 
 本题第 5 空错选为 C。为网络实体提供，所以是为网络层提供服务，所以应该是数据链路层。
 
+> 20261208 按：做这类题最重要的就是要搞清楚是 OSI 还是 TCP/IP。
+
 ![1.2.28](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAr9qyK-34qgTGLPh5erdNcM_AsPL5gACUhJrG6T-SFay25-K1-LJ3gEAAwIAA3gAAz0E)
 
 > 在 OSI 参考模型中，各层都有差错控制过程，指出以下每种差错发生在哪些层中：噪声使传输链路上的一个 0 变成 1 或一个 1 变成 0（①）。收到一个序号错误的目的帧（②）。一台打印机正在打印，突然收到一个错误指令要打印头回到本行的开始位置（③）。
@@ -125,6 +136,8 @@ draft: false
 > - D. 会话层
 
 第 2 空错选为 B。差错控制再 OSI 模型在数据链路层，而且这道题说了序号错误的是帧。
+
+> 20261208 按：如上分析。
 
 ![1.2.33](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAsBqyK_OqpR8BEDxGQYgz-N2-emQdAACUxJrG6T-SFZAbyXCbNjBCwEAAwIAA3gAAz0E)
 
@@ -146,7 +159,9 @@ draft: false
 
 第 34 题错选为 B。这道题需要捋清楚具体过程，把图画出来然后捋一遍就好了。
 
-### 计网王道选择题 1 刷第 2 章
+> 20261208 按：真题，滚木。
+
+## 计网王道选择题 1 刷第 2 章
 
 ![2.1.2](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAsFqyLADlBexgGGHMjgrk4qqmPrh0wACVBJrG6T-SFY7EJwYJLjb8wEAAwIAA3gAAz0E)
 
@@ -159,6 +174,8 @@ draft: false
 
 本题错选为 B。根据奈奎斯特定理，无噪声信道最大传输速率为 2Wlog2V，其中 W 为频率范围，V 为物理状态；根据香浓定理，有噪声信道最大传输速率为 Wlog2(1+S/N)，其中 W 为频率范围，S/N 为信噪比。所以
 
+> 20261208 按：影响肯定是 A 啊？可能也算初见杀？
+
 ![2.1.5](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAsJqyLAUzpE9NXVw2qtk83baf0SpcAACVRJrG6T-SFayowyykm1CsgEAAwIAA3gAAz0E)
 
 > 在数据通信中使用曼彻斯特编码的主要原因是（ ）。
@@ -170,6 +187,8 @@ draft: false
 
 本题错选为 D。更强的抗干扰能力为差分曼彻斯特编码，可以 10bastT 快速以太网默认采用的是差分曼彻斯特编码。
 
+> 20261208 按：曼彻斯特编码是同步，差分曼彻斯特编码是抗干扰。
+
 ![2.1.7](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAsNqyLAoMVZkKbVcmmRlmC3A0lfG7AACVhJrG6T-SFbDbrA0ywABBVgBAAMCAAN4AAM9BA)
 
 > 某信道的波特率为 1000Baud，若令其数据传输速率达到 4kb/s，则一个信号码元所取的有效离散值个数为（ ）。
@@ -180,6 +199,10 @@ draft: false
 > - D. 16
 
 本题错选为 B。该题为无噪声的信道，且需要注意，4kb/s 不是最大传输速率，只是一个稀疏平常的值，所以 Wlog2V=4000，即 V=16。
+
+> 20261208 按：其实这类问题就是初见杀，也不能说初见杀，应该说是一开始一直没有理解这类问题。
+>
+> 放在现在来看，自然是完全可以理解。
 
 ![2.1.9](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAsRqyLA8XFDB3BC9XUnq9MGd71E-IwACVxJrG6T-SFa1ioxFVKztGQEAAwIAA3gAAz0E)
 
@@ -265,6 +288,8 @@ draft: false
 
 这里辨析一下，粗同轴电缆 10BASE5，细同轴电缆 10BASE2（最长 185 米），10BASET 双绞线（早期双绞线屏蔽行不如同轴电缆）
 
+> 20261208 按：这题应该是 A 吧，感觉没什么好说的？其实这道题选 C。数据传输率和电流有什么关系，和奈奎斯特定理和香农定理完全无关。
+
 ![2.2.7](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAslqyLC1VQJpKulY-nDDx7cm1RJXGwACXBJrG6T-SFaciTnOJERynwEAAwIAA3gAAz0E)
 
 > 以下关于单模光纤的说法中，正确的是（ ）。
@@ -276,6 +301,8 @@ draft: false
 
 本题错选为 D。光纤越粗，也就是多模光纤，多模光纤只适合近距离传输，并且采用普通灯光即可；单模光纤得用昂贵的激光作为光源，传输距离非常长。对于多模光纤，三束光再同一时刻进入，但是由于射入∠不一样，所以时间就不一样。光纤里肯定不是空的，因为要全反射。
 
+> 20261208 按：光纤一定不是中空的，里面一定有东西，怎么可能是中空的呢？单模光纤自然得细，然后光源是红外线（激光），发光二极管是多模光纤。
+
 ![2.3.3](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAspqyLDOgYYV9bNZz0ihnhptr6SBGAACXRJrG6T-SFYCyVBIZC_mYAEAAwIAA3gAAz0E)
 
 > 以太网遵循 IEEE 802.3 标准，用粗缆组网时每段的长度不能大于 500m，超过 500m 时就要分段，段间相连利用的是（ ）。
@@ -286,6 +313,8 @@ draft: false
 > - D. 网关
 
 本题错选为 C。调制解调器是在解析的时候用的，而不是中继器。中继器的作用是放大和整形。
+
+> 20261208 按：初见，这个 C 我也不知道为什么要选就是了。
 
 ![2.3.5](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAstqyLDkTVSPmyACL_E0Wfdof5elQwACXhJrG6T-SFaf6lUbxuIYxgEAAwIAA3gAAz0E)
 
@@ -305,9 +334,13 @@ draft: false
 
 第 5 题错选为 D，为极其低级的错误
 
+> 20261208 按：集线器连接的肯定属于同一个冲突域，同一个广播域。
+
 第 6 题错选为 D。不同协议的局域网指的是网络层的范畴，例如 IP 协议，早期的其他协议；不同类型的局域网，例如令牌环路网，以太网，显然不能转换（电信号的含义不同）且不同类型的局域网意思是物理拓扑不一样，例如总线型/环形/星形；局域网和广域网使用路由器。
 
-### 计网王道选择题 1 刷第 3 章
+> 20261208 按：中继器连接的肯定是物理层，所以是介质。中继器（Repeater）工作在物理层，它的核心本领就是把衰减的信号整形、放大、再生，从而延长传输距离。只要两端网段的网络类型、协议和传输速率都相同，中继器是完全可以连接不同传输介质的网段的（比如一端接粗同轴电缆，另一端接细同轴电缆或双绞线
+
+## 计网王道选择题 1 刷第 3 章
 
 ![3.1.3](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAsxqyLEDxoA3nhFR0oLq_68JNTH6UgACXxJrG6T-SFZ76Xz2utr4IQEAAwIAA3gAAz0E)
 
@@ -320,6 +353,8 @@ draft: false
 
 本题错选为。对于数据链路层这里考虑 OSI 模型，显然 AB 都是其功能。对于 D，显然 MAC 层需要根据物理层来设计，所以不可能屏蔽物理层，D 是网络层的功能。对于 C，需要理解介质控制子层也就是 MAC 的概念，例如以太网和令牌环的区别之类的。
 
+> 20261208 按：这道题分析一下。D 是网络层的功能，感觉比较背书题。
+
 ![3.1.5](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAs1qyLERbhWR4x1TT59adlRM7fVjYQACYBJrG6T-SFZMHj8l16kXcQEAAwIAA3gAAz0E)
 
 > 对于信道比较可靠且对实时性要求高的网络，数据链路层采用（ ）比较合适。
@@ -330,6 +365,8 @@ draft: false
 > - D. 有确认的面向连接服务
 
 本题错选为 B。首先，这道题需要辨析，这里的“信道比较可靠”指的是信道本身可靠，而不是需要可靠。
+
+> 20261208 按：滚木。
 
 ![3.2.1](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAs5qyLEjnDxinuUMr7HLxAswDGCSwQACYRJrG6T-SFaBg5A5gK5pfAEAAwIAA3gAAz0E)
 
@@ -382,6 +419,8 @@ HDLC 协议采用零比特填充法，即用 0111 1110 作为帧的起始和结�
 捋清楚了之后，来看这道题：显然码距为 4，所以 l≥d+c+1，且 d≥c，即 3≥d+c，所以可以反推出：d=3，c=0；d=2，c=1；d=1，c=1；d=1，c=0；d=0，c=0。由此可以判断出答案。
 CRC 采用硬件计算，所以快，而 IP 那块如果再用的话，成本很高。
 
+> 20261208 按：滚木。
+
 ![3.4.2](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAtBqyLF71EMaJBU4LuwGpaC9WMwXtwACZBJrG6T-SFY0lWvbTQORZwEAAwIAA3gAAz0E)
 
 > 下列情况中，会使停止 - 等待协议的效率变得很低的是（ ）。
@@ -393,6 +432,8 @@ CRC 采用硬件计算，所以快，而 IP 那块如果再用的话，成本很
 
 本题错选为 D。本题想当然，没有具体情况具体分析。停止等待协议的使用场景主要是卫星链路，卫星链路源主机和目的主机距离间隔远，数据传输率低，误码率高。定量分析一下，假定忽略 ACK 帧的传输时延，则传输 1 个数据所需要的时间为 t+RTT，其中 t 为发送时延，效率=t/(t+RTT)，显然，当 t 变大的时候，即传输速率变低，整体效率变高；当 t 变小，即传输速率变高，整体效率变低。
 
+> 20261208 按：滚木，想当然。
+
 ![3.4.8](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAtFqyLGPeM4wxF5GWbRyfEd7MqgG1wACZRJrG6T-SFZuoVVZyfzt0QEAAwIAA3gAAz0E)
 
 > 下列关于连续 ARQ 的说法中，错误的是（ ）。
@@ -403,6 +444,8 @@ CRC 采用硬件计算，所以快，而 IP 那块如果再用的话，成本很
 > - D. 接收方可以不按序接收数据帧
 
 本题错选为 C。连续 ARQ 主要有两种形式，回退 N 帧与选择重传协议。对于回退 N 帧协议，接收窗口只有 1，所以必须按序接收。
+
+> 20261208 按：对，这个得记住，连续 ARQ 有 GBN 和 SR，而不是脑子抽了只想着其中一个。
 
 ![3.4.15](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAtJqyLGgmoSkE7XFz8g-x8LQflv-cgACZhJrG6T-SFZqXAEJeySpFQEAAwIAA3gAAz0E)
 
@@ -480,6 +523,8 @@ CRC 采用硬件计算，所以快，而 IP 那块如果再用的话，成本很
 
 本题错选为 C。和之前类似的错误。
 
+> 20261208 按：滚木。
+
 ![3.5.4](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAtdqyLJ1QznOAAEiZRIxAAFGRF3Dhe0eAAJuEmsbpP5IVhKj68Vtfct1AQADAgADeAADPQQ)
 
 > TDM 所用传输介质的性质是（ ）。（注：本题选项中的带宽是指信号的频率范围。）
@@ -507,6 +552,8 @@ CRC 采用硬件计算，所以快，而 IP 那块如果再用的话，成本很
 FDM，频分复用，物理信道拥有很宽的频率范围，即模拟带宽，所以将之切为多块，每个人分到一个特定的频率区间。如果本身在 100Hz，即可以通过调制奇技术到其他地方。缺点是信号的频率边缘并非蒸汽切割，所以为了防止串，工程师必须在每个频道之间留出一道空白的频率区域，即卫带，
 TDM，时分复用，每个人分固定的时间片。在 TDM 中，物理介质传输的是数字脉冲，如果有 4 个用户，每个用户每秒想发 1kb 的数据，那么物理介质每秒必须跑 4kb，即位速率必须大于单位用户位速率之和。其优化位统计时分复用，即 STDM，也就是动态分配时隙，代价是得多带上控制信息，即地址标签。
 
+> 20261208 按：记住 TDM 数字信号，FDM 模拟信号即可。
+
 ![3.5.14](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAthqyLKS0NGIQ86Q2SawihLR3ptgRAACbxJrG6T-SFYpNnJGBOKEAgEAAwIAA3gAAz0E)
 
 > 下列关于令牌环网络的说法中，错误的是（ ）。
@@ -522,6 +569,8 @@ TDM，时分复用，每个人分固定的时间片。在 TDM 中，物理介质
 
 本题错选为 D。对于 1，2，显然正确，对于 3，节点在传输数据的时候，需要把令牌交付给下一个人。
 
+> 20261208 按：3 是错的，那显然应该选 B 啊。
+
 ![3.5.20](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAtlqyLKnmf_zJUmqgJwECYO5vFrqkQACcBJrG6T-SFYThKV6POIlDgEAAwIAA3gAAz0E)
 
 > 【2013 统考真题】下列介质访问控制方法中，可能发生冲突的是（ ）。
@@ -533,6 +582,8 @@ TDM，时分复用，每个人分固定的时间片。在 TDM 中，物理介质
 
 本题错选为 A。CDMA 为码分复用，CSMA 为载波监听，TDMA 为时分复用，FDMA 为频分复用。
 
+> 20261208 按：滚木。
+
 ![3.6.4](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAtpqyLK5Odxp8xNjHEXexpPvFIoHmAACcRJrG6T-SFZLu1BMkSKKZgEAAwIAA3gAAz0E)
 
 > 网卡实现的主要功能在（ ）。
@@ -543,6 +594,8 @@ TDM，时分复用，每个人分固定的时间片。在 TDM 中，物理介质
 > - D. 数据链路层和应用层
 
 本题错选为 B。网卡即网络接口卡，网络适配器，主要实现物理层和数据链路层。实际上也就是说，网卡本身并不具备网络层的功能，其并不负责帮别人转发数据。网卡拥有 mac 地址。
+
+> 20261208 按：网卡是物理和数据链路层。从下到上。
 
 ![3.6.19](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAttqyLLUjWC00zqMg4o4KuN-wICzMwACchJrG6T-SFZeqyGJ14YphQEAAwIAA3gAAz0E)
 
@@ -566,7 +619,11 @@ CSMA/CD主要用于10BaseT网络中，最大段长为100m，争用期为51.2us�
 
 对于 A，冲突域最大距离变短，也就意味着单向传播时延变小，也就意味着争用期变短，也就意味着最短帧长变小。对于 B，网络传输速率增大，也就意味着最短帧长增加；对于 C，上层协议使用 TCP 的概率增加，什么都没有影响；对于 D，减少中继器数量意味着信号传播速率变大，也就意味着单向传播时延变短。
 
+> 20261208 按：如上分析。其实就是把公式列出来就好了。
+
 第 20 题错选为 C。使用 1 个 Hub 连接 2 个点，也就意味着总共单向传播距离为 200m，也就意味着单向最大传输时延为 200/200000000s，也就意味着争用期=2×200/200000000。
+
+> 20261208 按：来回。
 
 ![3.6.23](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAtxqyLL-2pMsiQEHL-iDccrl36JwKAACdBJrG6T-SFbf0_m47Z-ncAEAAwIAA3gAAz0E)
 
@@ -579,6 +636,8 @@ CSMA/CD主要用于10BaseT网络中，最大段长为100m，争用期为51.2us�
 
 本体错选为 D。没什么好说的其实。
 
+> 20261208 按：OSI 模型，自然是 B，因为从下到上都要实现。
+
 ![3.6.25](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAt1qyLMlI4yIKnVHNs5wG7VII9E5pwACdxJrG6T-SFZBktlX0OVFtwEAAwIAA20AAz0E)
 
 > 下列关于吉比特以太网的说法中，错误的是（ ）。
@@ -589,6 +648,8 @@ CSMA/CD主要用于10BaseT网络中，最大段长为100m，争用期为51.2us�
 > - D. 同时支持全双工模式和半双工模式
 
 本题错选为 C。吉比特以太网可以使用光纤/双绞线，有两种协议，支持全双工与半双工，半双工模式下使用 CSMA/CD；十吉比特以太网可以使用光纤/双绞线，只支持全双工。
+
+> 20261208 按：B 不一定是对的。
 
 ![3.6.28](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAt5qyLM5opEhePd7f4it4CJHJp2szAACeBJrG6T-SFabOwmFBWuD8AEAAwIAA3gAAz0E)
 
@@ -603,6 +664,8 @@ CSMA/CD主要用于10BaseT网络中，最大段长为100m，争用期为51.2us�
 
 捋一下 DIFS 和 SIFS，PIFS 的话是点对点，基本没咋用。DIFS 是帧间，也就是区分实体帧和帧之间的，对于发送 ack 之类的中间都是停顿 SISF。
 
+> 20261208 按：这道题貌似也错了很多很多次，CSMA/CA，对于 A，应该是等待 DIFS，然后 C 不是平时。
+
 ![3.6.31](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAt9qyLNR642HJPaGPOUhBXqaYkS9ugACehJrG6T-SFb520m0Epn90AEAAwIAA3gAAz0E)
 
 > 在下图所示的网络中，假定主机 A 给主机 B 发送数据，在 MAC 帧从接入点 AP2 转发到目的主机 B 的这段链路上，MAC 帧的地址 1、地址 2 和地址 3 分别是（ ）。
@@ -615,6 +678,8 @@ CSMA/CD主要用于10BaseT网络中，最大段长为100m，争用期为51.2us�
 > - D. MAC_B，BSSID2，MAC[?]
 
 本题错选为 B。谁收，谁发，最终。AP2 发给 B，B 收，所以第一个地址是 MACB，AP2 发，所以是 BSSID2，这里的最终是源地址，源地址这里应该是 MAC2（因为过了一个路由器）
+
+> 20261208 按：这个错过很多次了，现在也知道疼了。谁收，谁发，最终。
 
 ![3.6.41](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAuBqyLNjqIPY3fkNSNgqlRjL5wsNPwACfBJrG6T-SFYkgoDPVc9DIQEAAwIAA3gAAz0E)
 
@@ -642,6 +707,8 @@ CSMA/CD主要用于10BaseT网络中，最大段长为100m，争用期为51.2us�
 
 本题错选为 C。最短帧长=128B=2×单向传播时延×数据传输率，所以 128×8/(2×100)=5.12us。
 
+> 20261208 按：滚木真题。
+
 ![3.6.46](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAuJqyLPvnfeUkrvVmdecKblNiymfawACfhJrG6T-SFZ1Stp5sHEixgEAAwIAA3gAAz0E)
 
 > 【2020 统考真题】在某个 IEEE 802.11 无线局域网中，主机 H 与 AP 之间发送或接收 CSMA/CA 帧的过程如下图所示。在 H 或 AP 发送帧前等待的帧间间隔时间（IFS）中，最长的是（ ）。
@@ -661,6 +728,8 @@ CSMA/CD主要用于10BaseT网络中，最大段长为100m，争用期为51.2us�
 
 第一个字节的 LSB，也就是最低一位，例如位 0000 0001，最低位也就是 LSB 是 I/G 位，为 0 则为单播，为 1 则为多播/组播。倒数第 2 位为 U/L 位，为 0 是全球唯一，为 1 是本地生成的虚拟地址。所以，0000 0000 是全球唯一，单播；0000 0001，全球唯一，多播；0000 0010，本地生成，单播；0000 0011，本地生成，多播。
 
+> 20261208 按：背书。
+
 ![3.7.1](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAuNqyLQH09bEILLvD6jr886FB26J3wACfxJrG6T-SFYN0nraqxN8KQEAAwIAA3gAAz0E)
 
 > 局域网和广域网的差异不仅在于它们所覆盖的范围不同，还主要在于它们（ ）。
@@ -671,6 +740,8 @@ CSMA/CD主要用于10BaseT网络中，最大段长为100m，争用期为51.2us�
 > - D. 所提供的服务不同
 
 本题错选为 D。广域网使用 PPP 技术，局域网使用广播技术。
+
+> 20261208 按：协议，其实是倍数问题。
 
 ![3.7.7](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAuRqyLQfZecNmtLz4yN3YJ4EysM5YQACgBJrG6T-SFbr-c4nBmrAIAEAAwIAA3gAAz0E)
 
@@ -690,7 +761,11 @@ CSMA/CD主要用于10BaseT网络中，最大段长为100m，争用期为51.2us�
 
 第 7 题错选为 C。PPP 是面向字节的协议。可以注意，差错控制指的是 CRC 这种，而不是传输是否可靠。使用校验然后丢弃和使用校验然后告知是两码事。
 
+> 20261208 按：字节。这个就是被现在的误导了，一定要记住考研考的是 20 年前的。
+
 第 8 题错选为 A。PPP 可以支持不同的网络层协议。
+
+> 20261208 按：如题。
 
 ![3.7.11](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAuVqyLQ5m8_NYf1m5biBORomfvr8fwACgRJrG6T-SFbn7bFCKTmj5QEAAwIAA20AAz0E)
 
@@ -704,6 +779,8 @@ CSMA/CD主要用于10BaseT网络中，最大段长为100m，争用期为51.2us�
 本题错选为 C。PPP 仅支持全双工协议。
 
 这里捋一下 PPP 协议，PPP 协议首先通过 LCP 鉴别，然后然后使用 NPC 配置网络参数；PPP 的主要特征是提供不可靠服务（不使用需要确认机制，仅提供无差错的接收，可以运行不同的网络层协议）
+
+> 20261208 按：当然选 D，PPP 是面向字节的协议，PPPoE：是“以太网上的 PPP”，以太网帧和 PPP 帧都是面向字节的，HDLC 是面向 bit 的。PPP 是数据链路层协议。
 
 ![3.8.10](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAuZqyLRUXOZWyCxD_swnL8UEMQyuhAACghJrG6T-SFYZxxA1IlFgEgEAAwIAA3gAAz0E)
 
@@ -723,7 +800,11 @@ CSMA/CD主要用于10BaseT网络中，最大段长为100m，争用期为51.2us�
 
 第 10 题错选为 A。共享型以太网采用集线器。以太网物理拓扑为星形，逻辑拓扑为总线型。以太网提供的是无确认无连接的服务。
 
+> 20261208 按：当然，C 是对的。这里注意已经说了是集线器连接。
+
 第 11 题错选为 B。广播式网络用于局域网，这里的服务接入点的意思是提供服务，也就是物理层为数据链路层提供服务。
+
+> 20261208 按：共享广播=物理。
 
 ![3.8.14](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAudqyLRpp9dpRV2NOmXVgglzk6gWAwACgxJrG6T-SFbISnhn11bvVQEAAwIAA3gAAz0E)
 
@@ -735,6 +816,8 @@ CSMA/CD主要用于10BaseT网络中，最大段长为100m，争用期为51.2us�
 > - D. 都不合适
 
 本题错选为 B。本网络通信频繁的应该使用交换机。
+
+> 20261208 按：本局域网内进行，所以交换机应该扔以太网 A。
 
 ![3.8.20](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAuhqyLR7ZXZuEleuIRmYQ8EX66JcCgAChBJrG6T-SFaqXLsGwxZeZwEAAwIAA3gAAz0E)
 
@@ -749,7 +832,9 @@ CSMA/CD主要用于10BaseT网络中，最大段长为100m，争用期为51.2us�
 
 此外可以注意，这里的是转发时延，而不是传输时延。
 
-### 计网王道选择题 1 刷第 4 章
+> 20261208 按：背书。
+
+## 计网王道选择题 1 刷第 4 章
 
 ![4.1.3](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAulqyLSbOD7bK5i_ma9d_cWvK7-rPgAChRJrG6T-SFZ1AAEniH2ElNwBAAMCAAN4AAM9BA)
 
@@ -761,6 +846,8 @@ CSMA/CD主要用于10BaseT网络中，最大段长为100m，争用期为51.2us�
 > - D. 物理层、数据链路层、网络层及高层协议都可以不同
 
 本题错选为 B。可以理解为 ipv4 和 ipv6 网络。
+
+> 20261208 按：路由器，所以路由器同层次以及之下的可以不一样。
 
 ![4.1.9](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAupqyLTBMVQD4cxnW8pFeGiIdfXfiwAChhJrG6T-SFZyDf7VqCq9BAEAAwIAA20AAz0E)
 
@@ -793,6 +880,8 @@ CSMA/CD主要用于10BaseT网络中，最大段长为100m，争用期为51.2us�
 
 对于第 11 题，也就是概念辨析了。
 
+> 20261208 按：分组交换可以再细分为虚电路和数据报。
+
 ![4.2.4](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAuxqyLUpL-oroLrgnXS-OTA66vcliQACiBJrG6T-SFa0Gz9aWfljNAEAAwIAA20AAz0E)
 
 > 下列关于 IP 分组的首部检验和字段的说法中，正确的是（ ）。
@@ -803,6 +892,8 @@ CSMA/CD主要用于10BaseT网络中，最大段长为100m，争用期为51.2us�
 > - D. IP 分组检验和的计算需要加入一个伪首部
 
 本题错选为 C。对于 AB，IP 分组的校验和作用范围为首部（对于 IPv6 则没有校验和），计算校验和的方法是每 16bit 按反码求和再取反。如果是 TCP/UDP 的话，则是作用范围为全部，并且校验和每 16bit 按反码求和后需回卷，再取反。对于 C，TCP/IP 的网络层提供差错校验，但是不提供补救措施，仅丢弃该 IP 分组。ICMP 差错报文是 IP 分组不可达/时间超过/参数问题/改变路由时发送的。需要注意对于源点抑制（即拥塞丢弃），新版的已经取消。
+
+> 20261208 按：ICMP 差错报文，背书。TCP/IP 的网络层只实现差错校验，不会实现差错控制。
 
 ![4.2.11](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAu1qyLVPc7pLP03s4kL1-ivEQu1BeQACiRJrG6T-SFbWe5oa0D_8SAEAAwIAA3gAAz0E)
 
@@ -815,6 +906,8 @@ CSMA/CD主要用于10BaseT网络中，最大段长为100m，争用期为51.2us�
 
 本题错选为 D。IP 片偏移字段为 100，即偏移为 800，IP 长度字段为 5，即 20B，总长度字段值为 100，即 100B。所以该分组数据部分长度为 100B-20B=80B，即 800-879（不给首部编号）
 
+> 20261208 按：背书。不过这道题还可以注意一下，总字段长度之类的，20B 的首部相关等等。
+
 ![4.2.15](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAu5qyLVh3nm38PDMaaFQlObSPJysjQACihJrG6T-SFYkMn3npK2owQEAAwIAA20AAz0E)
 
 > 在下列 4 个地址中，属于单播地址的是（ ）。
@@ -825,6 +918,8 @@ CSMA/CD主要用于10BaseT网络中，最大段长为100m，争用期为51.2us�
 > - D. 224.105.5.211
 
 本题错选为 C。单播地址，也就意味着非广播/多播地址。对于 D，224.0.0.0 至 239.0.0.0 为多播地址，对于 C，192.168.24.0011 1011/30，为广播地址；对于B，显然为广播地址，对于A，172.31.1000 0000.1111 1111，并没有后 32-18=14 位均为 1，所以显然是单波地址。
+
+> 20261208 按：背书。
 
 ![4.2.22](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAu9qyLVwMuWJl_m4LRxdDUvvI5kPlgACixJrG6T-SFbARreFSssipAEAAwIAA3gAAz0E)
 
@@ -842,9 +937,13 @@ CSMA/CD主要用于10BaseT网络中，最大段长为100m，争用期为51.2us�
 > - C. 192.168.13.25
 > - D. 192.168.11.24
 
-第 22 题没理解题目意思，所以没做出来。198.90.0000 1010.0000 0000/27，显然这是一个C类地址，即32-27=5，所以后5位作为IP地址，前3位作为主机地址。
+第 22 题没理解题目意思，所以没做出来。198.90.0000 1010.0000 0000/27，显然这是一个 C 类地址，即 32-27=5，所以后 5 位作为 IP 地址，前 3 位作为主机地址。
+
+> 20261208 按：背书。
 
 第 23 题错选为。一个主机有 2 个 IP 地址，意味着这个主机有两块网卡。显然这是一个 C 类地址，且为私有地址。192.168.11.0001 1001；对于 A，显然这是网络号，所以不可以作为主机地址。对于 B，192.168.11.0001 1010，待定；对于 C，这是另一个网络的 IP 地址；对于 D，192.168.11.0001 1000。显然对于 B 和 D 而言，它们没有什么区别。
+
+> 20261208 按：这个我现在其实还是没办法非常理解，那就背书好了。
 
 ![4.2.29](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAvBqyLWB7uzRNaXfAAEa0VT8f7F37uEAAowSaxuk_khWyp8cG6IyiDoBAAMCAAN4AAM9BA)
 
@@ -861,6 +960,8 @@ CSMA/CD主要用于10BaseT网络中，最大段长为100m，争用期为51.2us�
 
 回头理解一下：本机在决策使用哪个 ip 地址的时候，会根据目的 ip 进行类似和路由器一样的子网掩码计算，然后决定自己使用哪个 ip 发送。
 
+> 20261208 按：背书。
+
 ![4.2.33](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAvFqyLWWH3sw57TMUzi6lMxVYcZUGgACjRJrG6T-SFbBpozBfF3v9AEAAwIAA3gAAz0E)
 
 > 主机 A 和主机 B 的 IP 地址分别为 216.12.31.20 和 216.13.32.21，要想让 A 和 B 工作在同一个 IP 子网内，应该给它们分配的子网掩码是（ ）。
@@ -871,6 +972,8 @@ CSMA/CD主要用于10BaseT网络中，最大段长为100m，争用期为51.2us�
 > - D. 255.0.0.0
 
 本题错选为 B。属于脑子抽了。
+
+> 20261208 按：有点何意味了错这个，读题。
 
 ![4.2.40](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAvNqyLXGSoaY1t92CfZzPV7OagQlXwACjxJrG6T-SFb6p8IOjHYRNgEAAwIAA3gAAz0E)
 
@@ -897,6 +1000,8 @@ CSMA/CD主要用于10BaseT网络中，最大段长为100m，争用期为51.2us�
 
 题目里显然是占 1/4，所以需要利用剩下的去凑 1。
 
+> 20261208 按：本质这类题的做法就是哈夫曼树，绘制哈夫曼树分析就行。
+
 ![4.2.45](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAvRqyLXlbIPxJNJ-4He5rOZrq1nbjgACkBJrG6T-SFYhQOmK-IMH0AEAAwIAA3gAAz0E)
 
 > 某网络拓扑如下图所示，H1 与 H2 的默认网关和子网掩码都分别配置为 192.168.3.1 和 255.255.255.0，H3 和 H4 的默认网关和子网掩码都分别配置为 192.168.3.254 和 255.255.255.128，初始时所有设备的 ARP 缓存均为空。则下列说法中错误的是（ ）。
@@ -920,6 +1025,8 @@ CSMA/CD主要用于10BaseT网络中，最大段长为100m，争用期为51.2us�
 
 所以这道题可以很好的理解 ARP 请求与 IP。
 
+> 20261208 按：如上分析，我现在这种还能分析错真的活到头了。
+
 ![4.3.4](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAvVqyLYhIYoAASSg6mgEy3_ng3hB31UAApESaxuk_khWBb8Rr726mq4BAAMCAAN4AAM9BA)
 
 > 一个 IPv6 地址的简化写法为 8::D0:123:CDEF:89A，则其完整地址应该是（ ）。
@@ -930,6 +1037,8 @@ CSMA/CD主要用于10BaseT网络中，最大段长为100m，争用期为51.2us�
 > - D. 0008:0000:0000:0000:00D0:0123:CDEF:089A
 
 本题错选为 C。需要注意，可以省略的是前导 0。
+
+> 20261208 按：背书题，省咧前导零，而不能省后的。
 
 ![4.3.6](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAvZqyLYyIMcMVsnHv6Sq6C_v8R0UjwACkhJrG6T-SFa1V_gljk79twEAAwIAA3gAAz0E)
 
@@ -942,6 +1051,8 @@ CSMA/CD主要用于10BaseT网络中，最大段长为100m，争用期为51.2us�
 
 本题错选为 D。IPv6 只有源主机才能分片，路由器收到太大的分片直接丢弃。
 
+> 20261208 按：直接丢，属于背书题。
+
 ![4.4.3](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAvdqyLZWjaWIEZjfJbMGF7DP-n_hjAACkxJrG6T-SFa7luhnOTzHigEAAwIAA3gAAz0E)
 
 > 下列关于链路状态协议的描述中，错误的是（ ）。
@@ -952,6 +1063,8 @@ CSMA/CD主要用于10BaseT网络中，最大段长为100m，争用期为51.2us�
 > - D. 具有快速收敛的优点
 
 本题错选为 B。A 显然是 RIP 的，对于 B，在稳定了之后是一样的（没必要重复去算）
+
+> 20261208 按：链路状态协议，代表比如说 OSPF。那 A 的仅显然就是错误的了。
 
 ![4.4.5](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAvhqyLZnjMR7mFU2ffJwVa4IXMe1EAAClBJrG6T-SFagt4i8Q3NkjwEAAwIAA3gAAz0E)
 
@@ -971,7 +1084,11 @@ CSMA/CD主要用于10BaseT网络中，最大段长为100m，争用期为51.2us�
 
 第 5 题错选为 A。B，并不是每个路由器都知道，而是只需要区域边界路由知道即可。
 
+> 20261208 按：每个路由，显然只需要边界路由。
+
 第 6 一错选为 D。使得 OSPF 协议更复杂。注意这里是区域，而不是自治系统边界路由器/核心路由器那一套。
+
+> 20261208 按：是 OSPF 更简单，显然是错误的描述。
 
 ![4.4.23](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAvlqyLZ6CVUDxCSioUS12dEMxWWqBAAClRJrG6T-SFZAwuwK9ZUe4QEAAwIAA3gAAz0E)
 
@@ -988,6 +1105,8 @@ CSMA/CD主要用于10BaseT网络中，最大段长为100m，争用期为51.2us�
 
 IP 多播主要需要注意，将 IP 地址的后 23 位映射到多播 mac 地址即可。
 
+> 20261208 按：如题，后 23 位映射即可。
+
 ![4.4.1](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAvpqyLaXTSj-TyPCuiiz6BHCLNoAAdoAApYSaxuk_khW_eRvqwU2wX8BAAMCAAN4AAM9BA)
 
 > 以下关于移动 IP 工作原理的描述中，错误的是（ ）。
@@ -1001,6 +1120,8 @@ IP 多播主要需要注意，将 IP 地址的后 23 位映射到多播 mac 地�
 
 移动 IP 的全过程，就像你（移动节点）带号离家出走去外地旅游。你到了外地后，先找当地的居委会（外地代理 FA）办个临时的暂住证（转交地址 CoA），并立刻打电话回老家，把这个暂住证号码告诉老家的村长（归属代理 HA）。这样，以后别人再往你老家寄信（真实目的地仍是你的永久 IP），老家村长就会直接把信截胡，然后用一个更大的新信封把原信包起来（IP 隧道封装），写上你的暂住证号码寄到外地。外地居委会收到大信封后，拆开扔掉，把里面的原信安全地交到你手里，从而保证你的 TCP 连接在漫游时永远不断线！
 
+> 20261208 按：初见杀，主要是对移动 IP 的不理解，以及这个考点确实冷。
+
 ![4.7.2](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAvtqyLasC8EyHngx2-Ilgg_WZri5iwAClxJrG6T-SFbalSbpSnBdfwEAAwIAA20AAz0E)
 
 > 下列关于冲突域的叙述中，正确的是（ ）。
@@ -1011,6 +1132,8 @@ IP 多播主要需要注意，将 IP 地址的后 23 位映射到多播 mac 地�
 > - D. 能隔离冲突的所有设备的集合
 
 本题错选为 A。其实理解一下就知道了。A 指的是广播域内的设备，B，显然很多设备都可以发送广播帧，对于 D，隔离冲突的设备是交换机，显然交换机的集合并不是冲突域。
+
+> 20261208 按：肯定是 C 吧。产生冲突的。
 
 ![4.7.13](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAvxqyLbH5HRrsS9rBiqwW65hZjwD0gACmBJrG6T-SFYQPBSWN9_IpgEAAwIAA3gAAz0E)
 
@@ -1030,7 +1153,11 @@ IP 多播主要需要注意，将 IP 地址的后 23 位映射到多播 mac 地�
 
 第 13 题错选为 B。显然是 D。
 
+> 20261208 按：确实，以上都是。
+
 第 14 题错选为 A。显然是 C，因为过了 3 层。
+
+> 20261208 按：过了几层的问题，也是属于初见杀。
 
 ![4.7.16](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAv1qyLbfNBtnj4VC1f3fxHKh9oTYmgACmRJrG6T-SFb76QpyHEa8LwEAAwIAA3gAAz0E)
 
@@ -1042,6 +1169,8 @@ IP 多播主要需要注意，将 IP 地址的后 23 位映射到多播 mac 地�
 > - D. 接口标识符
 
 本题错选为 A。已经找到目的条目后，根据标识符转发。
+
+> 20261208 按：已经匹配到了，那就直接根据标识符转发。
 
 ![4.7.20](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAv5qyLbzVcroZePUPbNXMVotmhab-gACmhJrG6T-SFZrzqX8SKJ4twEAAwIAA3gAAz0E)
 
@@ -1058,7 +1187,9 @@ IP 多播主要需要注意，将 IP 地址的后 23 位映射到多播 mac 地�
 
 本题错选为 D。对于 3，对于 IP 分组进行差错检测后，如果错了直接丢了。
 
-### 计网王道选择题 1 刷第 6 章
+> 20261208 按：不丢失，属于小细节问题。
+
+## 计网王道选择题 1 刷第 6 章
 
 ![6.1.4](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAv9qyLcQn3IpGmzyaKUMgiqRlXEoTgACmxJrG6T-SFZ5mKoT8DBXeAEAAwIAA3gAAz0E)
 
@@ -1070,6 +1201,8 @@ IP 多播主要需要注意，将 IP 地址的后 23 位映射到多播 mac 地�
 > - D. 客户是面向任务的，服务器是面向用户的
 
 本题错选为 C。客户是面向用户的，服务器是面向任务的。
+
+> 20261208 按：如题。
 
 ![6.2.5](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAwABasi3Ij-hNHjE93E7Z3iRh68TA8MAApwSaxuk_khW1gdM5aaDcUgBAAMCAAN4AAM9BA)
 
@@ -1085,6 +1218,8 @@ IP 多播主要需要注意，将 IP 地址的后 23 位映射到多播 mac 地�
 
 本题错选为 A。主机请求域名解析的软件只需要知道本地域名服务器的地址并且委托其查询。
 
+> 20261208 按：什么是主机请求域名解析的软件，那么自然，这个软件只需要知道本地域名服务器的 IP 就行了，然后递归委托其去查询。所以就很明确了，选 2，3
+
 ![6.2.9](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAwJqyLeMzYd_NPrBrUA-jFns_mtIfgACnRJrG6T-SFZOs9e5RDWRogEAAwIAA3gAAz0E)
 
 > （ ）可以将其管辖的主机名转换为主机的 IP 地址。
@@ -1095,6 +1230,8 @@ IP 多播主要需要注意，将 IP 地址的后 23 位映射到多播 mac 地�
 > - D. 代理域名服务器
 
 本题错选为 A，事实上应该是背书题。
+
+> 20261208 按：背书题，当然是权限域名服务器，本地域名服务器一般是本机委托。
 
 ![6.2.14](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAwNqyLeeSTZxqybYCI48PU7Gj4XWwwACnhJrG6T-SFYhorof_6v-bwEAAwIAA3gAAz0E)
 
@@ -1111,6 +1248,8 @@ IP 多播主要需要注意，将 IP 地址的后 23 位映射到多播 mac 地�
 
 本机委托本地域名服务器进行递归查询，此时不消耗 RTT，假设本地没有 DNS 缓存，那么本地域名服务器向根域名服务器查询，并且得到.com 的信息，消耗 1RTT，向顶级域名服务器查询，得到.abc.com 的信息，消耗 1RTT，向权限域名服务器查询，得到 <www.abc.com> 的 ip 地址，消耗 1RTT，递归结束。再对 ip 进行 get 请求，建立 TCP 连接，TCP 连接需要消耗 2 个 RTT，而 web 服务器传回来需要 1 个 RTT，所以综合上述，DNS 解析需要 5RTT。假设本地有 DNS 缓存，那么直接访问 ip 即可，即 2RTT。
 
+> 20261208 按：跳了，分析过无数次这道题了。
+
 ![6.3.8](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAwRqyLe0iF1L9n_Ibw2olTqBTh23HgACnxJrG6T-SFZ2HATPSnaYrQEAAwIAA3gAAz0E)
 
 > 一个 FTP 用户发送了一个 LIST 命令来获取服务器的文件列表，这时服务器应通过（ ）端口来传输该列表。
@@ -1121,6 +1260,8 @@ IP 多播主要需要注意，将 IP 地址的后 23 位映射到多播 mac 地�
 > - D. 19
 
 本题错选为 A。传输数据应该由 20 号端口走。
+
+> 20261208 按：传信号 20，发数据（服务器发），21。
 
 ![6.3.12](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAwVqyLfLhV0mXvKi_-9VmgQnYWOg_QACoBJrG6T-SFamAAFl06ho6PwBAAMCAAN4AAM9BA)
 
@@ -1133,6 +1274,8 @@ IP 多播主要需要注意，将 IP 地址的后 23 位映射到多播 mac 地�
 
 本题错选为 C。属于低级错误，在 IP 协议上跑的是 OSPF。
 
+> 20261208 按：这个就是初见杀了，放在现在不能秒跳了。
+
 ![6.4.7](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAwZqyLfgQ-gtXB2m-pnlbZwUQfwzFgACoRJrG6T-SFYWlhZI_UlXugEAAwIAA3gAAz0E)
 
 > 下列关于电子邮件格式的说法中，错误的是（ ）。
@@ -1144,6 +1287,10 @@ IP 多播主要需要注意，将 IP 地址的后 23 位映射到多播 mac 地�
 
 本题错选为 D。显然 B 是错误的。
 
+> 20261208 按：B 肯定是错的啊，怎么可能是自动生成的，自动生成那我发给谁？
+>
+> D 的话就是背书题了。
+
 ![6.5.1](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAwdqyLfzYRVr80digBdwWzEAASVU7YcAAqISaxuk_khWkoJlwCPlfkoBAAMCAAN4AAM9BA)
 
 > 下面的（ ）协议中，客户与服务器之间采用面向无连接的协议进行通信。
@@ -1154,6 +1301,8 @@ IP 多播主要需要注意，将 IP 地址的后 23 位映射到多播 mac 地�
 > - D. HTTP
 
 本题错选为 D，属于低级错误。
+
+> 20261208 按：对啊，我为啥选 D？应该就是看这一章主题是 HTTP，所以就选了。
 
 ![6.5.6](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAwlqyLgGYYnKspzSKUncdbsnuL7IGwACoxJrG6T-SFYFl9fqr627mwEAAwIAA3gAAz0E)
 
@@ -1173,7 +1322,11 @@ IP 多播主要需要注意，将 IP 地址的后 23 位映射到多播 mac 地�
 
 第 6 题错选为 C。首先获得 index 建立一次，然后获取 3 个图像建立 3 次。
 
+> 20261208 按：如题分析，四类方法搞明白就行。
+
 第 7 题错选为 A。GET 需要返回所有数据，PUT 需要新建，POST 需要处理，HEAD 仅为侦察。
+
+> 20261208 按：背书题，HEAD 侦查。
 
 ![6.5.11](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAwpqyLgW4BZyERNLmZM8j4gxN8OVCwACpRJrG6T-SFYAARzQwIPKlLgBAAMCAAN4AAM9BA)
 
@@ -1185,6 +1338,8 @@ IP 多播主要需要注意，将 IP 地址的后 23 位映射到多播 mac 地�
 > - D. 9
 
 本题错选为 C。并行 TCP，所以首先先建立 TCP，花费 2RTT 的时间拿到 index，然后花费 2RTT 的时间拿到剩下的图片。
+
+> 20261208 按：做这类题比较重要的是读题，然后转换模型。
 
 ![6.5.14](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAwtqyLgzNl5ijxOsjRz07s65w6WLcQACpxJrG6T-SFbYXS5Z9FZz1gEAAwIAA3gAAz0E)
 
@@ -1213,4 +1368,12 @@ IP 多播主要需要注意，将 IP 地址的后 23 位映射到多播 mac 地�
 
 第 14 题错选为 A。5KB/MSS=5，所以数据信息抽象为 5。首先建立 TCP 连接，花费 1.5RTT，然后采用慢开始，也就是 0 时刻传输 1（花费 0.5RTT），1 时刻传输 2（花费 1RTT），2 时刻传输 2（花费 1RTT），这样可以传输完所有数据。此时总共是 4RTT。然后进行四报文挥手，花费 2RTT 后再消耗 2MSL 的时间，也就是总共 6RTT+2MSL=300ms+1600ms=1800ms。
 
+> 20261208 按：可以直接排除 ABC 啊。
+
 第 15 题错选为 B。本道题应该这么考虑，源端口为 80 的分组，且 192.168.32.56，也就意味着这是一个来自于内网的 web 服务器的回应。此时有两种情况：第一，目的地址是内网 ip，那么此时只需要丢弃即可；第二，目的地址是外网 ip，那么意味着外网 ip 必然先对该内网 web 服务器进行请求，而想对内网 web 服务器进行请求，那么必然得有一个端口映射到 192.168.32.56:80 端口。NAT 技术的本质是端口到端口的映射！对 HTTP 服务器请求的时候默认是到 80 端口，当然也可以自己去配。
+
+> 20261208 按：如题分析，这道题改编自某年真题。
+
+## 最后一轮错题
+
+总的来讲，冷的考点有点忘了啊。熟悉的考点自然是问题不大。
