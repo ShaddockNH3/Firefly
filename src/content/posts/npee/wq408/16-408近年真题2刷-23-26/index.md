@@ -13,6 +13,7 @@ subject: "408 错题本"
 unlisted: true
 draft: false
 ---
+
 ## 408 2023 真题 2 刷
 
 - 完成时间：20261119
@@ -1836,3 +1837,215 @@ cookie 技术只是单纯是追踪登录状态，而不是缩短 web 对象时�
 客户端先和服务端建立 http 连接，然后客户端请求登录，如果没有 cookie，那么客户端需要将自己的账号密码附加发出去；如果有 cookie，那么就不用进行这一步。
 
 有没有这一步完全不会影响服务端的响应时间。
+
+### 408 2026 真题 1 刷 - DS 大题
+
+![41](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC8lrGSpNu3ptzpyMAf2x_jygVTedDQACiBhrG4GuyFQco480gGJ4sgEAAwIAA3kAAz0E)
+
+解：
+
+本题 -3。问题不大啊，考场上我肯定用 O(n) 的这个做法。
+
+(1)
+
+1. 使用中序遍历的思想
+2. 首先遍历一次，找到最小值的候选值 currmin
+3. 其次再遍历一次，输出所有结点最小的值
+
+(2)
+
+```c++
+int abs(int x){
+    return x>0?x:-x;
+}
+
+void inorder(BTtree root, int k, int *currmin, bool flag){
+    if(root==nullptr){
+        return;
+    }
+    inorder(root->left,k,currmin,flag);
+    if (flag==0){
+        if(abs(root->data-k)<*currmin){
+            *currmin=abs(root->data-k);
+        }
+    }else{
+        if(abs(root->data-k)==*currmin){
+            printf("结点最小的值 %d\n，绝对值最小为 %d\n",root->data,*currmin);
+        }
+    }
+    inorder(root->right,k,currmin,flag);
+}
+
+void searchX(BTtee root, int k){
+    int currmin=root->data;
+    inorder(root,k,&currmin,0);
+    inorder(root,k,&currmin,1);
+}
+```
+
+不过其实可以注意，我觉得最优解不能填 O(log2n)，假设本题要写时间复杂度，应该填 O(h)。
+
+```c++
+void findMinDiff(BTNode *T, int K) {
+    if (T == NULL) return;
+
+    BTNode *p = T;
+    BTNode *less = NULL;     // 记录比 K 小的最大结点
+    BTNode *greater = NULL;  // 记录比 K 大的最小结点
+
+    // 顺着查找 K 的路径往下走
+    while (p != NULL) {
+        if (p->data == K) {
+            // 直接找到 K，绝对值差为 0，且唯一
+            printf("最小绝对值差为：0, 结点关键字为：%d\n", p->data);
+            return;
+        } else if (p->data < K) {
+            less = p;        // 当前结点比 K 小，更新左逼近候选，往右找更大的
+            p = p->right;
+        } else {
+            greater = p;     // 当前结点比 K 大，更新右逼近候选，往左找更小的
+            p = p->left;
+        }
+    }
+
+    // 走到这里说明树中不存在等于 K 的结点，比较 less 和 greater
+    if (less == NULL) {
+        printf("最小绝对值差为：%d, 结点关键字为：%d\n", greater->data - K, greater->data);
+    } else if (greater == NULL) {
+        printf("最小绝对值差为：%d, 结点关键字为：%d\n", K - less->data, less->data);
+    } else {
+        int d1 = K - less->data;
+        int d2 = greater->data - K;
+        if (d1 < d2) {
+            printf("最小绝对值差为：%d, 结点关键字为：%d\n", d1, less->data);
+        } else if (d2 < d1) {
+            printf("最小绝对值差为：%d, 结点关键字为：%d\n", d2, greater->data);
+        } else {
+            // 差值相等，两个结点都输出
+            printf("最小绝对值差为：%d, 结点关键字为：%d, %d\n", d1, less->data, greater->data);
+        }
+    }
+}
+```
+
+确实，考虑的范围有点多，不如直接我那种做法。
+
+![42](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC8prGTAjZlZxyl6fysFoFtnkOpCLuQACmhhrG4GuyFRqs2NVOcqrKAEAAwIAA3kAAz0E)
+
+本题 -2。第 4 题第 2 问我觉得不是人类能做出来的。
+
+解：
+
+(1)
+
+对于第一组，输入 1,2，输出 2，输入 3，输出 3，输出 1，输入 4,5,6。所以第一组不可以。
+
+对于第二组可以。
+
+(2)
+
+栈混洗思想，如果 $P_j<P_k<P_i$（即先出栈的最大，然后最小，然后中间）
+
+(3)
+
+5 个。
+
+输入序列固定，是 1,2，然后必须输出 2，随后是 5 种情况：
+
+2,1,3,4
+
+2,3,1,4
+
+2,3,4,1
+
+2,1,4,3
+
+2,4,3,1
+
+(4)
+
+n=k-1 时出栈序列为 M，n=k 时，以 1 开头得到的是 M，以 2 开头得到的是 M。
+
+总共为 $\frac{4k-2}{k+1}M$
+
+### 408 2026 真题 1 刷 - 操作系统大题
+
+![46](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC81rGTUSfGcgM-3ZIhbPzvFQv37BawACuxhrG4GuyFS0eWev9gi4DQEAAwIAA3cAAz0E)
+
+本题综合起来给 -1 吧。
+
+比较常规的题目，不能基本对也是死全家的（考试的时候反正也是得思考给的那三个东西哪些得修改）
+
+不过这道题还可以注意，这道题没给目录项，所以也就是不知道一级索引有多少个之类的。这道题题目给的是什么，是索引节点的大小，而不是目录项大小。
+
+解：
+
+(1)
+
+一个盘块可以存放 4KB/128B=32 个。
+
+所以 1000/32=31.25，也就是 131 盘块。
+
+访问 21460B，由于 21460/4096=5.23926，所以落在间接的第一个块。
+
+也就是说，由于目录已经在内存里了，所以只需要读一个间接索引，然后读入内存，即 2 次。
+
+4096 个盘块，每块 32 个，所以总数为 $4096 \times 32 = 2^{12} \times 2^5 = 2^{17} = 131072$ 个
+
+(2)
+
+释放文件 file 对应的位图。
+
+即因为大小是 30KB，所以 30KB/4KB=8 块。也就是占用 8 个磁盘块和 1 个间接索引，将之全部设置为 0
+
+然后把索引结点号 1000 设置为 0
+
+释放目录对应的位图。
+
+即把其占用的物理块设置为 0，然后把索引节点号 201 设置为 0
+
+更新父目录，删除 dir1 和 file 的目录项
+
+修改索引节点表：更新 dir（索引节点 100）中的元数据信息（如最后修改时间、目录大小，以及链接计数减 1 等）
+
+### 408 2026 真题 1 刷 - 计网大题
+
+![47 1](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC8trGTM8TIeVSFPRFeUCHBMSHyKNiwACqhhrG4GuyFQJYon-EIDBDAEAAwIAA3kAAz0E)
+
+![47 2](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC8xrGTNWVtRRXxcR6GnAEpD5eOLQ7gACrBhrG4GuyFS9ywt_eNPwQQEAAwIAA3kAAz0E)
+
+解：
+
+计网是送分题，不全对可以跳了。
+
+这里面比较值得注意的就是第 3 题的确认序号，这个我忘了我在哪碰到过，以前就做过，感觉是很值得注意的一个东西。
+
+(1)
+
+3
+
+1001
+
+(2)
+
+3MSS=1500B
+
+min(1500B,1000B)=1000B
+
+(3)
+
+4
+
+seq=2001
+
+ack_seq=3002
+
+FIN=1
+
+(4)
+
+建立连接：1RTT
+
+捎带传输：3RTT
+
+总计 4RTT=20ms。
