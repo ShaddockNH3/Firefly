@@ -21,6 +21,8 @@ draft: false
 
 属于低级错误，$x-\pi$ 没代入 $\sin x$ 里算。
 
+> 20261212 按：啥玩意，有点神秘了。当时为啥错了呢？估计就是想当然了。比如说 sin(x-pi) 等于啥？
+
 ![1.8](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBzVq0crquDrt8wL5jKrQ7awHbG6fcQACaBBrG6jnkFYKP8yhVkPRVQEAAwIAA3gAAz0E)
 
 > 设 $\lim\limits_{x\to0}\frac{\sin 2x+xf(x)}{x^3}=1$，则 $\lim\limits_{x\to0}\frac{2\cos x+f(x)}{x^2}=$（ ）。
@@ -38,6 +40,10 @@ draft: false
 
 属于低级错误，泰勒公式背错了，注意 $n(n-1)/2$，这个 $/2$ 忘了。
 
+> 20261212 按：这个问题，好像半个月前也碰到过。
+>
+> 公式比较冷，所以错的概率会大一点。
+
 ## 张宇 1000 基础 2 刷第 2 章
 
 ![2.7](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBzdq0csNotsMiEzVxVhCF7woRaTL3QACahBrG6jnkFZTE1s0wL5VKwEAAwIAA20AAz0E)
@@ -51,6 +57,12 @@ draft: false
 
 本题错选为 D。想错了当且仅当（算想当然的低级错误）。本题当且仅当应为 $1$，而不是 $0$。
 
+> 20261212 按：不要想当然啊！xn 单调递减，单调递减有下界。但是从来没有说过不能相等，不是吗？
+>
+> 其实分析的还是有问题，因为我只想到了 $lnx+1<x$，但是没想到是小于等于。
+>
+> 一定边界搞清楚。
+
 ## 张宇 1000 基础 2 刷第 3 章
 
 ![3.1](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBzhq0ctUgDHhxDVOzsd2IH4a74rFsQACaxBrG6jnkFb5G6NocE7jLwEAAwIAA20AAz0E)
@@ -59,6 +71,8 @@ draft: false
 
 低级错误，$1-\cos x$ 等价无穷小为 $\frac{1}{2}x^2$，而不是 $x^2$。
 
+> 20261212 按：这个问题其实错过很多次，不只是 1-cosx，还有其的各类变形，反正都得注意。
+
 ## 张宇 1000 基础 2 刷第 4 章
 
 ![4.7](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBzlq0ctoyKqeZ2kJY0hvbIiFzfgRPwACbBBrG6jnkFYyEWjTZUFRLAEAAwIAA20AAz0E)
@@ -66,6 +80,8 @@ draft: false
 > 设 $\begin{cases}x=t-t^2,\\ te^{y}+y+1=0,\end{cases}$ 则 $\left.\frac{dy}{dx}\right|_{t=0}=$ ______。
 
 低级错误。本题错误原因在于当 $t=0$ 代入的时候，$y$ 并不是 $0$，而应该计算出对应的值。
+
+> 20261212 按：一一对应过去，深度注意。
 
 ## 张宇 1000 基础 2 刷第 5 章
 
@@ -94,6 +110,8 @@ draft: false
 
 本质是要看清楚是什么关系。
 
+> 20261212 按：本质就是看题目里的函数给的是啥，有的时候会阴你。
+
 ![5.10](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBztq0czgF2eeT44PN_6QXvHMQO2XxwACbRBrG6jnkFbNqylf53xLKQEAAwIAA3gAAz0E)
 
 > 已知曲线 $y=f(x)$ 在其点 $(0,1)$ 处的曲率圆方程为 $(x-1)^2+y^2=2$，且当 $x\to0$ 时，二阶可导函数 $f(x)$ 与 $a+bx+cx^2$ 的差为 $o(x^2)$，则（ ）。
@@ -106,6 +124,8 @@ draft: false
 本题属于低级错误 + 不会做，排除法可以显然知道 A 必然是错的，但是我在排除了 BD 后选了 A。
 
 从曲率圆的定义出发，显然可以得到 $y=1$，$y'=1$，$|y''|=2$。但是这一步之后就没法推下去了，因为不知道是取 $2$ 还是 $-2$。根据曲率圆定义，该点的导数与导数的导数和曲率圆一致，所以可以得到 $y''=2$。尤其需要注意，因为泰勒展开的时候，第 3 项是 $\frac{1}{2}$，所以最终 $c=-1$。
+
+> 20261212 按：泰勒展开一样的。不过做这类题一定一定要注意泰勒公式本身的系数。
 
 ## 张宇 1000 基础 2 刷第 6 章
 
@@ -120,6 +140,8 @@ draft: false
 
 本题错选为 B。属于低级错误，和 16 题类似的，算着算着忘了自己在做什么。我的方法是求 $x-x\ln x$，其中 $x$ 是 $\frac{b}{a}$，也就是当它小于 $0$ 的时候，也就是 $\frac{b}{a}>e$ 的时候，而不是在算本来的和这个函数有 $2$ 个交点。忘记求什么是一个很严重的问题。
 
+> 20261212 按：算着算着忘了自己做什么会很神秘，总之不要想当然。
+
 ![6.12](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBz1q0c0MAAGwVx1qp7Z64zA6rBs4Nu8AAm8Qaxuo55BWd99n2nGyE3gBAAMCAAN4AAM9BA)
 
 > (1) 将 $\sin x$ 在 $x=0$ 处展开成一阶带拉格朗日余项的泰勒公式；
@@ -130,7 +152,11 @@ draft: false
 
 第 12 题没有理解清楚泰勒展开。事实上对 $\sin x$ 在 $x=0$ 处的展开，并非是根据已知公式得出最终结论，而是根据泰勒公式本身得到，也就是说，存在 $x^2$ 项。
 
+> 20261212 按：sinx 的泰勒公式是什么，不只是背的东西，那么带有的 cos 呢？对吧。
+
 第 13 题属于低级错误，求到三阶导的时候，忘记加负号。
+
+> 20261212 按：求交点，用罗尔定理推论。
 
 ![6.16](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBz5q0c0hOu__hO7u6nk-uAABYwLy5uUAAnAQaxuo55BWTKw3zatVX7QBAAMCAAN4AAM9BA)
 
@@ -142,6 +168,10 @@ draft: false
 > - D. $0$
 
 本题错选为 D。属于低级错误，忘记自己要做什么了。显然，$k=\frac{x}{e}-\ln x$，求出来图像长啥样了之后，我们应该求的是 $k$ 与函数的交点，而不是求其本身全 $>0$ 而导致的没有零点。
+
+> 20261212 按：一样，和我上面那题说的一样，我记得也是划归划到最后忘了自己在求啥。
+>
+> 这个现象我印象里在 2 刷 1000 之前也发生过（是刷 880 的时候）。
 
 ![6.21](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACB0Bq0c1JGSbpV-cDbZQ8aze6euYAATUAAnIQaxuo55BWNXPAkUwP0cABAAMCAAN4AAM9BA)
 
@@ -155,6 +185,8 @@ draft: false
 本题错选为 C，理解错罗尔原话与罗尔定理的区别。对于罗尔原话，是从底向上，对于 $f^{(n)}(x)$ 不变号且不为 $0$，$n$ 的系数即为 $f(x)$ 至多有 $n$ 个零点。从上到下为罗尔定理，为存在以及至少。
 
 不要想当然，认认真真分析，已知条件是让你用罗尔定理的，用完之后是存在，而不是唯一。
+
+> 20261212 按：一定，一定不要想当然。
 
 ## 张宇 1000 基础 2 刷第 7 章
 
@@ -176,7 +208,15 @@ draft: false
 
 第 4 题没想到圆柱体的表面积不只是有侧面积，还有底面积。
 
+> 20261212 按：某年真题。
+
 第 5 题则是做出来 $\frac{5}{10}=\frac{a}{10}$，然后脑子抽了选了 B。
+
+> 20261212 按：不要对任何感觉得心应手的东西掉以轻心。
+>
+> 当你觉得一切顺利的时候，你就要死了。
+>
+> 凡事多思考。一定是多想想。
 
 ## 张宇 1000 基础 2 刷第 8 章
 
@@ -204,6 +244,8 @@ draft: false
 
 本题错选为 D。对于这道题，已经捋清楚 $p$ 积分了，所以从中间拆。但是，需要注意的是，拆完之后，后面那一项仍然是对 $a$，也就是对有限值，所以得 $p<1$。
 
+> 20261212 按：所以，直到这道题才彻底理解了 P 积分。
+
 ## 张宇 1000 基础 2 刷第 9 章
 
 一元积分学的计算，心不在焉。
@@ -220,6 +262,10 @@ draft: false
 
 本题考虑过将 $x$ 和 $y$ 的关系互换，但是还是使用的是 $\mathrm{d}y=\cdots\,\mathrm{d}x$ 的方法。需要注意，得换上下限（本题这里没换上下限，导致算出来非常奇怪）
 
+> 20261212 按：我现在发现，这道题是某年真题拆开来放在这里做。
+>
+> 对二重积分的计算一定是重中之重，反正考前是得把 09-26 的二重积分全重写一遍的。
+
 ![9.13](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACB9Vq0zEVBNBZL-PlXHi747NusomlLwAClRlrG-BrmFZybOfuOBNcegEAAwIAA3gAAz0E)
 
 > 设 $f(x)$ 在 $x=0$ 的某邻域内连续，在 $x=0$ 处可导，且 $f(0)=0$，$\varphi(x)=\begin{cases}\frac{1}{x^2}\int_0^x f(t)\,dt,&x\ne0\\ 0,&x=0\end{cases}$，则 $\varphi(x)$ 在 $x=0$ 处（ ）。
@@ -232,6 +278,8 @@ draft: false
 本题错选为 A，显然，$\frac{x}{x}=1\ne\frac{1}{x}$。
 
 错题重刷仍然错误。我记得答案是 D。然而选了 C。可导性可以讨论，但是导函数连续呢？通过可导的定义求出那一点的导数，然后求出全局的导数再逼近那一个点。
+
+> 20261212 按：分段函数的理解错误。
 
 ![9.20](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACB9Zq0zEzmEkUrqCC8RKfCIbGVgeNjwAClhlrG-BrmFbAJSe-Fsh3igEAAwIAA3gAAz0E)
 
@@ -248,6 +296,8 @@ draft: false
 > $\int_{-\frac{1}{2}}^{\frac{1}{2}}\frac{|x|(\arcsin x+\arccos x)}{\sqrt{1-x^2}}\,dx=$ ______。
 
 本题属于低级错误，误认为可以直接取 $2$，实则有一个问题，那就是 $\arccos x$ 不是偶函数也不是奇函数！
+
+> 20261212 按：不过现在知道了有结论就是了。还是得注意，arccosx 不是奇函数也不是偶函数！
 
 ## 张宇 1000 基础 2 刷第 10 章
 
@@ -280,11 +330,15 @@ draft: false
 
 这三题放一起讲。这三题都是没乘 $2\pi$，有一个很严肃的问题，对于这类题现在统一用二重积分去做，不要再用一维的公式了，这几题都是一维和二维的公式搞混了。
 
+> 20261212 按：2pi。
+
 ![10.17](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACB9tq0zGmhSvlNHWgYz6tXJQn1MFSVAACmxlrG-BrmFZTjuju7Rok0wEAAwIAA3gAAz0E)
 
 > 曲线 $y=x^2$ 从点 $(1,1)$ 到点 $(2,4)$ 的一段弧绕 $y$ 轴旋转一周所得旋转体的侧面积为 ______。
 
 想当然直接写 $1$，而不是代入计算。
+
+> 20261212 按：好好算，注意是侧面积。
 
 ## 张宇 1000 基础 2 刷第 11 章
 
@@ -293,6 +347,8 @@ draft: false
 > 设 $f(x)=\int_x^{x+1}\sin u^2\,du$，证明：当 $x>0$ 时，有 $|f(x)|\le\frac{1}{x}$。
 
 感觉这个不会做不是我的问题。换元然后分部积分，对于这类题算是一个可以总结的通法。
+
+> 20261212 按：换元，分部积分，然后凑 1/x(x-1) 吧我记得，我觉得做这种题出来不是人类。
 
 ## 张宇 1000 基础 2 刷第 12 章
 
@@ -316,6 +372,8 @@ draft: false
 
 对于这道题，知道要去表达 $V$ 的体积，但是没想到用变限积分的形式去表达，所以做起来非常的困难。
 
+> 20261212 按：这两道题放现在我觉得没什么好说的，逐个分析即可。
+
 ![12.6](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACB99q0zM4HQblFnBM9WlU2t99XuCrMQACoBlrG-BrmFaACkSKGhG0DAEAAwIAA3gAAz0E)
 
 > 设一单位质量细杆的长为 1，$G$ 为引力常数。当质量为 $a$ 的质点在细杆延长线上距杆右端点的 $\frac{1}{2}$ 处移至 $\frac{1}{3}$ 处时，引力做功大小为（ ）.
@@ -326,6 +384,16 @@ draft: false
 > - D. $Ga\ln 3$
 
 没做。稳扎稳打分析即可，先算引力再算做功
+
+> 20261212 按：这道题倒是有说法，我觉得得再说一下。前几天（其实是 3 天前）做 27 🐙 卷 4 的时候，就发现这道题突然忘了怎么做。
+>
+> 首先计算力，F=GmM/r^2，这个 r 是 x 的函数，无所谓，反正把 x 当变量计算，得到一个 F 关于 x 的函数。然后再对这个函数，对移动的距离进行积分，最后如下：
+>
+> $$W = \int_{\frac{1}{3}}^{\frac{1}{2}} \left( \int_{-1}^{0} \frac{Ga}{(x - t)^2} \, \mathrm{d}t \right) \mathrm{d}x$$
+>
+> 这个对细棒的处理还是要着重在意的。
+>
+> $$F(x) = \int_{-1}^{0} \frac{Ga \cdot 1}{(x - t)^2} \, \mathrm{d}t = Ga \left[ \frac{1}{x - t} \right]_{-1}^{0} = Ga \left( \frac{1}{x} - \frac{1}{x+1} \right)$$
 
 ## 张宇 1000 基础 2 刷第 13 章
 
@@ -373,11 +441,17 @@ draft: false
 
 本题错误原因在理解错 $x=r\cos\theta$，应该直接算，而不是将 $r(\theta)$ 代入。对于这类题应该是二重积分的时候不用代，对于一重的时候要。
 
+> 20261212 按：思考，这道题怎么做呢？一样令 x=rcosθ 经典套路，然后呢？正常计算就行了吧，我当时应该是直接在还是二重积分的时候带进去了。
+
 ![14.16](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACB-Rq0zQIEzjavx7gpmh4nVA3tY3VBAACphlrG-BrmFYJOnYxIwAB_C4BAAMCAAN4AAM9BA)
 
 > 计算二重积分 $\iint_D\sqrt{1-x^2-y^2}\,\mathrm{d}\sigma$，其中 $D=\{(x,y)\,|\,x^2+y^2\le y\}$
 
 犯了一个经典的错误，标准的零分，拆根号的时候要注意正负号。
+
+> 20261212 按：拆根号的正负号，我记得从近期也错过类似的。
+>
+> 真的很容易忘。
 
 ![14.19](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACB-Vq0zQ4m6ynw8U07xChcvsfP87oyQACpxlrG-BrmFaECxWmo-zKsAEAAwIAA3gAAz0E)
 
@@ -386,6 +460,8 @@ draft: false
 > 设平面区域 $D=\{(x,y)\,|\,x+y\le 1,\ x\ge 0,\ y\ge 0\}$，计算 $\iint_D\frac{e^{-(x+y)}}{\sqrt{xy}}\,\mathrm{d}\sigma$.
 
 这两题都还没写，直接跳了先。
+
+> 20261212 按：当然，后面那题是经典换元法解决，前面那题应该也是。
 
 ![14.23](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACB-Zq0zRqSnp57_jpYuchu0PYGZFTSAACqBlrG-BrmFb_N2Erq_ueKQEAAwIAA3gAAz0E)
 
@@ -403,13 +479,13 @@ draft: false
 
 ![15.8](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACB-dq0zSCTBrSrC1CYAbAVfjktx_lpgACqRlrG-BrmFZSKz_HirfLTQEAAwIAA3gAAz0E)
 
-> (2) 求曲线 $y(x)$ 的斜渐近线。
->
 > 以 $yOz$ 面上的平面曲线段 $y=f(z)(z\ge 0)$ 绕 $z$ 轴旋转一周所成旋转曲面与 $xOy$ 面围成一个无上盖容器（见图），现以 $3\,\mathrm{cm}^3/\mathrm{s}$ 的速率把水注入容器内，水面的面积以 $\pi\,\mathrm{cm}^2/\mathrm{s}$ 的速率增大。已知容器底面积为 $16\pi\,\mathrm{cm}^2$，求曲线 $y=f(z)$ 的方程。
 >
 > - [图示] 旋转容器示意图，竖轴为 $z$，水平轴为 $y$ 与 $x$，图中标出原点 $O$ 及母线 $y=f(z)$
 
 本题没有理解具体的含义，实则稳扎稳打一个个分析就可以分析出来（也就是经典怕了，而不是不会做）。
+
+> 20261212 按：思考，我记得当时的想法是这类题不会做，要放到最后的最后做，很显然，我现在还是觉得一眼很神秘，所以丢最后看，记录一下。
 
 ![15.10](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACB-hq0zSUCyniqN0J_kczrLglprpYMAACqhlrG-BrmFYHOb-ARqbi9QEAAwIAA3gAAz0E)
 
@@ -429,6 +505,10 @@ draft: false
 
 属于低级错误。本题错误原因在算出来所有东西后往回带（即带 $y''$ 之类的时候），$-2y'$ 的中间一部没有 $\times2$。
 
+> 20261212 按：微分方程的题，2021 真题错了，以及乱七八糟的早年模拟卷也都跪过。
+>
+> 只能说，多注意。
+
 ## 张宇 1000 基础 2 刷线代第 1 章
 
 ![1.6](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACB-tq0zUhgIsxhlIEVGEnpJTPzYt7JAACrRlrG-BrmFZ6CLaB-F4DWQEAAwIAA3gAAz0E)
@@ -441,6 +521,8 @@ draft: false
 > - D. $D_n=n$
 
 本题错选为 A，为经验主义（按照经验感觉是 A，然后没去算）
+
+> 20261212 按：经验主义，本本主义的错误。
 
 ## 张宇 1000 基础 2 刷线代第 2 章
 
@@ -455,6 +537,8 @@ draft: false
 
 本题错选为 B，属于低级错误，和 1 刷时情况类似，也是只考虑了一边，然后没看清楚题目。
 
+> 20261212 按：经验主义，本本主义的错误。
+
 ## 张宇 1000 基础 2 刷线代第 4 章
 
 ![4.4](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACB-1q0zVEiLXL4n6SETAZ9eOgwJI8ugACrxlrG-BrmFY404qEWP8jaAEAAwIAA3gAAz0E)
@@ -467,6 +551,8 @@ draft: false
 > - D. $(k+1)\alpha_1-k\alpha_2$
 
 本题错选为 B。辨析一下 B 和 D。齐次通解 + 特解。想错了，想着如果是 D 的话展开可能会抵消。但是事实上如果把 $B$ 代入原方程，那么就会解出来 $-b$。
+
+> 20261212 按：本质就是想当然，然后想多了。
 
 ![4.14](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACB-5q0zVUlHfFykVRFHgO-N1v00CokQACsBlrG-BrmFbWhbpsP5KJDgEAAwIAA3gAAz0E)
 
@@ -482,6 +568,8 @@ draft: false
 
 $P^{-1}A^{-1}P=\lambda^{-1}\ne\lambda$。
 
+> 20261212 按：思考，我觉得分析不明白的时候，就把 Q 和 P 的关系式写出来硬算即可，而不是想当然。
+
 ![5.14](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACB_Bq0zV0Np8KjcRyN-Pj0ARF834T6QACshlrG-BrmFbekkFt905hYAEAAwIAA3gAAz0E)
 
 > (1) 设 $A,B$ 是 $n$ 阶矩阵，$A$ 有特征值 $\lambda=1,2,\cdots,n$. 证明 $AB$ 和 $BA$ 有相同的特征值且 $AB\sim BA$.
@@ -489,6 +577,8 @@ $P^{-1}A^{-1}P=\lambda^{-1}\ne\lambda$。
 > (2) 对一般的 $n$ 阶矩阵 $A,B$，是否必有 $AB\sim BA$？说明理由。
 
 没有想到从特征值的角度走。
+
+> 20261212 按：反正现在就是第一反应特征值。
 
 ![5.17](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACB_Fq0zWFqNTbJg-eIAIjGA25jfDiVAACsxlrG-BrmFaw6DbUv6kdSgEAAwIAA3gAAz0E)
 
@@ -501,6 +591,10 @@ $P^{-1}A^{-1}P=\lambda^{-1}\ne\lambda$。
 
 本题错选为 C。显然，$r(A)=1$，意味着重数至少为 $2$，这里是脑子抽了没有去验算。主要是要记住一下特例。
 
+> 20261212 按：重数，放在现在属于结论了。
+>
+> 0 是特征值有两种情况，一种是 0 是二重特征值，所以重数是 2；另一种是 3 重特征值。
+
 ## 张宇 1000 基础 2 刷线代第 6 章
 
 ![6.7](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACB_Jq0zWZ18-zJ7HeaUpnqskCaE2jmwACtBlrG-BrmFYb2pzm_P7l9gEAAwIAA3gAAz0E)
@@ -512,6 +606,8 @@ $P^{-1}A^{-1}P=\lambda^{-1}\ne\lambda$。
 > (2) 设矩阵 $B=\begin{bmatrix}1&0&0\\c&b&0\\-1&-1&1\end{bmatrix}$，若 $A$ 与 $B$ 相似，求 $b,c$ 的值。在此情形下，是否存在正交矩阵 $P$，[?]
 
 本题不想做，跳了。这里等略清醒的时候再看看。
+
+> 20261212 按：本质是判断 B 是不是实对称？
 
 ![6.11](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACB_Nq0zW1aWnKq6WDI-aNKRjZtKO3gQACtRlrG-BrmFZfUm-nQfbGcQEAAwIAA3gAAz0E)
 
@@ -548,6 +644,8 @@ $P^{-1}A^{-1}P=\lambda^{-1}\ne\lambda$。
 
 没见过这类题，但是细想一下，其实就是配方法。但是需要两次配方法，这道题回头得再看看。
 
+> 20261212 按：某年真题改编，求得就是 C。
+
 ![6.23](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACB_Vq0zXa_hZ-HSHBDknxPgalWGWIpQACtxlrG-BrmFYGWQAB-sUWvLcBAAMCAAN4AAM9BA)
 
 > (1) 设二次型 $f(x,y,z)=y^2+2xz$，用正交变换 $x=Qy$ 将其化为标准形，并写出 $Q$；
@@ -556,8 +654,22 @@ $P^{-1}A^{-1}P=\lambda^{-1}\ne\lambda$。
 
 关于这类题得研究一下这种题的最大值点怎么解。实际上有个等价变化，然后取最大即可。这个什么 $uvw$，$-w\le w$ 也只是单纯因为可以凑出来。
 
+> 20261212 按：某年真题。
+
 ![6.25](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACB_Zq0zXsZrBowBYyvd4Jg9mgSlC8owACuBlrG-BrmFYEEVxxZdNczwEAAwIAA3gAAz0E)
 
 > 设 $A=\begin{bmatrix}1&1&1&\cdots&1\\1&2&3&\cdots&s\\1&2^2&3^2&\cdots&s^2\\\vdots&\vdots&\vdots&&\vdots\\1&2^{n-1}&3^{n-1}&\cdots&s^{n-1}\end{bmatrix}$，其中 $s,n$ 是正整数，证明 $A^{\mathrm{T}}A$ 是实对称矩阵，并就整数 $s,n$ 的情况讨论矩阵 $A^{\mathrm{T}}A$ 的正定性。
 
 本题属于是脑子不清醒的产物，被意淫的答案影响了。事实上很简单。
+
+> 20261212 按：这道题目就是纯纸老虎了。先证明实对称，然后利用范德蒙行列式即可。
+>
+> 当 $n \ge s$ 时，$D_s = \prod_{1 \le i < j \le s} (j - i) \neq 0$，说明 $A$ 有一个 $s$ 阶非零子式，故 $r(A) = s$（列满秩），从而 $A^{\mathrm{T}}A$ 正定。
+>
+> 当 $n < s$ 时：矩阵 $A$ 的秩满足 $r(A) \le \min(n, s) = n < s$，所以 $r(A^{\mathrm{T}}A) = r(A) < s$（行列式 $\vert{}A^{\mathrm{T}}A\vert{} = 0$，或者说 $Ax=0$ 有非零解）。
+
+## 最后一轮错题
+
+1000 的 2 刷过下来，计算的错误偏少，而方法性问题偏多。
+
+不过我记得武忠祥高数 2 刷当时为了赶进度，做的很拉跨，第一章计算错了不少。

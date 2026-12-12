@@ -13,11 +13,20 @@ subject: "数学错题本"
 unlisted: true
 draft: false
 ---
+
+## 前言
+
+> 20261212 按：这是在摸张 8 期间写的。主要是为了解决我的那几个问题，比如说神秘的 y*。当然还有极限相关的概念题。
+>
+> 题是挑着做的，看着有意思的就做。
+
 ## 660 高数 1 刷填空题第 1 章 - 函数、极限、连续
 
 ![16](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCgxq5XUIK-kcqaYrNUo0nRxKf2YOEwACehlrGwFAKVcKehnZyBhFBgEAAwIAA3cAAz0E)
 
 有点神秘了，这题不会做。还是一句话，碰到这种题就反解。
+
+> 20261212 按：如题，这类题第一次见应该是章鱼 1000 里的，第 1 章的题。
 
 ## 660 高数 1 刷填空题第 7 章 - 微分方程
 
@@ -29,9 +38,13 @@ draft: false
 
 突然反应过来了，其实这道题就是利用一下变上限积分的形式表达，捋清楚了就不难了。
 
+> 20261212 按：这道题最开始出现在章鱼基础三十讲里。
+
 ![161](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCf1q4z04EyCWi5SyOHm6kBMEgZTOGgACfxhrG2iXGVf9xfMsnoZBGQEAAwIAA3cAAz0E)
 
 注意分类讨论，当 λ=0 和 ≠0 的情况。
+
+> 20261212 按：当时确实忽略了分类讨论。
 
 ## 660 高数 1 刷选择题第 1 章 - 函数、极限、连续
 
@@ -39,9 +52,15 @@ draft: false
 
 本题做错选为 A（看了 A 直接选了）对于这类题，一定要注意 xsin(1/x) 的情况，我觉得这类题我也比较容易错。
 
+> 20261212 按：无界，什么是无界？这道题犯了和 2017 真题第 9 题一模一样的错误。
+
 ![216](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCgFq40TCNhBTZcZXTMBP0hx_REgXuAACkhhrG2iXGVctcI-Kj-ZjbgEAAwIAA3cAAz0E)
 
-![216 1029 感悟](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCf9q40IpkqW8KK9OefQUfQxR8x4ltwACihhrG2iXGVdrc1uktp7k5AEAAwIAA3cAAz0E)
+> 20261212 按：思考，我已经忘记当时这道题是怎么错的了。
+>
+> 总之，m 阶无穷小是什么意思，是不是说，前者除以 1/n 的m 次方，最后出来是非零常数？
+>
+> 我已经忘了当时是怎么理解错了，有点神秘啊。
 
 ![230](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCgJq40kAAZ3jh9R69bhharHSH1u2XvcAApkYaxtolxlXdNUhVSVEJ2wBAAMCAAN3AAM9BA)
 
@@ -56,6 +75,8 @@ draft: false
 1 很显然页是对的，注意这里是数组，所以 1/x 并不是反例
 
 4 的话，xn = n，显然举出来反例。
+
+> 20261212 按：积累反例，我觉得更神秘点的反例可以举 √n，这个更泛用一些。
 
 ![231](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCgNq40wHgzF13NG7GH_kfDhT6SUhaAACrhhrG2iXGVfPS73UGpJOJAEAAwIAA3cAAz0E)
 

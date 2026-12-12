@@ -36,6 +36,8 @@ draft: false
 
 这道题订正下来其实也是瞄到了答案才做出来的，无从下手分析，对于绘制函数图像，从函数的四个性态出发，显然本题应该从周期性考虑。
 
+> 20261210 按：经典的错误标准的零分。
+
 ## 张宇 30 讲基础高数 2 刷第 2 章
 
 ![2.1.14](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAY1qxoV-8qo0C7vkqyuVB4BiylLrlAAC9A5rGz_BOFaPxORlF5YYLgEAAwIAA3gAAz0E)
@@ -45,6 +47,8 @@ draft: false
 > （2）对于（1）中的 $\xi$，任取 $x_1>\xi$，定义 $x_{n+1}=2\ln(1+x_n)$，$n=1,2,\cdots$，证明 $\lim\limits_{n\to\infty}x_n$ 存在，并求其值。
 
 这一题可以注意一下，没说做错了，但是在证明有下界的时候，我是直接说他 $>0$，所以有下界，从而必然有极限，但是可以更优雅一点。
+
+> 20261210 按：如题分析。
 
 ## 张宇 30 讲基础高数 2 刷第 3 章
 
@@ -59,6 +63,8 @@ draft: false
 
 本题考虑了复数。但是需要注意一件事，以 $x^3-1$ 举例，其虽然有 $2$ 个复根，但是它们并没有对函数的性态产生影响（指的是并没有在 $x$ 轴上产生多余的零点）。所以不需要考虑复根。
 
+> 20261210 按：这个的问题就是脑子抽了，为什么突然考虑复数？
+
 ## 张宇 30 讲基础高数 2 刷第 4 章
 
 ![4.1.10](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAVdqxl9d1JcWM-gTed-dTnNN95wQrQACwxRrGz_BMFaq0qF9fvScmgEAAwIAA3gAAz0E)
@@ -69,7 +75,7 @@ draft: false
 
 ![4.1.10 订](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAZNqx05Y_sbY0lkosgJRaAmKPy7-HAAC0g9rGz_BOFaN-bLmB6ciKAEAAwIAA3kAAz0E)
 
-> [原图非题目：主人手写解题过程截图（参数方程确定函数的求导演算）]
+> 20261210 按：1 刷好像也是错的一模一样的地方。
 
 ![4.1.11](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAVhqxl-jZwGwg9rQOXETh76lqtWQEQACxBRrGz_BMFYII1TkMFaCoQEAAwIAA3gAAz0E)
 
@@ -79,9 +85,9 @@ draft: false
 
 ![4.1.11 订](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAZVqx1AZAAEpwAbY-LTA_LWfDx25kHgAAtMPaxs_wThWFmDoCgr7pWgBAAMCAAN5AAM9BA)
 
-> [原图非题目：主人手写解题过程截图（隐函数二阶导数演算）]
-
 不过这道题订正的时候采用的是往回带的形式，我觉得比取对数更好想出来。
+
+> 20261210 按：对数求导法这个我近期有套卷子也没想出来，值得注意。
 
 ![4.1.19](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAVtqxl_kR-KgUhTK8ucSLLym-vWo6AACyBRrGz_BMFa7R576nCaxBAEAAwIAA3gAAz0E)
 
@@ -91,7 +97,7 @@ draft: false
 
 ![4.1.19 订](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAZdqx1DaQrqrX1HXvi0PHp_HEHtITwAC1A9rGz_BOFa599KtClTZ2QEAAwIAA3kAAz0E)
 
-> [原图非题目：主人手写解题过程截图（利用 $2^x$ 的泰勒展开求 $f^{(n)}(0)$ 的演算）]
+> 20261210 按：不会难啊，这类题放在现在也是秒。
 
 ## 张宇 30 讲基础高数 2 刷第 5 章
 
@@ -112,9 +118,9 @@ draft: false
 
 另外对于拐点，极值点的东西，可以去翻一下 p149 页的二级结论（感觉也不大会去看）
 
-![5.1.6 订](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAZpqx1JXwvda4J48mphXIqsWTpBJzwAC1w9rGz_BOFbqJgU0DLx8qwEAAwIAA3kAAz0E)
+> 20261210 按：绘图法研究明白。
 
-> [原图非题目：主人手写解题过程截图]
+![5.1.6 订](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAZpqx1JXwvda4J48mphXIqsWTpBJzwAC1w9rGz_BOFbqJgU0DLx8qwEAAwIAA3kAAz0E)
 
 其实意思就是无定义点看附近。
 
@@ -129,8 +135,10 @@ draft: false
 
 做对了，但是这题需要着重注意：
 
-1.特值法只能排除，不可以确定答案
-2.针对这道题无从下手，为什么，因为没判断出函数的性质，所以需要对整体进行求导。
+1. 特值法只能排除，不可以确定答案
+2. 针对这道题无从下手，为什么，因为没判断出函数的性质，所以需要对整体进行求导。
+
+> 20261210 按：感觉像某年真题，这道题直接整体求导迎刃而解，本质防范论不熟悉。
 
 ![5.2.5](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAZxqx1KpdBbNRmhf2hGoMcmBpjViXwAC2g9rGz_BOFaS0VwicniTlAEAAwIAA20AAz0E)
 
@@ -140,11 +148,13 @@ draft: false
 
 ![5.2.5 订](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAZ1qx1K7iijkK0xnUe9MC5e90D2R5wAC2w9rGz_BOFa6zCUlCVdvEQEAAwIAA3gAAz0E)
 
-> [原图非题目：主人手写求导演算草稿截图]
-
 关于这里，所有需要变动正负号的时候都必须要注意作用范围。
 
 错题重刷的时候有歧义，主要是在 $0$ 是不是拐点的讨论上。化简到最后，可以注意分母有一个是 $x^4$，所以 $0$ 显然是不影响的。
+
+> 20261210 按：这道题可以是 2021 真题第 17 题的改编。
+>
+> 我认为还是得深度注意这些题的，尤其是什么时候、该不该，这些都是经典的错误。
 
 ## 张宇 30 讲基础高数 2 刷第 6 章
 
@@ -155,6 +165,8 @@ draft: false
 2 刷时，知道不妨令以及用导数定义区表达，并且可以通过画图得出结论，但是不知道怎么表达。
 
 忽略了费马定理：某点可导且为极值，该点导数值为 $0$。
+
+> 20261210 按：如题。
 
 ![6.1.12](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAW9qxoCIELiOKArSZ0J1mLFn3jRhGAACKhVrGz_BMFbUg_WzH-p7AAEBAAMCAAN4AAM9BA)
 
@@ -170,6 +182,8 @@ draft: false
 正推法，泰勒展开，在 $\frac{1}{2}$ 处展开；排除法，显然可以通过直线排除 A 和 C，然后通过特例，也就是 $\left(x-\frac{1}{2}\right)^2-1$ 相关排除掉 B
 
 错题重刷也是用的特值法，特值法比较好想出来。
+
+> 20261210 按：某年真题（感觉像 18 年的）。这道题做了无数次我都会用特值法的。
 
 ![6.1.19](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAaBqx1U4yTncD2Frk0Gxk1JmSuay-wAC5A9rGz_BOFaKBZNzBSeA_wEAAwIAA20AAz0E)
 
@@ -187,6 +201,8 @@ draft: false
 
 然后，这道题直接用凸函数弦弧法即可，也就是因为两端点为 0，且二阶导恒负，所以是上凸的，可以直接说明。
 
+> 20261210 按：经典题目，现在肯定不会错了。
+
 ![6.2.8](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAaFqx1Vl74402RSZnhJJ1b0GXOPqeAAC5g9rGz_BOFaZnJUubOMJwAEAAwIAA3gAAz0E)
 
 > 设 $f(x)$ 在 $[0,1]$ 上具有二阶导数，且满足条件 $|f(x)|\leqslant a$，$|f''(x)|\leqslant b$，其中 $a,b$ 都是非负常数，$c$ 是 $(0,1)$ 内任意一点。
@@ -196,6 +212,8 @@ draft: false
 > (2) 证明 $|f'(x)|\leqslant 2a+\frac{b}{2}$。
 
 被强化的一道题影响了，注意这道题给定区间是 $[0,1]$，而不是 $[a,b]$
+
+> 20261210 按：如题分析，我当时确实是陷入了教条主义的错误。
 
 ## 张宇 30 讲基础高数 2 刷第 8 章
 
@@ -238,6 +256,10 @@ draft: false
 
 重刷的时候是没问题的，判断出来 2 的导函数是无穷震荡间断点，所以定积分不存在（定积分存在得该函数是有界的，在 $0$ 处无界）。
 
+> 20261211 按：这道题也很经典，如果导函数有界那么原函数必然有界，原函数无界导函数必然无界。
+>
+> f(x) 定积分存在，f 必然有界。
+
 ![8.1.7](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAaNqx1a2hQLyGGm-X8RZE4dowQ3PHwAC7g9rGz_BOFZ3DJKn9b8x1wEAAwIAA3gAAz0E)
 
 > 设 $f(x)$ 是 $[a,b]$ 上非负的连续函数，且 $f(x)$ 不恒等于零，证明必有 $\int_a^b f(x)\,dx>0$。
@@ -248,6 +270,10 @@ draft: false
 
 重刷，利用任取一点的附近证明，主要是思路得会（不可以用积分中值定理，因为涉及到循环论证）
 
+> 20261211 按：现在来看，就是存在一点失衡的然后就可以做了。
+>
+> 用不等式做。
+
 ![8.1.8](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAaRqx1b-8zB09vI5lH1benibdtkBWwAC8A9rGz_BOFZMr1lVYAHbwgEAAwIAA3gAAz0E)
 
 > 设 $f(x)$ 在 $[a,b]$ 上连续，证明存在 $\xi\in[a,b]$，使得 $\int_a^b f(x)\,dx=f(\xi)(b-a)$。
@@ -256,6 +282,8 @@ draft: false
 
 重刷，应该利用最大值最小值定理，而不可以用拉格朗日中值定理（后者是开区间）
 
+> 20261211 按：闭区间最大值最小值定理，开区间拉格朗日中值定理。
+
 ![8.2.5](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAaVqx1c70QMy5DHqfZKKZ96716jBZwAC8Q9rGz_BOFZ7V4wGQhPNcQEAAwIAA20AAz0E)
 
 > $\lim\limits_{n\to\infty}\sum\limits_{i=1}^{n}\frac{\sin\frac{i\pi}{n}}{n+\frac{1}{i}}=$ ______。
@@ -263,6 +291,8 @@ draft: false
 想当然没有把具体的过程写出来，导致原积分是什么写错了。经典的错误，标准的零分，可以注意 $\frac{1}{n}$ 只是形式，而不是要把 $\frac{1}{n}$ 写成 $x$。而应该把 $\frac{i}{n}$ 记作 $x$。
 
 错题重刷时没问题，主要是这类题比较经典，利用夹逼定理放缩一下就可以了。
+
+> 20261211 按：如题。
 
 ## 张宇 30 讲基础高数 2 刷第 9 章
 
@@ -274,6 +304,8 @@ draft: false
 
 重刷的时候没有具体计算，因为第一反应就是换元法了。
 
+> 20261211 按：不如换元法。
+
 ![9.1.8](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAadqx1fiiwZhW9D6Rr-OfSDcv3GnHwAC8w9rGz_BOFanSpvAZR14qQEAAwIAA20AAz0E)
 
 > 求 $\int\frac{4x^2-6x-1}{(x+1)(2x-1)^2}\,dx$。
@@ -282,6 +314,8 @@ draft: false
 
 重刷的时候把拆项的式子列出来了，这道题的主要问题就是不知道应该怎么拆项（或者说拆项的时候分子的系数不知道写什么）
 
+> 20261211 按：这个就是我所说的当初 1 刷的时候不注意。
+
 ![9.1.11](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAahqx1g7gDXJ7owoYNqgsHMXuKlkmAAC9A9rGz_BOFaD8Jai6LvB5QEAAwIAA20AAz0E)
 
 > 设 $f\left(x+\frac{1}{x}\right)=\frac{x+x^3}{1+x^4}$，则 $\int_2^{2\sqrt{2}}f(x)\,dx=$ ______。
@@ -289,6 +323,8 @@ draft: false
 1 刷没错，2 刷反而错了。想当然的将式子拆开然后没有验算是不是合理的。
 
 错题重刷的时候这道题没做，错的是低级错误，这更应验了要做一步算一步（我的速度肯定是够的）
+
+> 20261211 按：拆开没验算。
 
 ![9.1.14](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAalqx1ioywIROs5GsHmRscx56v0LRwAC9g9rGz_BOFZ4Ip5P6g7W_QEAAwIAA20AAz0E)
 
@@ -308,11 +344,15 @@ draft: false
 
 错题重刷这两题都没问题，太经典了，尤其是考虑定义域的时候，这道题如果没有采用区间再现化简的话，会出现 $\arcsin(\sin x)$，其中 $x$ 的范围是 $\frac{\pi}{2}$ 到 $\pi$，所以非常阴。
 
+> 20261211 按：当然，放在现在来看，就是计算量大就是了。
+
 ![9.1.23](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAatqx1jjDQp6IDpFgj9TroY_pF6UeAAC-A9rGz_BOFYXUTdEYRGKQwEAAwIAA3gAAz0E)
 
 > 证明连续的奇函数的一切原函数都是偶函数；连续的偶函数的原函数中仅有一个原函数是奇函数。
 
 这题是对的，不过可以注意一下原函数的表达，也就是利用变限积分 $+C$。固定 $(a,0)$ 点只是某点的，而不是全局的，最终还是要 $+C$。
+
+> 20261211 按：原函数的表达，其实固定下限为 0 会更好点。
 
 ![9.1.26](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAaxqx1j-dMD5PdJTYOwKEGf0wAw9uwAC-Q9rGz_BOFY4LHi8uyp2TAEAAwIAA20AAz0E)
 
@@ -320,11 +360,15 @@ draft: false
 
 这题是对的，不过方法麻烦了，可以注意一下积分计算。对于 $\frac{1}{\sqrt{x^2\pm a}}$ 来讲的原函数，一定要记住 $\ln\left(x\pm\sqrt{\cdots}\right)$
 
+> 20261211 按：确实如此，不过真正上考场，我大概率还是换元？不，现在这个方法还是有点好了。
+
 ![9.1.29](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAa1qx1knLrMzHiU-CqrHe8M-UbjshwAC-w9rGz_BOFaQ8d1NmoCp3AEAAwIAA3gAAz0E)
 
 > 设 $f(x)=\begin{cases}\frac{4x^2}{a^3\sqrt{\pi}}e^{-\frac{x^2}{a^2}}, & x>0,\\ 0, & x\leqslant 0\end{cases}$，$a$ 为正常数，则 $\int_0^{+\infty}x^2f(x)\,dx=$ ______。
 
 这道题没去背伽马函数，感觉也不需要去背，没考概率论。唯一就是需要注意一下，对 $e^{-x^2/a}$ 的积分是 $a\sqrt{\pi}$，如何推导？感觉不需要会推导。
+
+> 20261211 按：不咋重要。
 
 ![9.2.10](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAa5qx1k-a_Y0HfIOGuVEbQRbi--dCgAC_A9rGz_BOFYAAW0b9OuAJXsBAAMCAANtAAM9BA)
 
@@ -334,6 +378,8 @@ $\arctan\left(\frac{\tan x}{\sqrt{2}}\right)$，当 $x=\frac{\pi}{4}$ 的时候�
 
 错题重刷没去做，主要就是注意一下几个低级错误：$\arctan 1=\frac{\pi}{4}$，$\arctan\left(\frac{\pi}{2}\right)$ 不存在，$\arctan\left(\frac{\sqrt{2}}{2}\right)$ 是推不出来是 $1$ 的。
 
+> 20261211 按：如题。其实也就是 arctan 啥的，经典的错误。
+
 ![9.2.12](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAa9qx1mSKwu71QQGUm3Jx7VSCIaZlwAC_g9rGz_BOFYqwwpFm0_sjAEAAwIAA20AAz0E)
 
 > 计算 $I=\int_0^{\pi}\frac{x\sin x}{1+\cos^2x}\,dx$。
@@ -342,11 +388,15 @@ $\arctan\left(\frac{\tan x}{\sqrt{2}}\right)$，当 $x=\frac{\pi}{4}$ 的时候�
 
 错题重刷没去做，思路比较经典，区间再现然后第一换元法。
 
+> 20261211 按：这道题主要是什么，得把 1+cos^2(x) 搞成 sin 的函数。
+
 ![9.2.16](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAbBqx1nIlpbi548tCCistG0kwgR6SQADEGsbP8E4VsezQva95mvbAQADAgADbQADPQQ)
 
 > 求连续函数 $f(x)$，使它满足 $\int_0^1 f(tx)\,dt=f(x)+x\sin x$。
 
 $+C$。但是这题为什么要 $+C$ 呢？$f(x)$ 的原函数是 $x(\cos x+C)$。当 $x=0$ 时，显然不可以说 $C=0$。
+
+> 20261211 按：如题。这个，在 2020 年真题倒数第 3 题出现类似的，有的时候即便是有点，也无法确定。
 
 ![9.2.17](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAbFqx1nj8lBUupNzHi3aRm2Juip_BAACARBrGz_BOFbbWX8gLhbCOgEAAwIAA20AAz0E)
 
@@ -366,6 +416,8 @@ $x$ 在 $0\sim1$ 时，对于 $t$ 的取值范围的前半段，并不和 $x<0$ 
 
 其实会发现一个现象，对于计算问题，一旦这个式子非常难算，要么就是一遍算对，要么就是这错那错，我认为唯一的解决办法还是稳住心态一点一点咬下来计算，然后做一步检查一步。
 
+> 20261211 按：拆分，今年的 27 张 4 卷 4 有类似的题，主要是很麻烦，计算量很大，其他没什么好说的。
+
 ## 张宇 30 讲基础高数 2 刷第 10 章
 
 ![10.1.3](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAbJqx1pGk6SQlUweIrMglmpWizDUzQACAxBrGz_BOFbywU9xlxL0ZwEAAwIAA20AAz0E)
@@ -378,6 +430,8 @@ $x$ 在 $0\sim1$ 时，对于 $t$ 的取值范围的前半段，并不和 $x<0$ 
 
 $\theta$ 的定义域或者说积分定义域也一直是我的一个高频错误点。
 
+> 20261211 按：注意定义域。
+
 ![10.1.4](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAbNqx1qNq4ZSx5w5GppcIe0xuCOuRgACBBBrGz_BOFYwp9zr1y7LawEAAwIAA20AAz0E)
 
 > 求曲线 $y=e^{-x}\sin x\ (x\geqslant 0)$ 与 $x$ 轴所围平面图形的面积。
@@ -387,6 +441,8 @@ $\theta$ 的定义域或者说积分定义域也一直是我的一个高频错�
 错题重刷没做，这道题是 2019 年的真题。但是值得注意的是，在 26 李 4 卷有一道题是这道题的改变，那道题因为牛莱公式代入计算错误了。
 
 所以，积分定义域和牛莱公式的错误我是需要引发高度重视。
+
+> 20261211 按：2019 真题，过。
 
 ![10.1.5](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAbRqx1rhpDwVDjZ_pEy5ZDes6MnqHAACBRBrGz_BOFYeBdpgN3iRYwEAAwIAA3gAAz0E)
 
@@ -400,6 +456,8 @@ $\theta$ 的定义域或者说积分定义域也一直是我的一个高频错�
 
 定义域。
 
+> 20261211 按：定义域！
+
 ![10.1.9](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAbVqx1sPYlB-59p5z8WPriUxQdymgwACBhBrGz_BOFZDJpAG6hUAAUMBAAMCAAN4AAM9BA)
 
 > 设曲线 $L$ 的方程为 $y=\frac{1}{4}x^2-\frac{1}{2}\ln x$，$1\leqslant x\leqslant e$，$D$ 是由曲线 $L$ 和直线 $x=1$，$x=e$ 及 $x$ 轴围成的平面图形，则 $D$ 的形心的横坐标为 ______。
@@ -409,6 +467,8 @@ $\theta$ 的定义域或者说积分定义域也一直是我的一个高频错�
 用二重积分去记，而不是用一重积分去背诵。
 
 错题重刷没做，这道题是某年的真题。依旧是牛莱公式问题。
+
+> 20261211 按：某年真题。二重积分，对 x 的二重积分/对 1 的二重积分。
 
 ![10.1.10](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAbZqx1tDNzKO5ha2a6HF0Izy5MfeAAMJEGsbP8E4Vv-j6EdSxRUyAQADAgADeAADPQQ)
 
@@ -420,17 +480,25 @@ $\theta$ 的定义域或者说积分定义域也一直是我的一个高频错�
 
 之前扫过 R 神的帖子，对于系数，一定是要放在积分号外面，这样不容易忘记。
 
+> 20261211 按：确实如此。
+
 ![10.2.3](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAbdqx1t-LqMXxKB9aZKdFHpCYneV7QACChBrGz_BOFbILCGnnoXiIAEAAwIAA3gAAz0E)
 
 > (仅数学一、数学二) 曲线 $x=\frac{1}{4}y^2-\frac{1}{2}\ln y$ 相应于 $1\leqslant y\leqslant e$ 的一段弧的长度为 ______。
 
 属于超级低级错误，这道题是 19 号晚上在数学结束之前写的，一方面是水群，另一方面是忘记走一步算一步，例如 $\frac{1}{4}$ 开根没开根，并且 $y$ 的积分忘记 $\frac{1}{2}$ 的多连环错误。
 
+> 20261211 按：某年真题。神秘的低级错误的话，慢慢做，铅笔做，做一步验一步，差不多了。
+
 ![10.2.6](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAbhqx1uSaKYu1IFJXFvy_5dSgY2ACwACCxBrGz_BOFYAAd6rcnlT18kBAAMCAAN4AAM9BA)
 
 > 求曲线 $y=\sqrt{x}$ 的一条切线 $l$，使该曲线与切线 $l$ 及直线 $x=0$，$x=2$ 所围成图形的面积最小。
 
 积分上下限错误，绘图错误。
+
+> 20261211 按：看着也像真题啊。
+>
+> 见微知著，现在才发现，看错是一贯的，所以真正做的时候，一定是要全部划过去，然后慢慢看过去之类的。
 
 ![10.2.7](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAblqx1upscW_TvXR3UWv7LCefrrs5AACDBBrGz_BOFYqJ79i4hqpcQEAAwIAA3gAAz0E)
 
@@ -444,15 +512,21 @@ $\theta$ 的定义域或者说积分定义域也一直是我的一个高频错�
 
 这道题错题重刷没做，是某一年的真题。采用武忠祥老师二重积分算面积体积一定要注意是当成周长来算，所以要 $+2\pi$。
 
+> 20261211 按：看着像某个模拟卷。我的评价是逐个精析即可。
+
 ![10.2.8](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAbpqx1vmTF6XnFVToGnoBgX1y82yeQACDRBrGz_BOFYU7wO7SYDDogEAAwIAA3gAAz0E)
 
 > 计算由摆线 $\begin{cases}x=a(t-\sin t),\\ y=a(1-\cos t)\end{cases}$ $(a>0,\ 0\leqslant t\leqslant 2\pi)$ 与 $x$ 轴所围平面图形绕 $y$ 轴旋转一周所得旋转体的体积。
 
 有两个非常非常低级的错误，第一，$1-\cos t=2\sin^2\frac{t}{2}$，而不是 $=\cos$ 啥的东西；第二，化简完了最后的那一小部分之后（也就是 $\frac{32}{4\times2\times2}=2$ 后，没有乘上 $3$）
 
+> 20261211 按：现在再错可以跳了。
+
 ![10.2.9](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAbtqx1v7ba2IqJCTzbpQnUEqUZjq9AACDhBrGz_BOFZcc6CV6UVTBAEAAwIAA3gAAz0E)
 
 > 求曲线 $y=3-|x^2-1|$ 与 $x$ 轴围成的封闭图形绕直线 $y=3$ 旋转一周所得旋转体的体积。
+>
+> 20261211 按：这道题应该是 1 刷没做。
 
 ## 张宇 30 讲基础高数 2 刷第 11 章
 
@@ -474,6 +548,8 @@ $\theta$ 的定义域或者说积分定义域也一直是我的一个高频错�
 
 错题重刷没做，这道题我觉得最重要的问题是没想到夹逼定理。碰到这类式子一定要绘图 + 想夹逼定理。
 
+> 20261211 按：这个分析错了，前几天重新分析过了。
+
 ![11.1.8](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAb5qx1zLy5Fvwu-w-4zLgO6Jfmg5aQACEhBrGz_BOFZI-7xgycmscQEAAwIAA3gAAz0E)
 
 > 设 $f(x)$ 在 $[0,1]$ 上具有一阶连续导数，且 $f(0)=f(1)=0$，记 $M=\max\limits_{x\in[0,1]}\{|f'(x)|\}$，证明：$\left|\int_0^1 f(x)\,dx\right|\leqslant\frac{1}{4}M$。
@@ -490,6 +566,8 @@ $\theta$ 的定义域或者说积分定义域也一直是我的一个高频错�
 2. 积分中间砍一刀分批算
 3. 和 1 类似的，只不过是利用凹凸性的割线
 
+> 20261211 按：当然还有傻逼方法，放缩成 x(x-1) 就是了。
+
 ![11.1.10](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAb9qx15Oh60XoMs42W5VXICB1g0fzAACFxBrGz_BOFYsuaz0f3xAMgEAAwIAA3gAAz0E)
 
 > 设 $f(x)$ 在 $[0,2\pi]$ 上具有一阶连续导数，且 $f'(x)\geqslant 0$，证明：对任意正整数 $n$ 有 $\left|\int_0^{2\pi} f(x)\sin nx\,dx\right|\leqslant\frac{2}{n}[f(2\pi)-f(0)]$。
@@ -499,6 +577,8 @@ $\theta$ 的定义域或者说积分定义域也一直是我的一个高频错�
 > 设 $f(x)$ 在区间 $[0,1]$ 上有二阶导数，且 $f\left(\frac{1}{2}\right)=1$，$f''(x)>0$。证明：$\int_0^1 f(x)\,dx\geqslant 1$。
 
 这两题放一起讲，属于低级错误，不相信自己，其实再做几步就做出来了。这两道题提醒自己，放缩的时候可能两边用的不是同一个套路，例如前半边采用的是直接算出来，后半边可以是 $\cos x<1$。
+
+> 20261211 按：确实主要是不相信自己。第二问就是变限积分里面是导数。
 
 ## 张宇 30 讲基础高数 2 刷第 12 章
 
@@ -515,6 +595,8 @@ $\theta$ 的定义域或者说积分定义域也一直是我的一个高频错�
 > 设函数 $f(x,y)=\int_0^{xy} e^{-xt^2}\,dt$，则 $f'_x(1,+\infty)=$ ______。
 
 主要犯了以下几个问题：在令 $xt^2=u^2$，并且正确求得换元前的一切信息（包括 $\mathrm{d}u$）后，代入的时候，想当然塞了一个 $u$，导致全盘错误；在纠正了这个错误后（订正过程中），想当然的认为 $\frac{1}{\sqrt{x}}$ 求导就是它本身。
+
+> 20261211 按：思考，这道题应该是完全没必要换元的吧？必清可以参变分离。
 
 ![13.1.14](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAcNqx172lrUQ90dr4sjlqJCDLgl_JQACHBBrGz_BOFYccCCRuIw-ogEAAwIAA3gAAz0E)
 
@@ -574,6 +656,8 @@ $\theta$ 的定义域或者说积分定义域也一直是我的一个高频错�
 
 错题重刷没做，这道题提醒我不可以某类方法入脑（我记得这道题也是某年真题来着）
 
+> 20261211 按：某类方法不能入脑。
+
 ![13.2.14](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAchqx2A3i6rDV2iAGwTNH-DkFzO6PwACIhBrGz_BOFbvDM49Arnz2gEAAwIAA3gAAz0E)
 
 > 求曲线 $x^3-xy+y^3=1\ (x\geqslant 0,y\geqslant 0)$ 上的点到坐标原点的最长距离与最短距离。
@@ -598,6 +682,8 @@ $\theta$ 的定义域或者说积分定义域也一直是我的一个高频错�
 属于低级错误，对于这种题应该先绘制出完整的积分范围（而不是只绘制一部分甚至不绘制）
 
 错题重刷碾过去了，还是要画出积分区间。
+
+> 20261211 按：绘图法是最重要的。
 
 ![14.1.13](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAcpqx2Dwl-iiSFe0yVoFBspQFO58NAACJRBrGz_BOFYTFmTeoh3Q4gEAAwIAA20AAz0E)
 
@@ -639,11 +725,15 @@ $\theta$ 的定义域或者说积分定义域也一直是我的一个高频错�
 
 本题犯了一个经典的错误，标准的零分，那就是 $+C$，应该在化简到 $\ln$ 那个时候就 $+C$ 了，而不是等到算完之后最后再 $+C$。
 
+> 20261211 按：这个也是中期比较经典的错误，cx。
+
 ![15.1.6](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAc9qx2KjasTk_zI5q3hsCBi3f8GilQACMRBrGz_BOFYro2yOhPdkvwEAAwIAA3gAAz0E)
 
 > 设 $L$ 是一条平面曲线，其上任意一点 $P(x,y)(x>0)$ 到坐标原点的距离恒等于该点处的切线在 $y$ 轴上的截距，且 $L$ 经过点 $\left(\frac{1}{2},0\right)$。求曲线 $L$ 的方程。
 
 关于这题没想到怎么直接用 $\frac{y}{x}$ 做，而是先同时平方然后做，结果就是没做出来。如果要取平方的话，最后会变成以 $y'$ 的方程，得解方程然后求出来 $y'$ 的表达式然后算。但是这道题其实是可以先判断齐次性。
+
+> 20261211 按：某年真题吧，敢做敢拼。
 
 ![15.1.9](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAdBqx2QHLUtWz9GRYRDrwV6EkHkUNAACNxBrGz_BOFYlQFNynblq1wEAAwIAA3gAAz0E)
 
@@ -664,7 +754,7 @@ $\theta$ 的定义域或者说积分定义域也一直是我的一个高频错�
 
 ![15.1.9 订](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAdhqx2g_D-or6opZKCsC8idKINA18wACRBBrGz_BOFYjN7EREKJ8-wEAAwIAA3kAAz0E)
 
-> [原图非题目：主人手写解题过程截图]
+> 20261211 按：直到 1 刷 660 才搞明白。
 
 ![15.1.12](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAdFqx2RIggtmBp0mSox7hiiAEe0iGQACORBrGz_BOFZy-Mqye6sIYAEAAwIAA3gAAz0E)
 
@@ -672,11 +762,15 @@ $\theta$ 的定义域或者说积分定义域也一直是我的一个高频错�
 
 对于这道题，虽然说不难，但是有几个点需要注意一下。首先是可以算一半的时候把常数项计算出来，这样可以提供一些化简的思路，然后就是和第 6 题类似的，我完全没有意识到其实 $y'$ 也可以被当作一个变量看待，然后将其解出来进行讨论，也就是忽略了“分离变量”这个最为核心的准则。
 
+> 20261211 按：参变分离。
+
 ![15.1.17](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAdJqx2TvIskGW4yPmcWZcOuBcNyNxgACOhBrGz_BOFZQ7HmOiXqAmwEAAwIAA20AAz0E)
 
 > 求 $y''-3y'+2y=2e^{-x}\cos x$ 的通解。
 
 错题重刷的时候也有点忘了公式，还是想了一下才想出来的。
+
+> 20261211 按：y* 的公式在最后几天得重新复习一遍过去。
 
 ![15.1.21](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAdNqx2URmeDhmdLUMO0TcooHn8ahzgACPBBrGz_BOFa9anxgOGMg5gEAAwIAA3gAAz0E)
 
@@ -687,6 +781,8 @@ $\theta$ 的定义域或者说积分定义域也一直是我的一个高频错�
 两个点 $P$，$Q$，$P$ 的初始值是 $(0,0)$，$Q$ 的初始值是 $(1,0)$，保持 $PQ=1$，令 $P$ 向上移动，求 $Q$ 的轨迹，完全不用考虑哪里是地面。
 
 由于当 $P(0,t)$，$t\ge1$ 时，$Q$ 就变成直线向上运动了，所以仅考虑 $t$ 在 $0\sim1$ 的范围内。尤其需要注意，$Q$ 不一定在 $x$ 轴上，这也是我陷入迷糊的点。
+
+> 20261211 按：这道题真题绝对不会这么考，纯滚木。
 
 ![15.2.9](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAdRqx2U8klOmMBK_oM3xmwhwKn6BawACPRBrGz_BOFaTkSlFrqv94QEAAwIAA3gAAz0E)
 
@@ -712,6 +808,8 @@ $$
 
 此外对于第 2 问，三阶无穷小不等于等价三阶无穷小，所以三阶泰勒展开后，不需要三次为 $1$，只需要不为 $0$ 即可。
 
+> 20261211 按：泰勒展开。
+
 ![15.2.12](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAdZqx2V_CIEFw1Aw0RvKwj3LNF54wwACPxBrGz_BOFb7rnIWd1BD9wEAAwIAA3gAAz0E)
 
 > （仅数学一、数学二）设函数 $y(x)$ 具有二阶导数，且曲线 $l:y=y(x)$ 与直线 $y=x$ 相切于原点。记 $\alpha$ 为曲线 $l$ 在点 $(x,y)$ 处切线的倾角，若 $\frac{d\alpha}{dx}=\frac{dy}{dx}$，求 $y(x)$ 的表达式。
@@ -720,6 +818,8 @@ $$
 
 错题重刷安：不过这道题其实是个真题。
 
+> 20261211 按：本质换元法。
+
 ![15.2.13](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACAddqx2WoLMODTuY2vTJsjXb2Wlz74AACQBBrGz_BOFYboS1okwvI6AEAAwIAA3gAAz0E)
 
 > （仅数学一、数学二）设函数 $f(x)$ 可导，且 $f'(x)>0$。曲线 $y=f(x)\ (x\geqslant0)$ 经过坐标原点 $O$，其上任意一点 $M$ 处的切线与 $x$ 轴交于 $T$，又 $MP$ 垂直 $x$ 轴于点 $P$。已知由曲线 $y=f(x)$、直线 $MP$ 以及 $x$ 轴所围图形的面积与 $\triangle MTP$ 的面积之比恒为 $3:2$，求满足上述条件的曲线的方程。
@@ -727,6 +827,10 @@ $$
 本题错因为三角形底错误，三角形的底不是 $T$ 的横坐标，而是 $P-T$。
 
 错题重刷安：这道题也是一个真题。
+
+> 20261211 按：2020 真题，计算问题可以注意一下。
+>
+> 依旧要注意清楚计算从哪到哪。
 
 ## 张宇 30 讲基础高数 2 刷错题总结
 
@@ -746,3 +850,11 @@ $$
 错题重刷以及过了一遍错题，我发现其实基础部分最重要的问题还是计算，思路谬误并不多。
 
 包括从我写了真题以及模拟卷几份再回头看这些，思路都是一眼出的，拟合肯定也是到位了的，所以最严重的问题就是非思路性丢分。
+
+## 最后一轮错题
+
+可以发现，在解决这里已经不算特别稚嫩了。至少基本的做题方法问题少了很多，但是计算仍然有问题，以及对一些现在能熟练掌握，当时不能熟练掌握的分析范式需要再注意。
+
+我的想法是，计算和分析范式同等重要。
+
+当然现在看了一圈下来，这些题还是太基础了。

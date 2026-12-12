@@ -93,6 +93,31 @@ $$(1+u_1)(1+u_2)\cdots(1+u_n) \ge 1 + u_1 + u_2 + \cdots + u_n$$
 >
 > 这个也是最近做的模拟卷的问题啊感觉，一下没梵音过来。
 
+![15.8](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACB-dq0zSCTBrSrC1CYAbAVfjktx_lpgACqRlrG-BrmFZSKz_HirfLTQEAAwIAA3gAAz0E)
+
+> 以 $yOz$ 面上的平面曲线段 $y=f(z)(z\ge 0)$ 绕 $z$ 轴旋转一周所成旋转曲面与 $xOy$ 面围成一个无上盖容器（见图），现以 $3\,\mathrm{cm}^3/\mathrm{s}$ 的速率把水注入容器内，水面的面积以 $\pi\,\mathrm{cm}^2/\mathrm{s}$ 的速率增大。已知容器底面积为 $16\pi\,\mathrm{cm}^2$，求曲线 $y=f(z)$ 的方程。
+>
+> - [图示] 旋转容器示意图，竖轴为 $z$，水平轴为 $y$ 与 $x$，图中标出原点 $O$ 及母线 $y=f(z)$
+
+> （2022，数一）设二次型 $f(x_1,x_2,x_3)=\sum\limits_{i=1}^{3}\sum\limits_{j=1}^{3}ijx_ix_j$
+>
+> （1）求二次型的矩阵；
+>
+> （2）求正交矩阵 $Q$，使得二次型经正交变换 $x=Qy$ 化为标准形；
+>
+> （3）求 $f(x_1,x_2,x_3)=0$ 的解。
+
+![6.11 解](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCN5q1i0LEFkHW_x2c0R31UuUQCWo5AAC_RZrG8YqsVZyTF_ofsjt8gEAAwIAA3gAAz0E)
+
+感觉对于这道题的第 3 问应该再加深一下理解。
+
+原方程的意思是说，$x_1+2x_2+3x_3=0$，本质上是求在这个东西的条件下，$x_1$，$x_2$，$x_3$ 的解是什么。那我随便分别取 $x_2$ 和 $x_3$ 的值，算出来也是对的。只是说利用正交变换也可以的出来解。
+
+> 20261212 按：这个第 3 问我一直不合适很会解。本质上就是把 x 变成 y，标准形是 $14y_1^2 + 0\cdot y_2^2 + 0\cdot y_3^2 = 0$。然后可以直接得出来解为 [0,k1,k2]。然后呢？
+>
+> $$x = Qy = [q_1, q_2, q_3]\begin{bmatrix} 0 \\ k_1 \\ k_2 \end{bmatrix} = 0\cdot q_1 + k_1 q_2 + k_2 q_3 = k_1 q_2 + k_2 q_3$$
+
+
 ## 二重积分二刷
 
 09-26 真题所有的二重积分二刷一遍。

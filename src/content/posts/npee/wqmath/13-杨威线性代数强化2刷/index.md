@@ -13,6 +13,9 @@ subject: "数学错题本"
 unlisted: true
 draft: false
 ---
+
+## 前言
+
 辨析一下最几把抽象的秩概念
 
 行等价可以推导出等价，列等价可以推导出等价，只有等价推导不出来任何东西，只能说明秩相等。
@@ -29,6 +32,10 @@ draft: false
 
 总共就是这些重要概念比较重要的抽象概念。
 
+> 20261212 按：当时 2 刷的时候感觉要完蛋了，不过线代属于那种掌握了就不会很容易忘的就是了。
+>
+> 各类概念如果忘了的话，不要凭感觉，最好简单推一遍。
+
 ## 杨威线性代数强化 2 刷第 1 章
 
 ![1.3](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCLdq1iZcPTMWfP8exSN6VzlT6XkpcQACrBZrG8YqsVb-PplNhHmMYQEAAwIAA3gAAz0E)
@@ -36,6 +43,8 @@ draft: false
 > （2021，数二、数三）多项式 $f(x)=\begin{vmatrix}x&x&1&2x\\1&x&2&-1\\2&1&x&1\\2&-1&1&x\end{vmatrix}$ 中的 $x^3$ 项的系数为 ______。
 
 算错了 $2$ 次。先化简到 $3$ 维的形式，然后利用对角线法去做，做的时候尤其要注意两点，一个是最后那一项最高是 $x$ 的四次方，第二是在利用副对角线的时候，一开始就有个负号。
+
+> 20261212 按：这个错了就很何意味了。
 
 ![1.4](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCLhq1iZzsEeLFTMMCLuLcjgeBWXPbwACrRZrG8YqsVZI1MBoXuqH8wEAAwIAA3gAAz0E)
 
@@ -51,8 +60,6 @@ draft: false
 
 ![1.4 解](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCLlq1iaDCbomQcDCvFU_jqaG1kue-AACrhZrG8YqsVafLlc-OVt_OwEAAwIAA20AAz0E)
 
-> [原图非题目：主人手写解答例 1.4 中各行列式的演算过程截图]
-
 ![1.11](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCLpq1iaOhhF0jq5bfvgMS0pyaGa-GQACrxZrG8YqsVaVnLGDwONUqgEAAwIAA3gAAz0E)
 
 > 设矩阵 $A$，$B$ 满足 $A^*BA=2BA-4E$，其中 $A=\begin{bmatrix}1&0&0\\0&1&0\\0&0&-2\end{bmatrix}$，求 $|B|$。
@@ -61,11 +68,15 @@ draft: false
 
 取绝对值得时候，里面的 $2$ 要提出去变成 $2^3$，这个错了无数次了。
 
+> 20261212 按：确实错了无数次，我这几天集中起来分析错题的时候也发现了这点。
+
 ![1.12](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCLtq1iasMLCLGXcErUDGs69nGjrgXQACsBZrG8YqsVYWNVYXeUKIeAEAAwIAA3gAAz0E)
 
 > 设 $A$，$B$ 均为 3 阶矩阵，且 $|A|=4$，$|B|=-2$，则 $|3B^*A^{-1}+B^{-1}A^*|=$ ______。
 
 混淆 $A^*$ 的行列式和数字提取出去的次数了。
+
+> 20261212 按：依旧。
 
 ![1.14](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCLxq1ia82_Vx526qsoEJuePMfFF1WwACsRZrG8YqsVbqBqH8FR_fVQEAAwIAA3gAAz0E)
 
@@ -81,11 +92,15 @@ draft: false
 
 $3^3$ 是 $27$，不是 $9$。
 
+> 20261212 按：懒得喷。
+
 ![1.16](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCL5q1ibi2cwGV5QJZKp9hFyD_9vNngACsxZrG8YqsVa_kvfVHmK7WAEAAwIAA3gAAz0E)
 
 > 设 $A$，$B$ 都是 3 阶矩阵，已知 $|A|=2$，$|B|=3$，$A^*$ 是 $A$ 的伴随矩阵，令 $M=\begin{pmatrix}O&3A^*\\2B^{-1}&O\end{pmatrix}$，则 $|M|=$ ______。
 
 分块矩阵，注意是 $(-1)^{n\times m}$，而不是 $n+m$。
+
+> 20261212 按：n✖️m，背公式的问题。
 
 ![1.27](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCL9q1ib4EAZKr96huz647XWzbd6IkgACtBZrG8YqsVaj7zNzGwHSGwEAAwIAA3gAAz0E)
 
@@ -97,6 +112,10 @@ $3^3$ 是 $27$，不是 $9$。
 
 对于小考点选填考点，切记不可轻视。
 
+> 20261212 按：依旧。1 刷也错了。
+>
+> 其实看到这里，当时就已经觉得不对了，怎么会错那么多比较基础的东西。
+
 ## 杨威线性代数强化 2 刷第 2 章
 
 ![2.2](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCMBq1ieqMOUQM1Vm9hDXbvs99pEM3QACvxZrG8YqsVYvWIJpR1QW2wEAAwIAA20AAz0E)
@@ -107,11 +126,15 @@ $3^3$ 是 $27$，不是 $9$。
 
 思考，对于这类题，我的想法依然还是一下子去算特征值，特征方程之类的，对于这届求 $A^3$，左下角那个值没想到怎么解。
 
+> 20261212 按：E+B。
+
 ![2.5](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCMFq1igJCXYBGoaf-V09kYumzBs26gACwBZrG8YqsVZHeirwluZcCgEAAwIAA3gAAz0E)
 
 > 已知矩阵 $A=\begin{bmatrix}1&-2&3&4\\2&1&-4&3\\3&-4&-1&-2\\4&3&2&-1\end{bmatrix}$，求 $A^{-1}$。
 
 这道题感觉没招，考场上肯定一下想不出来 $AA^{\mathrm{T}}=aE$。
+
+> 20261212 按：如题。
 
 ![2.10](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCMJq1igztcQsOUrPr8ai-ldtpN0zfAACwRZrG8YqsVYWm9mz-3sMSgEAAwIAA3gAAz0E)
 
@@ -123,6 +146,8 @@ $3^3$ 是 $27$，不是 $9$。
 
 注意，$XA=\cdots A$，那么 $X-\cdots A=0$，前者不一定为 $0$。
 
+> 20261212 按：2014 还是 2015 真题来着。噢 2015 真题。
+
 ![2.12](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCMNq1ihGz_PTMWD8tUPuQgvngAECyQACwhZrG8YqsVY8msG50imfuwEAAwIAA3gAAz0E)
 
 > 设 $A$、$B$ 均为 $n$ 阶矩阵，且满足 $AB+BA=E$，$E$ 为 $n$ 阶单位矩阵，$k$ 为正整数，则 $A^kB+(-1)^{k+1}BA^k=$ ______。
@@ -131,7 +156,7 @@ $3^3$ 是 $27$，不是 $9$。
 
 ![2.12 解](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCMRq1ihonCe7w1CXcn1qCn0LcYmUAAPHFmsbxiqxVug4bhEtglt0AQADAgADeAADPQQ)
 
-> [原图非题目：【评注】关于对矩阵等式作恒等变形时两种情况的流程说明配图（图 2.13 矩阵等式恒等变形的两种情况）]
+> 20261212 按：这类题出现了给了，跑路了。
 
 ![2.13](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCMVq1ih2uqQQPnsmwYyVmHol-eJdTAACyBZrG8YqsVZGqYLUBe03SAEAAwIAA3gAAz0E)
 
@@ -143,6 +168,10 @@ $3^3$ 是 $27$，不是 $9$。
 > - D. $A^2+2A+2E$ 可能是奇异矩阵
 
 结果其他方法分析入脑了，特征值分析又不会了。
+
+> 20261212 按：当时应该是没想到怎么分析，确实不如直接特征值。
+>
+> 特征值分析是特别基础的分析方法。
 
 ![2.19](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCMZq1imOymtGX_nuCiHXHMHS-uBd_gAC1RZrG8YqsVbXxRQtUB2jLwEAAwIAA3gAAz0E)
 
@@ -162,6 +191,8 @@ $3^3$ 是 $27$，不是 $9$。
 > （2012，数一）设 $\alpha$ 为三维单位列向量，$E$ 为三阶单位矩阵，则矩阵 $E-\alpha\alpha^T$ 的秩为 ______。
 
 没上手做，想当然。
+
+> 20261212 按：这个确实想当然，想当然也是一个很神秘的事情，所有的计算都必须上手算。
 
 ## 杨威线性代数强化 2 刷第 3 章
 
@@ -186,6 +217,8 @@ $3^3$ 是 $27$，不是 $9$。
 
 本题错选为 C。对于我自己的推导法而言，第 3 个系数被焊死了在（$km+ln=0$）上，而对于线性无关而言，$x_1$，$x_2$，$x_3$ 必须是三个独立的数。
 
+> 20261212 按：这道题当时我记得是想多了所以错的。
+
 ![3.18](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCMpq1iqKtpOF8mBCdatRcIrjopk_LwAC2hZrG8YqsVbXyFJ5OuNzPgEAAwIAA3gAAz0E)
 
 > 设 4 阶矩阵 $A=(\alpha_1,\alpha_2,\alpha_3,\alpha_4)$ 经过初等行变换化为矩阵 $B=(\beta_1,\beta_2,\beta_3,\beta_4)$，向量组 $\alpha_1,\alpha_2,\alpha_3$ 线性无关，且 $\alpha_1-2\alpha_2-3\alpha_3-4\alpha_4=0$，则错误的是（ ）
@@ -199,6 +232,8 @@ $3^3$ 是 $27$，不是 $9$。
 
 这里再次辨析一下等价的概念。行等价可以推导出矩阵等价，列等价可以推导出矩阵等价。这道题向量组等价的意思是说列等价，而这道题的初等变换是行等价。
 
+> 20261212 按：这道题应该是 A 吧，对，依旧是同型之类的问题。
+
 ## 杨威线性代数强化 2 刷第 4 章
 
 ![4.1](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCMtq1iqsf4zejmxPZaann943Eq0uyAAC2xZrG8YqsVZBuqo4k8xP-gEAAwIAA3gAAz0E)
@@ -210,6 +245,8 @@ $3^3$ 是 $27$，不是 $9$。
 > （Ⅱ）当实数 $a$ 为何值时，方程组 $Ax=\beta$ 有无穷多解，并求通解。
 
 非常低级的错误，逐步分析，不要因为题简单而轻视。狮子搏兔，亦用全力。
+
+> 20261212 按：狮子搏兔，亦用全力。所以当时为啥错了？我估计按照我的性子，应该是 |A| 算错了，或者 β 抄错了，哈哈。
 
 ![4.5](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCMxq1irCj6hGVfqo6LHSq91KLDfHOwAC3BZrG8YqsVbLd7334a5d0gEAAwIAA3gAAz0E)
 
@@ -227,6 +264,8 @@ $3^3$ 是 $27$，不是 $9$。
 
 我觉得我还是不要跳步了，在计算解的时候，实实在在地把 $x_1$，$x_2$，$x_3$ 的关系全列出来。
 
+> 20261212 按：不要跳步，依旧狮子搏兔亦用全力。
+
 ![4.10](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCM5q1irtoCiQE_BF4PouTMU8Qmd9rQAC4hZrG8YqsVbjePsmExElKQEAAwIAA3gAAz0E)
 
 > 设 4 阶矩阵 $A=[\alpha_1,\alpha_2,\alpha_3,\alpha_4]$，方程组 $Ax=\beta$ 的通解为 $(1,2,0,3)^T+k(3,0,1,-2)^T$，$k$ 为任意常数，那么以下错误的是（ ）
@@ -237,6 +276,8 @@ $3^3$ 是 $27$，不是 $9$。
 > - D. $\alpha_3$ 能由 $\alpha_1,\alpha_2,\beta$ 线性表示。
 
 不要忘记初等方法，对于这道题，是代入分析，也就是展开为 $\alpha_1+\alpha_2+\alpha_3=\cdots$ 的形式。
+
+> 20261212 按：初等方法就是神秘代入分析，之前一直被一些题误导了，一直用神秘二级结论。秩可以轻松得到是 3，然后代入求解即可。
 
 ![4.15](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCM9q1isG6TWjIdHZKbgOIfV3I_HNJwAC6xZrG8YqsVZ17x3EEAmk-AEAAwIAA3gAAz0E)
 
@@ -275,6 +316,8 @@ $3^3$ 是 $27$，不是 $9$。
 
 那么对于 $AB=C$，$A$ 为 $3\times4$ 的情况（也就是 $m\le n$ 的情况），此时对并联方程组 $(A,C)$ 求解，变化为 $(E,x,M)$，此时对于 $x$ 而言，它是方程额外的根，例如假设有 $x$ 有两列，那么就有 $2$ 个自由变量。所以最后就是 $Ax=0$ 有 $x$ 的列数的通解，最终需要为每个变量单独 $+k$ 个这个自由变量，因为每列是相互独立的！
 
+> 20261212 按：其实相当于是解方程了。
+
 ![4.23](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCNFq1is30Hp49iF63Z4pByjTDIHAoAAC7RZrG8YqsVba4VhXH9Ga0AEAAwIAA3gAAz0E)
 
 > （2005，数三）已知齐次线性方程组（Ⅰ）$\begin{cases}x_1+2x_2+3x_3=0,\\2x_1+3x_2+5x_3=0,\\x_1+x_2+ax_3=0\end{cases}$ 和（Ⅱ）$\begin{cases}x_1+bx_2+cx_3=0,\\2x_1+b^2x_2+(c+1)x_3=0\end{cases}$ 同解，求 $a$，$b$，$c$ 的值。
@@ -289,6 +332,8 @@ $3^3$ 是 $27$，不是 $9$。
 
 需要注意的是，对于这类题还是要实打实的代入进去算，例如 $A(2b)=b$，那么可以知道 $Ab=0.5b$，所以特征值应该是 $0.5$ 才对。
 
+> 20261212 按：这个就是典型的想当然。1 刷的时候也错了，不过前几天分析过了。
+
 ![5.5](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCNNq1itbO3wivMiRn47pEQ_P4KwRDAAC7xZrG8YqsVYsN_4k4gABsicBAAMCAAN4AAM9BA)
 
 > 设 $A=(a_{ij})$ 为 $n$ 阶矩阵，且满足 $A^2=2A$。
@@ -298,6 +343,13 @@ $3^3$ 是 $27$，不是 $9$。
 > （Ⅱ）设 $A_{ij}$ 是 $a_{ij}$ 的代数余子式，$A$ 的秩为 $n-1$，求 $A_{11}+A_{22}+\cdots+A_{nn}$ 的值。
 
 对于第 1 问，感觉还是得灵活应用知识点，对于这道题就没想到 $A-2E$ 和 $A$，用秩不等式去讨论。
+
+> 20261212 按：经典用秩不等式做。第一问可以很容易证明，第二问等同于 $tr(A*)$。这个得注意啊，会容易忘。还有一个经典册场景也就是 $a_11*A_11+a_22*A_22$，这个的话，比如说给了 AT 和 A*之间的关系。
+>
+> - $A^* = -A^T$
+> - $A^* = A^T$
+>
+> 然后，先取行列式算，然后再分析可以得到 a11A11+a22A22 等。
 
 ![5.7](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCNRq1iwFZ_TC4PCsGTPziim2x9fUKAAC8BZrG8YqsVZujhn5xvhBEwEAAwIAA3gAAz0E)
 
@@ -362,6 +414,8 @@ $3^3$ 是 $27$，不是 $9$。
 
 另外对于这道题也可以注意一下已知向量的时候的处理方式，可以直接相乘，也可以按照上面说的方式去确认。
 
+> 20261212 按：现在扫过去就是不难。
+
 ## 杨威线性代数强化 2 刷第 6 章
 
 ![6.4](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCNpq1iy1wKOtdKMupY51yi2m0aiOnQAC-BZrG8YqsVY74vgYSVO5YQEAAwIAA3gAAz0E)
@@ -379,11 +433,15 @@ $3^3$ 是 $27$，不是 $9$。
 
 感觉还是思路问题。
 
+> 20261212 按：真题，其实就是分析范式一开始不熟悉，没什么难的地方。
+
 ![6.5](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCNtq1izRO3u8Tf6fJdZUHP4VbZRwLQAC-RZrG8YqsVbXbOULXat0fAEAAwIAA3gAAz0E)
 
 > （2011，数一）若二次曲面方程 $x^2+3y^2+z^2+2axy+2xz+2yz=4$ 经正交变换化为 $y_1^2+4z_1^2=4$，则 $a=$ ______。
 
 对于这道题，要注意正交这两个字。正交变换，必须得通过矩阵的特征值去走。所以这道题就变成求矩阵的特征值，分别为 $0$，$1$，$4$ 的情况下，$a$ 是多少。
+
+> 20261212 按：真题啊。
 
 ![6.7](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCNxq1izqmSeOhS4b81i-lbxiFjaYZAAC-xZrG8YqsVaeVBwzvxAipgEAAwIAA3gAAz0E)
 
@@ -394,6 +452,8 @@ $3^3$ 是 $27$，不是 $9$。
 > （Ⅱ）若二次型 $f$ 的规范形为 $y_1^2+y_2^2$，求 $a$ 的值。
 
 这道题没去做，问题不大，但是需要注意一下更简单的思路，对于这类题，$aE+B$ 是更好的路线。
+
+> 20261212 按：依旧真题。
 
 ![6.11](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCN1q1iz__9Z9eh4OYTMJvR_XR7D2rAAC_BZrG8YqsVb9FIVpPKH2aQEAAwIAA3gAAz0E)
 
@@ -407,8 +467,14 @@ $3^3$ 是 $27$，不是 $9$。
 
 ![6.11 解](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCN5q1i0LEFkHW_x2c0R31UuUQCWo5AAC_RZrG8YqsVZyTF_ofsjt8gEAAwIAA3gAAz0E)
 
-> [原图非题目：例 6.11 第（3）问的解答过程截图（含 $x=Qy$ 的展开与通解形式）]
-
 感觉对于这道题的第 3 问应该再加深一下理解。
 
 原方程的意思是说，$x_1+2x_2+3x_3=0$，本质上是求在这个东西的条件下，$x_1$，$x_2$，$x_3$ 的解是什么。那我随便分别取 $x_2$ 和 $x_3$ 的值，算出来也是对的。只是说利用正交变换也可以的出来解。
+
+> 20261212 按：这个第 3 问我一直不合适很会解。本质上就是把 x 变成 y，标准形是 $14y_1^2 + 0\cdot y_2^2 + 0\cdot y_3^2 = 0$。然后可以直接得出来解为 [0,k1,k2]。然后呢？
+>
+> $$x = Qy = [q_1, q_2, q_3]\begin{bmatrix} 0 \\ k_1 \\ k_2 \end{bmatrix} = 0\cdot q_1 + k_1 q_2 + k_2 q_3 = k_1 q_2 + k_2 q_3$$
+
+## 最后一轮错题
+
+现在看来，基本出现在真题里的都能做，但是对于上面这道题，或者说这类题，我一直解答的不是很好，现在好好补充一下。

@@ -13,6 +13,11 @@ subject: "数学错题本"
 unlisted: true
 draft: false
 ---
+
+## 前言
+
+> 20261212 按：我记得蛮清楚的，这个我是用的 27 版做的，所以有些新题是完全没见过的题。
+
 ## 武忠祥高数强化 2 刷第 1 章
 
 对于本章的重刷，低级错误非常多，评价为边看视频边写题导致的，而且对于非常多的步骤没有做一步算一步。
@@ -40,6 +45,8 @@ draft: false
 
 对于举反例一定要从不连续的角度思考。
 
+> 20261212 按：单独的店。
+
 ![1.2](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCIJq1hcwVmEFyuea7iK-wfoxiJQ3rwACYRZrG8YqsVYVkG14_6kq_gEAAwIAA20AAz0E)
 
 > (1) $\lim\limits_{x\to 0}\frac{\arctan x-\sin x}{x^3}$；
@@ -53,8 +60,6 @@ draft: false
 属于低级错误，如下图：
 
 ![1.3 解](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCIRq1hdbU_E2EM74cFsjus1jL0cVtwACYxZrG8YqsVahKPtqqphX5AEAAwIAA3gAAz0E)
-
-> [原图非题目：手写解题过程截图，为上一道极限题的求算演算]
 
 ![1.4](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCIVq1hd1SFeowQPaYGTyIRmg_OO2tQACZBZrG8YqsVZa91jCEC943gEAAwIAA3gAAz0E)
 
@@ -108,6 +113,8 @@ draft: false
 
 泰勒公式问题，$\arcsin x$ 的三阶泰勒展开为 $\frac{1}{6}$，而不是 $\sin x$ 的。
 
+> 20261212 按：直到看到这里，我其实都不知道当初为什么会错那么多。
+
 ![1.9](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCIpq1hhmtSR_MOw1vByg5bFlfh3kJAACaRZrG8YqsVYtKOAFaoCaRAEAAwIAA20AAz0E)
 
 > (3) $\lim\limits_{n\to\infty}\left(\frac{1}{\sqrt{n^2+1^2}}+\frac{1}{\sqrt{n^2+2^2}}+\cdots+\frac{1}{\sqrt{n^2+n^2}}\right)$.
@@ -152,6 +159,10 @@ draft: false
 
 属于低级错误。看漏了一个条件。
 
+> 20261212 按：这几题前几天其实全都分析过了。
+>
+> 可以发现，武忠祥这个 2 刷，第 1 章的错题感觉要占 1/3 了。可见当时第 1 章 2 刷的不认真。
+
 ## 武忠祥高数强化 2 刷第 2 章
 
 ![2.1](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCJBq1hkPlutN1V7BMfjnHvYWRK0mFAACchZrG8YqsVZ2wDmO7AzgUgEAAwIAA3gAAz0E)
@@ -174,11 +185,15 @@ draft: false
 
 漏抄了一个平方，导致计算错误。
 
+> 20261212 按：前面的这三题都是低级错误和以前错的很神秘的东西啊。
+
 ![2.4](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCJNq1hm7lSvuSP1nv_Ay0op_DNKC9QACdRZrG8YqsVYKkOnM4KaZZAEAAwIAA3gAAz0E)
 
 > 设 $\varphi(x)=\begin{cases}x^3\sin\frac{1}{x},&x\neq 0,\\0,&x=0,\end{cases}$ 函数 $f(x)$ 可导，求 $F(x)=f(\varphi(x))$ 的导数。
 
 这道题我知道用不能用等价无穷小那个方法，但是还是没想到怎么做。这道题也错了非常多次了，没想到用求导法则直接得出结论。这个需要非常非常注意。可以直接用求导法则的那个结论。
+
+> 20261212 按：链式法则，因为里外都存在所以可以用。
 
 ![2.5](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCJRq1hnOsMqCtWXrgLoL_V5zN6PZ6wACdhZrG8YqsVbsOWsYjhoR9QEAAwIAA3gAAz0E)
 
@@ -231,6 +246,8 @@ $f''(x_0)=0$，判别法失效，必须得去看左右区间，而不是 $f''=0$
 
 第 1 问这里错了。依旧是利用经典不等式的时候错了。
 
+> 20261212 按：看到这里，总结一下，感觉错的依旧是 1 刷错的东西。
+
 ## 武忠祥高数强化 2 刷第 3 章
 
 ![3.1](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCJpq1hsp_v8yTqAIQfx22XdeRtiy6QACfhZrG8YqsVZ3MFGrq-6gTAEAAwIAA20AAz0E)
@@ -239,11 +256,15 @@ $f''(x_0)=0$，判别法失效，必须得去看左右区间，而不是 $f''=0$
 
 本题在化简到最后地时候，没有考虑到 $n\pi$ 对应的是 $2$ 倍的 $\frac{\pi}{2}$，从而漏了一个 $2$。$\sin x$ 从 $0$ 到 $\pi$ 的积分应该算出来是 $2$，而不是 $1$。
 
+> 20261212 按：思考，这道题我在 27 🐙 卷 4 的时候做了更高级的形式，很神秘。
+
 ![3.2](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCJtq1htAgJt-yx7PgdGQR6jb8teHbQACfxZrG8YqsVY5Pi9OZM4pEQEAAwIAA3gAAz0E)
 
 > 设连续函数 $f(x)$ 在 $(-\infty,+\infty)$ 内满足 $f(x)=f(x-\pi)+\sin x$，且 $\int_0^{\pi}f(x)\,\mathrm{d}x=\frac{\pi^2}{2}$，则 $\int_{\pi}^{3\pi}f(x)\,\mathrm{d}x=$ ______.
 
 我没有采用变限积分的做法，但是这道题还是错的了。原因和上面一个一样，$\sin x$ 从 $0$ 到 $\pi$ 的积分算出来应该是 $2$，而不是 $0$。
+
+> 20261212 按：
 
 ![3.3](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCJxq1h5vJtPFw6R7uws_FcVm-hzc-gACgxZrG8YqsVaqc8omHqxJ8gEAAwIAA20AAz0E)
 
@@ -259,6 +280,8 @@ $f''(x_0)=0$，判别法失效，必须得去看左右区间，而不是 $f''=0$
 
 这题没招，我没去研究。
 
+> 20261212 按：前几天研究了。
+
 ![3.5](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCJ5q1h64B0dqq05hOcWwzU9mkeLWYQAChRZrG8YqsVYQQeFwPCKCdwEAAwIAA3gAAz0E)
 
 > 设 $m,n$ 均是正整数，则反常积分 $\int_0^1\frac{\sqrt[m]{\ln^2(1-x)}}{\sqrt[n]{x}}\,\mathrm{d}x$ 的收敛性
@@ -273,17 +296,23 @@ $f''(x_0)=0$，判别法失效，必须得去看左右区间，而不是 $f''=0$
 
 注意题目所说，$m$，$n$ 均为正整数！
 
+> 20261212 按：如题，正整数。
+
 ![3.6](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCJ9q1h7KSbwFQDsjiZ4bnTDo1bXiUQAChhZrG8YqsVYHsoIadQ1imgEAAwIAA20AAz0E)
 
 > 计算 $\int_0^{+\infty}\frac{xe^{-x}}{(1+e^{-x})^2}\,\mathrm{d}x$.
 
 这道题必须放进来，犯了一个经典的错误，标准的零分。计算 $\frac{u}{v}$ 求导的时候，如果 $u$ 是 $1$，和 $u$ 是函数的求导法则不可以混用。
 
+> 20261212 按：这个问题一直错到 1 个月前啊。
+
 ![3.7](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCKBq1h-BdR-Fu7nMSEz2UVeer56fOwACiBZrG8YqsVbRqmFD_L-_FQEAAwIAA3gAAz0E)
 
 > 设 $f(x)=\int_{-1}^{x}(1-|t|)\,\mathrm{d}t\,(x\geqslant -1)$，求曲线 $y=f(x)$ 与 $x$ 轴所围图形的面积。
 
 本题也可以用变现函数直接算的方法（当然也得分区间），只是稍微麻烦了一点。
+
+> 20261212 按：一下想不到不如分区间算。
 
 ![3.8](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCKFq1h-TMA4CSMNH_-q1IxxPGDf-bwACihZrG8YqsVYXDVHdLSntBAEAAwIAA3gAAz0E)
 
@@ -299,6 +328,8 @@ $f''(x_0)=0$，判别法失效，必须得去看左右区间，而不是 $f''=0$
 
 $\frac{11}{12}$ 算出来之后，结果放到原式算的时候，变成了 $\frac{12}{11}$。
 
+> 20261212 按：某年真题。
+
 ## 武忠祥高数强化 2 刷第 4 章
 
 ![4.1](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCKNq1h_xIP1Ex1yJ9lxdAS4sSD9RUwACjBZrG8YqsVb-W8iVWviQjwEAAwIAA20AAz0E)
@@ -307,11 +338,15 @@ $\frac{11}{12}$ 算出来之后，结果放到原式算的时候，变成了 $\f
 
 没想到把 $\mathrm{d}y$ 除下去然后利用一阶常系数。被上一题影响了，认为要凑令 $u=\tan y$。
 
+> 20261212 按：不要被其他题乱影响啊！就题论题分析只能说。
+
 ![4.2](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCKRq1iAHXt-dzzLS-jvYSvuz6SG-3gACjRZrG8YqsVauOQVW9-tebgEAAwIAA3gAAz0E)
 
 > 已知 $y_1=xe^x+e^{2x}$，$y_2=xe^x-e^{-x}$，$y_3=xe^x+e^{2x}+e^{-x}$ 为某二阶线性常系数非齐次方程的特解，求此方程。
 
 属于低级错误，$r^2-r-2=0$ 抄的时候把后面那个 $-$ 抄成 $+$ 了。
+
+> 20261212 按：这类题也很神秘啊，我无数次在微分方程栽跟头，这类题本来应该特别简单才对。感觉本质依旧轻视。
 
 ![4.3](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCKVq1iAWzxblZD2-ek7NV3Yysw2gpQACjxZrG8YqsVZxbRWCfdXGPwEAAwIAA3gAAz0E)
 
@@ -322,6 +357,8 @@ $\frac{11}{12}$ 算出来之后，结果放到原式算的时候，变成了 $\f
 > (2) 若 $y(0)=1$，$y'(0)=1$，求 $\int_0^{+\infty}y(x)\,dx$ 的值。
 
 第 2 问变形过去的时候，漏抄了题目里的 $2$。
+
+> 20261212 按：计算，神秘漏抄，我觉得也是中期比较神秘的一点。
 
 ## 武忠祥高数强化 2 刷第 5 章
 
@@ -355,6 +392,10 @@ $\frac{11}{12}$ 算出来之后，结果放到原式算的时候，变成了 $\f
 
 对于这道题的充分性，其实想到了一半，把 $x$ 全用 $tx$ 代换，然后呢，然后就不会了。
 
+> 20261212 按：真碰到，我说白了就是凑。
+>
+> 真要我立刻掌握这类题我觉得没招。本来说是丢这里看，但是我更认为，这类题就是纯感觉。没什么好说的。
+
 ![5.6](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCKtq1iFvlN_eJWGJ5fgTNPWE-0ULwwAClhZrG8YqsVZgxkerEkCAtAEAAwIAA3gAAz0E)
 
 > 设 $u=f(x,y,z)$，$\varphi(x^2,e^y,z)=0$，$y=\sin x$ 确定了函数 $u=u(x)$，其中 $f,\varphi$ 都有一阶连续偏导数，且 $\dfrac{\partial\varphi}{\partial z}\ne0$，求 $\dfrac{du}{dx}$。
@@ -379,6 +420,8 @@ $\frac{11}{12}$ 算出来之后，结果放到原式算的时候，变成了 $\f
 
 利用特殊的圆法做的时候，忽略了 $z-2$，只算了后半部分。
 
+> 20261212 按：拿不准的时候，还是求导去做。
+
 ## 武忠祥高数强化 2 刷第 6 章
 
 ![6.1](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCK9q1iHsVeN4Jms9Qu-RwHuK55XWwgACmxZrG8YqsVZC9CB1zTcT7gEAAwIAA3gAAz0E)
@@ -387,17 +430,23 @@ $\frac{11}{12}$ 算出来之后，结果放到原式算的时候，变成了 $\f
 
 奇偶性利用错误，对于 $x|y|$ 的区间判断错误。
 
+> 20261212 按：神秘奇偶性啊。先绘制积分区间，然后 $y = -x^3$ 辅助线（这个感觉也是很神秘，我记得也就 880 会用了）
+
 ![6.2](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCLBq1iH830fLj9jdm9iG3z6KfJ1-SQACnBZrG8YqsVYC5rPML245hwEAAwIAA3gAAz0E)
 
 > 计算二重积分 $\iint\limits_D y\,dxdy$，其中 $D$ 是由直线 $x=-2$，$y=0$，$y=2$ 以及曲线 $x=-\sqrt{2y-y^2}$ 所围成的平面区域。
 
 方法复杂。本题利用 $y=1$ 对称解会非常快，对于这题，直接生搬硬套参数方程反而会更慢，不如直接硬算。
 
+> 20261212 按：关于y=1 对称吗，不一定能想的出来就是了。
+
 ![6.3](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCLFq1iO8QGl7WUzwuKvYiO6KII0rOwACoBZrG8YqsVbg4tVuAAF_XRkBAAMCAAN4AAM9BA)
 
 > 计算 $\iint\limits_D|x^2+y^2-2y|\,d\sigma$，其中 $D$ 由 $x^2+y^2\le4$ 所确定。
 
 这道题错在一个地方，那就是把后者当 $r=1$ 的圆去想了。
+
+> 20261212 按：诶，这里就出现过了吗，那估计是年久失修忘了这类题怎么做了。D-2D1 即可。
 
 ![6.4](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCLJq1iSNVpCp6jsqVMQP-rJn_RIX9gACoxZrG8YqsVbs-njNrR9AxwEAAwIAA3gAAz0E)
 
@@ -426,3 +475,19 @@ $\frac{11}{12}$ 算出来之后，结果放到原式算的时候，变成了 $\f
 > 设 $f(x)$ 在 $[a,b]$ 上连续，且 $f(x)>0$，证明：$\int_a^bf(x)\,dx\int_a^b\dfrac{1}{f(x)}\,dx\ge(b-a)^2$。
 
 柯西积分不等式没招，回头再来看。
+
+> 20261212 按：轮换对称性。 $\frac{f(x)}{f(y)} + \frac{f(y)}{f(x)} \ge 2$
+>
+> 其他题的话，有点神秘只能说。
+>
+> 当然放在现在来看，上面这些题都是 1 刷错过的，然后也分析明白了。
+
+## 最后一轮错题
+
+武忠祥的 2 刷倒是计算问题偏多，分析范式问题偏少。有的分析范式也是可以留着没看的（当时）。
+
+有些分析范式属于是没见过就完全做不出来的，这类真题反而考的少。
+
+各类神秘的计算问题可以注意，比如说积分相关的，这是最经常的感觉。
+
+以及要重视第一章，也就是极限相关。
