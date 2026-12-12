@@ -595,6 +595,8 @@ DIFS、PIFS、SIFS。其中 SIFS 是最短的 IFS，他是用于分割一个对�
 
 CSMA/CA 思想是先打招呼再发送。
 
+![CSMA/CD 和 CSMA/CA 辨析](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC85rHKzcx_mP_pX2OtoVeAp8UZfvQgACjkJrG-Ip4VRQOwvehpMntgEAAwIAA3cAAz0E)
+
 #### 802.11 mac 帧
 
 2-2-6-6-6-2-6-n-4，即帧控制 2B - 持续期 2B - 地址 1（6B）- 地址 2（6B）- 地址 3（6B）- 序列控制 2B - 地址 4（6B，用于自组网络，不讨论）- 0~2312B 数据 - FCS 4B
@@ -957,7 +959,7 @@ IP 协议的存在是为了消除这些异构性的。
 - 电路交换
 - 报文交换
 - 分组交换
-  - 虚电路
+  - 虚电路（仅存在于 OSI 模型）
   - 数据报
 
 虚电路和数据报都是分组交换的一种。

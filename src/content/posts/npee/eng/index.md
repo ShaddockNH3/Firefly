@@ -13,7 +13,8 @@ subject: "英语"
 unlisted: true
 draft: false
 ---
-## 英语前言
+
+## 前言
 
 突然意识到近些年的英语在慢慢变简单，所以不要因为早年的英语分低而丢失自信心，但也不要狂妄......吗？
 
@@ -39,7 +40,7 @@ draft: false
 
 ## 做题顺序
 
-阅读 A/B 篇 -> 作文 -> 阅读 C/D 篇 -> 新题型 -> 翻译 -> 完型。
+阅读 A/BC/D 篇 -> 新题型 -> 翻译 -> 作文 -> 完型。
 
 ## 完型
 
@@ -78,6 +79,10 @@ draft: false
 ## 阅读
 
 > 方法论来自于唐迟老师，以及自己的总结，我认为四篇阅读至少得拿 36 分。
+
+当然最后阶段，我发现其实最简单的做法是什么？找明白定位句。把定位句找明白，精读细读，就完全可以理解怎么个回事了。
+
+至于以前唐老师的做法，我更认为应该是作为补充佐证。
 
 ### 整体做题方法 - 阅读
 
@@ -566,7 +571,7 @@ Li Ming
 
 AI 原本给的是 9 分。
 
-分析某个事物的变化范文
+分析某个事物随年变化范文
 
 11 分
 
@@ -607,6 +612,42 @@ Besides（此外）vs. Otherwise（否则）：换理由时永远用 Besides / M
 动词作主语必加 -ing：写完 so / and 后面如果直接跟动词作主语（如 going to see...），第一时间把 -ing 加上。
 
 小作文主要感觉还是语法问题。
+
+### 2024 小作文
+
+Dear Jack,
+
+I hope this email finds you well. I am writing to tell you my plan for doing a survey on the protection of old houses in an ancient town and ask for your thoughts.
+
+The survey will start at 10 a.m. on Sunday in a nearby ancient town. We should wake up at 8 a.m. and take a bus there. Then, we will go around the town and hand out questionnaires to find out how the old houses have been protected. What I am most excited about is that we will interview Professor John, who is teaching at a college.
+
+What about your opinion? If there is anything that does not suit you, tell me; a line by Friday is enough.
+
+Yours sincerely,
+
+Li Ming
+
+考前死盯这 3 个高频复发点：
+
+1. there / home 前面绝不加 to（take a bus there、go home）。
+2. 背死结尾固定句的 that：If there is anything that does not suit you，少一个 that 就是双谓语硬伤。
+3. 写完 What 句查谓语：What I am most excited about is that...，千万别把形容词直接当动词用。
+
+### 2024 大作文
+
+分析某个事物本身。
+
+The chart shows the major gains of college students from labor practice. Learning relevant knowledge accounts for 91.30% and improving practical skills takes up 84.80%, which rank at the top. The remaining two gains are feeling relaxed and enhancing the ability of cooperation, accounting for 54.4% and 32.6% respectively.
+
+Three forces explain it. The first is ability. College students usually want to learn well, so they try their best to learn relevant knowledge and practical skills. The second is time. Half of the students may think this lesson wastes their time, and they prefer to play games instead of taking the course. Therefore, only half of them feel happy. The third is cooperation. Because some students don't like this class, others who want to improve their cooperation skills are trapped in a dilemma. They have to do double the work, though there are still some students who learn from it.
+
+The trend will not change by itself. For students, what they should do is to communicate more and solve problems together. That is how practice benefits them.
+
+考前最后 3 个止损铁律：
+
+1. 不熟的词果断降级替换： 像 collaboration、dilemma 这种容易拼错的词，考场上直接用 cooperation、trouble 替代，拼对简单词永远比拼错长难词得分高。
+2. Because 接句子，Because of 接名词： 写完顺眼扫一下，后面有主谓就立刻划掉 of。
+3. 写完必查“三单 + There be”： 像 lesson wastes、practice benefits、There are students who...，这几处往往是最容易白丢的 2～3 分。
 
 ### 一、上手
 
