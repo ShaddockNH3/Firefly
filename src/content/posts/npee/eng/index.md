@@ -645,758 +645,131 @@ The trend will not change by itself. For students, what they should do is to com
 
 考前最后 3 个止损铁律：
 
-1. 不熟的词果断降级替换： 像 collaboration、dilemma 这种容易拼错的词，考场上直接用 cooperation、trouble 替代，拼对简单词永远比拼错长难词得分高。
-2. Because 接句子，Because of 接名词： 写完顺眼扫一下，后面有主谓就立刻划掉 of。
-3. 写完必查“三单 + There be”： 像 lesson wastes、practice benefits、There are students who...，这几处往往是最容易白丢的 2～3 分。
+1. 不熟的词果断降级替换：像 collaboration、dilemma 这种容易拼错的词，考场上直接用 cooperation、trouble 替代，拼对简单词永远比拼错长难词得分高。
+2. Because 接句子，Because of 接名词：写完顺眼扫一下，后面有主谓就立刻划掉 of。
+3. 写完必查“三单 + There be”：像 lesson wastes、practice benefits、There are students who...，这几处往往是最容易白丢的 2～3 分。
 
-### 一、上手
+### 2025 小作文
 
-#### 1.1 考场五步
+7-8
 
-题干永远给你两个点。所以第一步不是想内容，是把那两个动词圈出来。
+Dear John,
 
-1. 圈动词。2018 那题圈 `apologize and explain` 和 `suggest a future meeting`。圈不出两个，说明题读错了，回头重读。
-2. 照下面那张表找块。别现场判断——判断会犹豫，犹豫就出错。
-3. 抄块，从第一句往下数，凑到 95 词上下就停。90 到 115 都算合格，别硬凑。
-4. 套骨架：`Dear X,` → 开头句 → `[块]` → 收尾两句 → `Yours sincerely,` → `Li Ming`。
-5. 回头查三样：两点都写了没、落款是不是 `Yours`、字数在 90 到 115 之间没有。
+I hope this email finds you well. I am writing to introduce a short play based on a classic Chinese novel and invite you to participate in it.
 
-五步里只有第 3 步要动脑，其余都是抄。
+The novel is Journey to the West. This book is about how the Monkey King, his master, and two other companions defeat lots of monsters and bring back rare books that can help people. What I am most excited about is that you can choose who you want to play. What I recommend is the Monkey King, as you can wear nice clothes and play as a hero.
 
-#### 1.2 中文骨架卡
-
-看到题先出中文。中文顺了，英文就是翻译。
-
-反过来说，中文这一步卡住，英文再熟也写不出来——因为你不知道下一句该说什么。
-
-##### 小作文，八步
-
-| 步 | 说什么（中文） | 英文开关句 |
-| :--- | :--- | :--- |
-| 1 | 称呼 | `Dear X,` |
-| 2 | 套话开场 | `I hope this email finds you well.` |
-| 3 | 什么活动、哪天、哪儿 | `This is an invitation to ..., which takes place ...` |
-| 4 | 活动一：几点到几点，结束时有什么 | `... runs from ... to ..., and ...` |
-| 5 | 活动二：几点开，有什么 | `... opens at ..., with ...` |
-| 6 | （可选）去年来了多少，今年盼更多 | `Last year about forty came, and this time we expect more.` |
-| 7 | 来了能干什么（接活动二） | `Come if you can: it is the easiest way to learn ...` |
-| 8 | 套话收尾，落款 | `If anything here does not suit you ...` / `Yours sincerely, Li Ming` |
-
-第 6 步是可选的：加了 119 词，不加 107，两个都在区间里。加了就要从第 7 步砍一句，别两个都留。
-
-##### 大作文，十二步
-
-| 步 | 说什么（中文） | 英文开关句 |
-| :--- | :--- | :--- |
-| 1 | 图表讲什么，哪几年 | `The chart tracks ... from ... to ...` |
-| 2 | 内容一的变化 | `[A] moved from [x] to [y]` |
-| 3 | 内容二的变化 | `and [B] from [x] to [y]` |
-| 4 | 内容二占内容一的比例变化 | `The share of [B] rose from ...% to ...%` |
-| 5 | 差距多少，这不是巧合 | `— [n] points, which is no accident.` |
-| 6 | 原因有三个 | `Three forces explain it.` |
-| 7 | 国家（两句） | `The first is national.` |
-| 8 | 市场（两句） | `The second is commercial.` |
-| 9 | 个人（两句） | `The third is personal.` |
-| 10 | 数字不会自己变 | `The trend will not slow down by itself.` |
-| 11 | 我们该干什么 | `For [主体], the useful move is to ...` |
-| 12 | 这样数字才变好 | `That is how a curve becomes a life.` |
-
-**只有这 20 个开关句要背，其余全是现场编的。**
-
-第 2 到 5 步是抄数据，第 7 到 9 步的第二句才是真功夫——但那句有固定公式：
-
-```text
-[谁] + 做了什么 + so + 前后对比
-```
-
-- 国家：`Policy pushed e-commerce outward, so villages got their first parcel.`
-- 市场：`Platforms built their own networks, so shipping fell to a few yuan.`
-- 个人：`The gap narrowed, so fewer left and those who stayed buy online more.`
-
-三句都用 so，三句都有前后对比。**这个 so 就是现场编的抓手**——想不出句子的时候，先把「从前怎样，现在怎样」说出来，再把 so 接上去。
-
-#### 1.3 五条铁律
-
-1. **一句不超过 16 词。** 默写错误率和句子长度成正比，你已经在落款上验证过。
-2. **整块背，不拆句。** 块是语义流，比孤立句子好记。
-3. **双信息点的题，两块直接叠。** 中间不加过渡词。
-4. **只有 4 个位置需要现场组织。** 其余全是默写。
-5. **准确优先于华丽。** 写对一句简单句，比写错一句长难句划算。
-
-### 二、小作文
-
-#### 2.1 骨架（29 词，所有信通用）
-
-```text
-Dear [称呼],
-
-[开头句]
-
-[一块]
-
-If anything here does not suit you, tell me. A line back by Friday is enough.
+I warmly invite you to join us. The play starts at 6 p.m. at the school hall on Sunday. If there is anything that does not suit you, tell me. A line by Friday is enough.
 
 Yours sincerely,
+
 Li Ming
-```
 
-| 场合   | 称呼                      | 落款                                |
-| :--- | :---------------------- | :-------------------------------- |
-| 朋友   | `Dear Jack,`            | `Yours sincerely,` 或 `Take care,` |
-| 教授   | `Dear Professor Smith,` | `Yours sincerely,`                |
-| 不知姓名 | `Dear Sir or Madam,`    | `Yours faithfully,`               |
-| 一群人  | `Dear friends,`         | `Yours sincerely,`                |
+### 2025 大作文
 
-> 落款是 `Yours`，不是 `Your`。写完回头看一眼。
+9-10
 
-称呼是最容易漏的。开头句背得再熟，`Dear international students,` 忘了写，格式分当场掉一档——2022 那篇就是这么丢的。
+The chart shows the major leisure activities of the elderly. Watching TV accounts for 90.80% and taking a walk takes up 68.50%, which rank at the top. The remaining three activities are growing flowers, reading and playing chess, accounting for 34.70%, 31.80%, and 18.40% respectively.
 
-开头句三选一，按场合挑，别每篇都用同一句：
+Three forces explain it. The first is health. What the elderly don't have is healthy bodies, so they have to stay at home and watch TV to get new information. The second is low cost. Taking a walk, growing flowers and reading are ways that cost less, and they not only exercise old people but also relax them. The third is communication. Some old people love playing chess, and what they love most is playing chess together!
 
-| 用途 | 句子 | 词 |
-| :--- | :--- | :--- |
-| 通用 | `I hope this email finds you well.` | 7 |
-| 回信 | `Thank you for your email last week.` | 7 |
-| 老朋友 | `It has been a while since we last spoke.` | 10 |
+The trend will not change by itself. For the elderly, what they should do is to expand the ways they relax. That is how relaxing benefits them.
 
-这句是**字数保底**用的。不算内容分，但也不扣分——它是最标准的书信开场白，阅卷看到不会皱眉。
+## 考前急救
 
-真正的内容从下一句开始。
+英语，思考一下。考前急救。
 
-#### 2.2 字数怎么算
+为什么说是考前急救呢？因为 23-26 的题，一直拖到了最后 10 天写。
 
-先说结论：**`Yours sincerely` 算 2 个词，`Li Ming` 算 2 个词，`Dear Jack,` 也算 2 个词。**
+现在距离考研还有 5 天，写了 23-24，以及 25 的 A 篇阅读。
 
-评卷按整篇数，称呼落款都在里面。以 2018 那篇（98 词）拆开为例：
+不只是还差一些真题没写，更还有什么问题？
 
-| 部分 | 词数 |
-| :--- | :--- |
-| 称呼 | 2 |
-| 开头句 | 7 |
-| 正文（块） | 69 |
-| 收尾两句 | 16 |
-| 落款 + 姓名 | 4 |
-| **合计** | **98** |
+23 年真题和 24 年的 A 和 B 写的其实挺顺的，但是，24 年的 C、D 以及 25 年的 A，我是怎么想的？
 
-块换成 A 或 E 就多三五个词，落点 101 到 103。都在区间里。
+并不是说错的多，而是直接偷看答案。那看了答案还怎么分析嘛？所以本质就是害怕了。以及确实 25 年这篇我选出来就是错了 2 个。
 
-但正文别太短。**正文（块加收尾）低于 80 词就悬了**——阅卷看到一大片空白，会先入为主判内容单薄。
+但是再分析一下，却又发现其实这四年卷子比 22 年之前的卷子要简单！
 
-所以块写够是第一位的，开头句只是把总数顶到 100 附近。
+为什么会错呢，我把原因归为两点。
 
-写完数一遍，落在 95 到 110 之间就放心。
+1. 困。英语是一个特别吃状态的科目，我今天和昨天，都干了一件事情，那就是做英语前去睡午觉，结果睡午觉的时候其实一直在那里玩手机，然后起来写，就会导致又困，然后懒得翻译，所以就会很浮躁，然后直接对答案。
+2. 懒。因为最近英语难度确实比 22 年以前简单了，所以掉以轻心，没有用唐迟教的方法以及自己总结的方法，或者说，没有持之以恒贯彻下去。比如说 25 年 A 的第 3 题，为什么错了？因为没用我自己曾经总结过的就近原则。
+3. 排除方法问题。现在我的方法是找到定位句然后分析定位句。但是，如果定位句找错了呢，比如说上一题我说的那种情况，所以，不确定的题目一定是不可以用现在这种，只精分析定位句的做法。或者就是，重找定位句。
 
-#### 2.3 五块
+所以，现在再做一下 25 阅读的 B，明天做 25 阅读的 C 跟 D，后天模考。加油吧！
 
-##### 块 A｜邀请 + 细节（78 词）
+然后 25 的 B 篇做出来也是一坨，这样，明早一睡醒就做英语，而不是拖到很困了再写。
 
-```text
-A1  This is an invitation to [活动], which takes place on [日期] at [地点].
-A2  There will be two parts: [活动一], and [活动二].
-A3  [活动一] runs from [时间] to [时间], and [结束时有什么].
-A4  [活动二] opens at [时间], with [数量] [东西] from [范围].
-A5  Come if you can: it is the easiest way to learn [从活动二学到的东西].
-```
+### 2025
 
-译：这是……的邀请，活动在……（日期）……（地点）举行。分两部分：……和……。……几点开始、几点结束，结束时……。……几点开始，有来自……的……。能来就来：这是了解……最省力的方式。
+#### 2025 A
 
-**这一块的结构是「两句话讲两个活动」**，一句一个，不许合并成一个名词清单：
+分析一下，这篇文章的第 21 题是怎么挖坑的？A 和 C 都挖的很明显，文章完全没提到。
 
-| 位置 | 干什么 | 差的填法 | 好的填法 |
-| :--- | :--- | :--- | :--- |
-| A2 | 只报两个名字 | `cooking contest, tasting food, knowledge contest` | `two parts: a dumpling-making contest, and a tasting table` |
-| A3 | 活动一怎么进行 | `it is interesting` | `runs from four to five, and the winner takes a free bowl` |
-| A4 | 活动二有什么 | `there is much food` | `opens at five, with dishes from eight provinces` |
-| A5 | 学得到什么 | `learn Chinese culture` | `the easiest way to learn what each province tastes like` |
+那么 B 和 D 呢？B 和 D 文章中都有，但是 D 是不是和提问的东西无关？
 
-> A2 只报名字是目录，A3 和 A4 才是内容。两句各带一个时间或数量，这一块就实了。
->
-> A5 必须接**第二个活动**，说「从它身上学到什么」。接不住第二个活动，这句就是空话。
->
-> 「带个朋友来」删了，纯凑字数。
->
-> 「去年来了四十人」降级成可选句，字数不够时加在第 5 句后面：
-> `Last year about forty students came, and this time we expect more.`
-> 加了它就到 119 词，得从 A5 或 A3 砍一句回来。
+与此同时，第 23 题，B 和 C 都可以很容易排除，A 和 D 二选一。D 是不是也是和提问的东西无关，而且忽略了就近原则？
 
-**A1 的介绍版**（2020 介绍景点这种「不请人来，只讲清楚」的题，换这一句就够）：
+所以，这里掌握到的问题是，一定一定要就近原则 + 确确实实地再看一下，文中到底有没有讲
 
-```text
-A1' This is a short introduction to [对象], which sits [位置] and dates
-    back to [年代].
-```
+其他几个选项就很明显了，过。
 
-其余 A2-A5 照用。A5 的 `[学到什么]` 换成 `[看到什么]`——介绍景点时，「来了能看懂什么」比「学到什么」贴题。
+#### 2025 B
 
-##### 块 B｜建议 + 理由（71 词）
+B 篇显然要比 A 难，好好分析。
 
-```text
-B1  I would start with [做法]. It costs little and pays off fast.
-B2  Give it a month before you judge it. Most people quit too early.
-B3  A friend read a hundred pages once and remembered none of it.
-B4  Ten sentences a day beats a hundred once.
-B5  Slow and steady is boring, but it is the only thing that works.
-B6  The first week is the hardest, so keep it small.
-```
+一定要把握一个思想，那就是英语我一定是会的！
 
-译：我会从……开始。它几乎不花成本，见效还快。先做一个月再判断。多数人放弃得太早。有个朋友一口气读了一百页，结果什么都没记住。一天十句胜过一夜百句。慢而稳很无聊，但它是唯一有效的东西。第一周最难，所以量要小。
+首先，第 26 肯定是能分析出来的，AD 完全没提到，C 反了，很容易能出来是 B。
 
-> B1 的 `[做法]` 必须是**动作**：写 `one paragraph a day`，别写 `translation practice`。
+第 27 题，我当时做的时候没做出来，为什么呢？首先大概翻译一下。
 
-##### 块 C｜感谢 + 影响（35 词，半块）
+翻译完之后，那么逐个看选项。对于 A，效率，是不是没提到？对于 B，减轻社会 care 的重担，似乎文章里有提到，先保留；对于 C，增加私人治疗的资源，这个文章里有提到，并且需要注意到，这个是一个方法，文中大概意思是私人的来减轻公共的关注；对于 D，减轻社区的压力。那么分析一下 BCD，注意到 B 和 D 是不是都是减轻什么东西，那么是不是 27 问文章里的 answer 呢？方法。我要的是方法对吧？所以 B，D 排除应该选 C。
 
-```text
-C1  Thank you for your congratulations — they came at the right time.
-C2  The contest was hard, and your note kept me going.
-C3  I still owe you one, and I hope to pay it back soon.
-```
+应该从这个角度分析才对。
 
-译：谢谢你的祝贺，来得正是时候。比赛很难，你的信让我撑了下去。我还欠你一份人情，希望能早点还上。
+第 28 题，这个就没什么好说的了，定位句就一句，直接秒。
 
-> 这块只干「感谢」一个点，所以不单独成篇，永远配 A 或 B 用。
+第 29 题，这个我一开始也没做出来，为什么呢？一样大概翻译一下先？然后发现翻译不出来，然后按照我原本的想法，就开始瞎选了。
 
-##### 块 D｜道歉 + 另约（69 词）
+但是，放在现在，我一定要坚定自己。对的选项，文章中一定一定有体现，所以果不其然，我在 max 那个的附近，找到了作者下的定论，“政府策略，为了提升这些社会因素，健康。”，那是不是 B 选项就完完全全是他的同义改写了？
 
-```text
-D1  I am sorry to say I must call off my visit next week.
-D2  My mother had a fall and needs me at home.
-D3  Could we meet in early December instead? I will send the material ahead.
-D4  I would rather move it than drop it.
-D5  Thank you for your patience, and I am sorry for the short notice.
-D6  I will make the next visit longer to make up for it.
-```
+所以，选择选项，一定是文章中有具体依据，而不是凭感觉。你像第 29 题，定位句其实是很好找的，但是就是没仔细读。
 
-译：很抱歉，下周的拜访我得取消。我母亲摔了一跤，需要人照顾。能不能改到十二月初？我会提前把材料发过去。我宁愿改期也不想取消。谢谢你的耐心，也很抱歉通知得这么晚。下次拜访我会待久一些，把这次补回来。
+第 30 题，这个我当时是纯猜的，现在再看看。
 
-> D3 是题干的任务二（另约时间）。**漏了这句直接掉档**，2018 那篇就栽在这。
+定位句依旧很好找，就是 local leader 后面那句话。但是这句话没什么营养，应该分析选项。
 
-##### 块 E｜投诉 + 要求（74 词）
+对于 A，很容易排除，合理锻炼，显然是无关的；对于 B，培养一个很强的责任心，似乎有关；对于 C，在医疗系统里起到一个很大的作用，似乎有点关系；对于 D，这个藏着一个陷阱，主语不对，D 选项是问很高了解人美的健康，原文说的是对他们子民的需要更了解，有区别。所以应该就是 B 和 C 之间选，是不是 C 更对？
 
-```text
-E1  I am writing about the dictionary I bought from your store last month.
-E2  Three keys stick and the screen goes black, so it is hard to use.
-E3  I wrote to you on the 5th and got no reply.
-E4  I would like a replacement, and I hope we can settle this quietly.
-E5  A new one would solve it; a long explanation would not.
-E6  I have kept the receipt and can send a photo if needed.
-```
+这篇文章我觉得还是很有难度的，因为 27 和 30 都是那种，只能比出更好的答案。
 
-译：我写信说说上个月在你们店买的那本词典。三个键按了弹不回来，屏幕会黑，用起来很费劲。我五号写过一次，没有人回。我希望换一个新的，也希望这件事私下解决。换个新的就能解决，长篇解释不行。收据我留着，需要的话可以拍照发过去。
+#### 2025 C
 
-#### 2.4 接口句（7 个，68 词）
+比起昨天写的 B 和 C（复盘是距离考试还有 4 天的时候写的），沉下心来慢慢分析出来的果真能全对。
 
-| 编号 | 句子 | 用在哪 |
-| :- | :------------------------------------------------------------------------------ | :----------- |
-| I1 | `Congratulations — you earned it.` | 2011 祝贺 |
-| I2 | `Tell me what you think before I decide.` | 2024 问意见 |
-| I3 | `I would be glad to come, and I will keep it to three points.` | 2017 接受邀请 |
-| I4 | `The video made me want to go there myself.` | 2026 谈感受 |
-| I5 | `Two hours of your time would help a lot.` | 2013／2015 号召 |
-| I6 | `I would also like to know where you stayed.` | 2026 想了解更多 |
-| I7 | `Take the exhibition — the robot show will come again; the paintings will not.` | 2023 二选一 |
+其实陷阱无非就是上面说的这些。
 
-#### 2.5 选块与填词
+#### 2025 D
 
-##### 动词找块
+一塌糊涂，一败涂地。这篇文章很大多数都没看懂，尤其是中间两题。
 
-| 题干里的动词 | 用哪块 |
-| :---------------------------- | :---------- |
-| invite / introduce / welcome | A 邀请 |
-| suggest / advise / recommend | B 建议 |
-| thank / congratulate | C 感谢 |
-| apologize / cancel / postpone | D 道歉 |
-| complain / demand | E 投诉 |
-| 以上都不是 | 见 4.1 的三句结构 |
+生词太多了。
 
-两个动词就找两块，叠起来用。
+但是 36,39 和 40 都出来了，然后 38 猜出来了。
 
-##### 方括号填什么
+昨天写了没分析，现在分析一下，当然第一步依旧是翻译，第 1-2 段翻译很简单，但是，第 2 段我理解错了。第 2 段最后一句话的意思是说：这个学校，允许学生导航/浏览这个草坪，然后他们去铺这个草坪，创造一个“网”。我把 web 理解成互联网了，所以想当然排除 BC 之后，选了一个更中性的 D。
 
-每个方括号只填两样之一：一个名词短语，或者一个动词原形开头的短语。
+第 3 段整篇文章长难句，其实本质就是我没看懂，放了。
 
-不填句子，不堆形容词。三到八个词就够。
+#### 2025 新
 
-想不出漂亮的，就写最土的那个。`the library` 比 `a place of cultural significance` 安全一百倍——后者写错一个介词就露馅。
+后三个很好做，前 2 个就是只能意会出来，意会还是太神秘了。
 
-| 模板位 | 别这么填 | 这么填 |
-| :------------------------ | :---------------------- | :--------------------------------- |
-| `invitation to [活动]` | `a meaningful activity` | `the welcome party` |
-| `a good chance to [好处]` | `improve yourself` | `meet people and practise Chinese` |
-| `I would start with [做法]` | `translation practice` | `one paragraph a day` |
-| `[对象] sits [位置]` | `in a nice place` | `at the north end of the old town` |
+41 和 42 都是意会，只能选这俩的那种。41 文章里有 sale，同意找一下；42 的话，只有 channel 有管道的意思，也只能选这个，因为是相关。
 
-一个共性：右边都带**具体名词**，左边都是空话。阅卷看的就是这个差别。
-
-**填完还空，是另一回事。**
-
-空的原因只有一个：填了名词，没填细节。
-
-名词罗列不算细节。`a cooking contest and a tasting table` 摆在那儿，读者不知道比什么、吃什么、有没有奖——那是目录，不是内容。
-
-细节是三个问题，每个并列项至少答上一个：
-
-| 问什么 | 差的填法 | 好的填法 |
-| :--- | :--- | :--- |
-| 叫什么？ | `a cooking contest` | `a dumpling-making contest` |
-| 几个、几点、多少人？ | `at the north of campus` | `at the north gate, from two to six` |
-| 来了能得到什么？ | `learn Chinese culture` | `try dishes you have only seen in photos` |
-
-**硬指标：每一块至少有一个数字。** 时间、人数、省数、奖品数，都算。
-
-有数字的句子空不了。没数字的段落，写得再顺也像空话。
-
-#### 2.6 走一遍，2018
-
-题：给 Professor Smith 写信，取消访问，说明情况，另约时间。
-
-第 1 步，圈出 `apologize and explain` 和 `suggest a future meeting`。
-
-第 2 步，`apologize` 对到块 D。
-
-第 3 步，D1 到 D6 顺次抄，91 词，正好收手。
-
-第 4 步，套骨架（含开头句）。第 5 步，查：道歉在 D1、D2，另约在 D3，落款是 `Yours`，98 词在区间里。
-
-写完的样子在 4.2，可以翻过去对。
-
-#### 2.7 双块的题怎么接
-
-2016 要写「感谢 + 给建议」，就是 C 全加 B 前四句。
-
-两段中间空一行，什么过渡词都不加。
-
-为什么能不加——上一段已经把「谢谢你」说完了，下一段直接开始给方法，读者不觉得断。硬塞 `Besides` 反而像凑字数。
-
-#### 2.8 拼装表（2010-2026）
-
-「实算」= 块词数 + 骨架 29，全部按真词数相加，落在 95-112 才算合格。
-
-骨架 29 词已经含了开头句（7 词）。**开头句可以不加**，那样总数减 7，落到 88-105。低于 92 就加上。
-
-**块内句子按顺序取，凑到 95-110 词就停。** 不用记哪句必用、哪句可省——从第一句往下数，够数了收手。这是唯一需要临场判断的地方。
-
-| 年份 | 任务 | 用哪几块 | 实算 |
-| :--- | :--- | :--- | :--- |
-| 2010 | 感谢接待 + 邀请来访 | C1 + A 前 4 句 | 102 |
-| 2011 | 祝贺升学 + 给建议 | I1 + B 前 5 句 | 95 |
-| 2012 | 投诉 + 要求解决 | E 全 | 103 |
-| 2013 | 义卖细节 + 号召参与 | A 前 4 句 + I5 | 99 |
-| 2014 | 生活习惯 + 求建议 | 见后面的三句结构 | — |
-| 2015 | 夏令营介绍 + 招志愿者 | A 前 4 句 + I5 | 99 |
-| 2016 | 感谢祝贺 + 翻译建议 | C 全 + B 前 3 句 | 104 |
-| 2017 | 接受邀请 + 讲座要点 | 见后面的三句结构 | — |
-| 2018 | 道歉说明 + 另约 | D 全 | 98 |
-| 2019 | 建议辩题 + 说明安排 | B 全，B1 换填充 ＋ 自补一句安排 | 100 |
-| 2020 | 介绍景点 + 游览建议 | A 全，首句换 A1' | 107 |
-| 2021 | 邀请参会 + 细节 | A 全 | 107 |
-| 2022 | 介绍美食节 + 邀请 | A 全 | 107 |
-| 2023 | 二选一建议 + 理由 | I7 + B 前 5 句 | 104 |
-| 2024 | 提出计划 + 问意见 | B 全 + I2 | 108 |
-| 2025 | 介绍短剧 + 邀请参演 | A 全 | 107 |
-| 2026 | 谈视频感受 + 想了解更多 | I4 + I6 + 自补 | — |
-
-#### 2.9 两篇成篇示范
-
-2016（C 全 + B 前 3 句，104 词）：
-
-```text
-Dear Jack,
-
-I hope this email finds you well.
-
-Thank you for your congratulations — they came at the right time. The
-contest was hard, and your note kept me going. I still owe you one, and
-I hope to pay it back soon.
-
-I would start with one paragraph a day. It costs little and pays off
-fast. Give it a month before you judge it. Most people quit too early.
-
-If anything here does not suit you, tell me. A line back by Friday is enough.
-
-Yours sincerely,
-Li Ming
-```
-
-2018（D 全，98 词）：
-
-```text
-Dear Professor Smith,
-
-I hope this email finds you well.
-
-I am sorry to say I must call off my visit next week. My mother had a
-fall and needs me at home. Could we meet in early December instead? I
-will send the material ahead. I would rather move it than drop it.
-Thank you for your patience, and I am sorry for the short notice. I will
-make the next visit longer to make up for it.
-
-If anything here does not suit you, tell me. A line back by Friday is enough.
-
-Yours sincerely,
-Li Ming
-```
-
-> 两篇都没加过渡词。第二段开头直接 `I would start with ...`，读者不会觉得断——因为上一段已经把「谢谢你」说完了。
-
-#### 2.10 模板救不了的三类题
-
-2014（说生活习惯）、2017（讲讲座要点）、2026（谈视频感受）——内容高度个人化，任何模板都只能给框架，剩下 50 词必须自己写。
-
-写法固定成三句，每句一个具体细节：
-
-```text
-第一句：一件具体的事（时间／地点／人）
-第二句：一个可验证的细节（数字／次数／时长）
-第三句：所以这对你意味着什么
-```
-
-2014 的示范：
-
-```text
-I keep early hours and cook most nights, so the kitchen is busy until eight.
-I am out at weekends, which leaves the flat quiet for you.
-Music after eleven is the one thing I cannot sleep through.
-```
-
-> 三句没有生词，但每句都带一个具体信息。这就是内容分的来源——不靠形容词，靠细节。
-
-2017 的示范（三点用「并列 + 各带一个具体」）：
-
-```text
-I would cover three points: how festivals survive in cities, why food
-travels better than language, and what foreign students usually misread.
-Each point comes with one example from my own city, so the talk stays
-concrete rather than abstract.
-```
-
-> 这两句超过了 16 词——因为三项并列压不短。它们属于「现场组织句」，不计入必背，  
-> 但结构要记住：**冒号后三个 how／why／what 头，第二句补一句「每个都带例子」**。
-
-### 三、大作文
-
-#### 3.1 骨架（14 句，约 155 词）
-
-段 1 四句、段 2 七句、段 3 三句。**先写段 2，再按剩下的字数分配头尾**——三原因吃掉大半，头尾必须抠着写。
-
-```text
-段 1｜主题 + 数据 + 差距（52 词）
-S1   The chart tracks [主题] from [年] to [年].
-S2   [A] moved from [x] to [y], and [B] from [x] to [y].
-S3   The share of [B] rose from [x]% to [y]% — [n] points in [年数],
-     which is no accident.
-S4（可选）Neither line shows a dip in between.
-
-段 2｜三个原因（57 词）
-S5   Three forces explain it.
-S6   The first is national.
-S7   [国家层面的动作], and [具体建设].
-S8   The second is commercial.
-S9   [市场主体做了什么], so [成本或时间的前后对比].
-S10  The third is personal.
-S11  [人的变化], so [消费变化].
-
-段 3｜趋势 + 动作 + 回扣（42 词）
-S12  The trend will not slow down by itself.
-S13  For [主体], the useful move is to [具体动作].
-S14  That is how a curve becomes a life.
-```
-
-**逐句译**（背的时候对着这列走，别只看英文）
-
-```text
-S1   图表记录了……从……到……的变化。
-S2   ……从……走到……，而……从……走到……。
-S3   ……的占比从……% 升到……%——[n] 个点，这不会是巧合。
-S4   两条线中间都没有回落。
-S5   三股力量可以解释。
-S6   第一股是国家层面的。
-S7   ……进了政策，……在各省建起来。
-S8   第二股是市场层面的。
-S9   平台自己建网络，于是运费降到几块钱。
-S10  第三股是个人的。
-S11  城乡差距缩小，于是走的人少了，留下的人网购得比父母多得多。
-S12  这个趋势不会自己慢下来。
-S13  对……来说，有用的做法是……。
-S14  曲线才能变成日子。
-```
-
-S2 的 `and [B] from [x] to [y]` 省了动词——前面有 moved，这是评分标准认的省略结构，不是漏写。
-
-S3 的 `[n] points` 是百分点，不是倍数。占比从 25 到 36 就是 `eleven points`，别写成 `too wide to be chance`——那不是倍数，撑不起「宽」。
-
-#### 3.2 三个原因怎么排
-
-顺序不能乱，乱了就是三张并列卡片，不是一条链。
-
-| 序 | 层 | 回答什么 | 例子 |
-| :--- | :--- | :--- | :--- |
-| 一 | 国家 | 为什么整体都在涨 | 政策、平台、行业规范 |
-| 二 | 市场 | 为什么某一部分涨得更快 | 平台、企业、成本、技术 |
-| 三 | 个人 | 为什么需求变了 | 人往哪走、买什么、怎么买 |
-
-**每个原因两句，分工固定：**
-
-- 第一句只有四五个词，下判断——`The first is national.`
-- 第二句十到十五词，给证据——**必须带一个数字或一个前后对比。**
-
-第二句没有对比，这个原因就是空的。`Money went into roads` 是复述政策，`so a week became two days` 才是解释。
-
-#### 3.3 段 1 三变体（只换 S1-S3）
-
-| 图型 | S1 | S2 | S3 |
-| :--- | :--- | :--- | :--- |
-| 柱状／折线（有年份） | `The chart tracks [主题] from [年] to [年].` | `[A] moved from [x] to [y], and [B] from [x] to [y].` | `The share of [B] rose from [x]% to [y]% — [n] points, which is no accident.` |
-| 饼图／静态柱 | `The chart breaks [主题] into [n] groups.` | `[A] leads at [x]%, with [B] at [y]%.` | `The top two together take over half, which is no accident.` |
-| 表格 | 同饼图 | 按行说：`The youngest group spends most, at [x] hours.` | 最反常识那一格 |
-
-> 静态图**绝不能写「逐年上升」**。没有时间轴就没有趋势，这是最常见的一处读图出错。
-
-#### 3.4 走一遍（2018-2020 快递）
-
-```text
-The chart tracks the express delivery industry from 2018 to 2020. The country
-moved from 51 to 83 billion parcels, and the county market from 12 to 30. The
-county share rose from 25% to 36% — eleven points in two years, which is no
-accident.
-
-Three forces explain it. The first is national. E-commerce entered policy, and
-logistics parks were built in every province. The second is practical. Money
-went into roads and sorting centres, so a week became two days. The third is
-personal. The gap narrowed, so fewer young people left, and those who stayed
-buy online far more.
-
-The trend will not slow down by itself. For those who have come home, the useful
-move is to bring the habit with them and order for the neighbours who never
-will. That is how a curve becomes a life.
-```
-
-三个数都对得上：12/51≈23.5%，30/83≈36.1%，所以占比那句不是编的，是算出来的。**能算的关系要点破，这是内容分。**
-
-#### 3.5 换了题怎么改
-
-S9 的 `Platforms built their own networks` 只适合市场主导的题。换题时改这一句就行：
-
-| 题的类型 | S9 换成 |
-| :--- | :--- |
-| 平台／企业主导 | `Platforms built their own networks, so shipping fell to a few yuan.` |
-| 技术推动 | `Cheaper devices cut the cost, so a phone became a classroom.` |
-| 政策推动 | `Subsidies lowered the price, so a luxury became a habit.` |
-| 观念变化 | `Advertising changed the norm, so what was odd became ordinary.` |
-
-句式不变：**[力量] + 动词 + 结果，so [前后对比]。**
-
-#### 3.6 万一考图画或材料
-
-只换 S1，S2 起全部不动：
-
-- 图画：`The picture shows [场景]: [一句描述].`
-- 材料：`The passage describes [现象] in a few lines.`
-
-第二三段讨论的本来就是「现象、原因、态度」，跟出题形式无关。
-
-#### 3.7 对照评分标准
-
-大作文 15 分，第五档 13-15 的原文要求：内容完整、语法词汇丰富、流畅几乎无错、多种衔接、语域恰当。逐条对：
-
-| 标准 | 这套骨架怎么满足 | 落在哪句 |
-| :--- | :--- | :--- |
-| 内容完整 | 描述 / 因果 / 结论三段齐，三原因各两句 | 全篇 |
-| 阐述充分 | 每个原因第二句必须带数字或对比 | S7 S9 S11 |
-| 语法结构 | 定语从句、省略、因果、表语从句各一处 | S2 S3 S9 S14 |
-| 词汇 | 大纲内且有变化：track / move / share / cut / narrow | 全篇 |
-| 衔接 | `Three forces` 加 `The first/second/third`，枚举式，不堆砌 | S5-S10 |
-| 语域 | 中性书面，无口语缩写 | 全篇 |
-| 字数 | 155，落在 150-180 中间 | 全篇 |
-
-**四条语法结构是骨架自带的**，不用另外加。加多了会挤掉原因第二句的字数，得不偿失。
-
-**四种写法会掉档，代价写清楚：**
-
-| 写法 | 后果 |
-| :--- | :--- |
-| 原因第二句只给判断，不给证据 | 11 分，扣在「阐述不充分」 |
-| 主题词前后不统一（cities / counties 混着用） | 8-9 分，读者读不懂 |
-| 占比差写成倍数（`too wide to be chance`） | 8 分，判读图错误 |
-| 三原因写成并列卡片，没有递进 | 11 分，扣在「层次不清」 |
-
-**骨架给不了的一件事：** 每个原因第二句里那个数字或对比。位置留好了，填什么全看平时。这一项直接决定 12 还是 14。
-
-### 四、格式与体例
-
-**通知**（不写称呼，标题居中，落款是单位）：
-
-```text
-Notice
-
-[活动名称]
-
-[活动] is scheduled for [日期] at [地点]. It opens with [环节一], and
-then moves on to [环节二]. Those interested are welcome to sign up at
-[地点] before [时间].
-
-The Students' Union
-```
-
-**会议纪要**（大纲新形式，本质是「记录 + 结论」）：
-
-```text
-Minutes of the [会议名称]
-
-Time: [时间]    Place: [地点]    Present: [参会人]
-
-The meeting opened with [议题]. After discussion it was agreed that
-[结论], and [负责人] will [后续动作].
-
-[记录人]
-```
-
-### 五、怎么背
-
-#### 5.1 背的顺序
-
-别从 A 背到 E。按覆盖年份排：
-
-| 顺序 | 背什么 | 一次覆盖 |
-| :- | :------- | :---------------------------- |
-| 1 | 骨架 29 词 | 每封信用 |
-| 2 | 块 A 71 词 | 2013 2015 2020 2021 2022 2025 |
-| 3 | 块 B 71 词 | 2011 2019 2023 2024 |
-| 4 | 块 D 69 词 | 2018 |
-| 5 | 块 C 35 词 | 2010 2016 |
-| 6 | 块 E 74 词 | 2012 |
-
-前四样背完，17 年里能写 12 年。C 和 E 是补漏的，放最后。
-
-每天的排期在第七章。
-
-#### 5.2 七天计划
-
-按第零章那个顺序走，不跳。
-
-| 天 | 任务 | 用时 |
-| :---- | :----------------------- | :--- |
-| Day 1 | 骨架 + 块 A，背完默写 | 40 分 |
-| Day 2 | 块 B | 30 分 |
-| Day 3 | 块 D + 块 C | 40 分 |
-| Day 4 | 大作文 S1-S14 默写 | 40 分 |
-| Day 5 | 块 E + 七个接口句 | 30 分 |
-| Day 6 | 2016／2018／2021 各写一篇小作文 | 40 分 |
-| Day 7 | 2025／2019 各写一篇大作文，全部默写一遍 | 40 分 |
-
-Day 6 和 Day 7 是唯一要动笔的两天，前面五天只做一件事：默写。
-
-默写的判定只有一条：**拼写和标点一个不错**。内容对不对是下一步的事。
-
-#### 5.3 怎么算背过
-
-不是读顺了，是**合上文档默写，拼写和标点一个不错**。
-
-错一个字母，整段重来。
-
-理由很实在：你上次把 `Yours sincerely` 写成 `Your sincerely`，扣的不是知识点，是印象分。
-
-### 六、边界
-
-#### 6.1 为什么推翻重来
-
-旧版 39 句、石雷鹏 20 篇，你两个都不满意，原因不是句子不好，是**记忆单元切错了**。
-
-功能句是零件，考场上要现装。你手写那两篇里的错——`insist in`、`reading ... and recite`、`Your sincerely`——全是装配期的错，不是不懂。
-
-所以这版改成背**整块**：一块 5-6 句，讲完一个信息点，语义完整。考场上只做两件事：选块、换名词。
-
-先把账说清楚，免得又是幻觉：
-
-> 小作文要 100 词，题干永远两个信息点，每块至少 65 词才撑得起一篇。  
-> 覆盖 17 年真题的下限是 **340 词左右**（不含接口句），这个减不掉。  
-> 能减的是**考场的思考量**：从「用哪个块、怎么缝」变成「选一段、换个名词」。
->
-> 全书实际背诵量：小作文 424 词（五块 + 骨架 + 7 个接口句），大作文 151 词，合计 575 词。
-
-下面每个数字都是数出来的，不是估的。
-
-#### 6.2 天花板在哪
-
-- 小作文稳 8 分，冲 9 分靠信息点写得比块更具体。
-- 大作文稳 11-12 分，冲 13 分靠第二段原因够具体——**这一项模板给不了**，只能靠三个原因里的第二个填得实。
-- 上限不是语言，是内容。句子全对但空，最多第四档。
-
-一句话：**语法分靠这 575 词拿稳，内容分靠三个原因现场填。前者能背，后者只能拿真题练。**
-
-#### 6.3 砍掉了什么
-
-| 砍掉的 | 原因 |
-| :------------------------------------------ | :--------------------------------- |
-| 11 组块库 | 块与块之间要缝合，缝合就是出错的地方 |
-| `This is a short email with one purpose` 外壳 | 一句装两件事，语义不自洽；给教授也不合语域 |
-| 三条结构位（定语从句／非谓语／条件句） | 骨架已自带，再堆会挤掉信息点 |
-| 五大话题词块 | 考前突击性价比低，容易背串 |
-| 石雷鹏式 `it is advisable for you to` | 功能句路线，拼装压力大 |
-| 20 词以上的长句 | 默写错误率陡增，你已在 `Yours sincerely` 上验证过 |
-
-保留的只有一条：**整块背，块间只选不拼。**
-
-### 评分标准（大纲口径）
-
-#### 一、评分是怎么进行的
-
-1. **先定档，再在档内给分**——不是逐句扣分。所以"某句写得漂亮"救不了整篇，反过来一句废话也未必致命，关键在整体落在哪一档。
-2. **A 节（小作文，10 分）**评分重点：信息点覆盖、内容组织、语言准确、**格式与语域**。
-3. **B 节（大作文，15 分）**评分重点：内容完整、组织连贯、**语法结构与词汇多样**、语言准确。
-4. **可以用题干里的词，但不能照抄题干句子**——大纲原文：「允许在作文中使用提示语中出现过的个别关键词或词组，但使用提示语中出现的句子将被扣分。」
-5. **长度不符「酌情扣分」**；拼写标点按对交际的影响程度考虑；英美拼写均可；**书写差到影响阅读，降一个档次**。
-
-#### 二、小作文（A 节，10 分，一档 2 分）
-
-| 档 | 分数 | 判据（摘要） |
-| :--- | :--- | :--- |
-| 第五档 | 9-10 | 全部要点；**丰富的语法结构和词汇**；自然流畅、几乎无错；**多种衔接**；格式语域贴切；完全达到预期效果 |
-| 第四档 | 7-8 | 全部要点，允许漏 1-2 个次重点；较丰富；基本准确，只有尝试复杂结构或高级词时出错；衔接恰当、层次清晰 |
-| 第三档 | 5-6 | 漏一些但含多数要点；结构词汇够用；有错但不影响理解；简单衔接；格式基本合理 |
-| 第二档 | 3-4 | 漏要点或写无关内容；结构单调、词汇有限；错误多影响理解；衔接不当 |
-| 第一档 | 1-2 | 明显遗漏主要内容；大量错误妨碍理解；无格式与语域概念 |
-
-#### 三、大作文（B 节，15 分，一档 3 分）
-
-| 档 | 分数 | 判据（摘要） |
-| :--- | :--- | :--- |
-| 第五档 | 13-15 | 内容完整、要点阐述充分；语法词汇丰富；流畅、几乎无错；多种衔接、层次清晰；语域恰当 |
-| 第四档 | 10-12 | 要点齐全，少数要点阐述不充分；较丰富；基本准确；衔接得当 |
-| 第三档 | 7-9 | 多数要点；结构词汇够用；有错不影响理解；简单衔接 |
-| 第二档 | 4-6 | 漏要点或含无关内容；结构单调；错误较多 |
-| 第一档 | 1-3 | 明显遗漏；妨碍理解 |
-
-#### 四、字数与卷面
-
-- 小作文 **100 词左右**、大作文 **150 词左右**，长度不符会酌情扣分。经验值：小作文低于 90、大作文低于 130 开始明显吃亏（各机构按每少 10 词扣 1 分上下的比例估，属经验，非大纲原文）。
-- 大作文**不写标题**，不写地址；小作文署名固定 `Li Ming`。
-- 大作文必须分段（三段最稳），段间空一行；小作文不分段也可以，但分段更清楚。
-- 别涂改、别用花体——书写影响阅读会降一档，这是十年来唯一一条"硬扣"。
-
-### 考前一页速查
-
-进场前最后看一眼这张。
-
-```text
-小作文
-  圈两个动词 → 对块 → 块内按序抄，90-115 词 → 套骨架
-  invite A ｜ suggest B ｜ thank C ｜ apologize D ｜ complain E
-  Dear X, / [块] / If anything here does not suit you, tell me.
-  A line back by Friday is enough. / Yours sincerely, Li Ming
-  双块题：两段之间空一行，不加过渡词
-
-大作文
-  S1 主题 → S2 数据 → S3 占比差 → S4 可有可无
-  S5 三股力量 → S6-7 国家 / S8-9 市场 / S10-11 个人
-  S12 趋势不掉头 → S13 主体动作 → S14 曲线变生活
-  每个原因两句：第一句下判断，第二句带数字或对比
-  静态图不写「逐年上升」，占比差不能写成倍数
-
-三处必查
-  落款是 Yours，不是 Your
-  题干两个点都写了没
-  拼写（apologize / congratulations / sincerely）
-```
+好神秘啊，英语。唉明天模考一下 2026 卷看看。
 
 ## 单词
 
