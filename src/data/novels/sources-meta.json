@@ -1,37 +1,37 @@
 [
   {
-    "name": "微风小说网",
+    "name": "九霄中文网 v2",
     "platform": "起点 / 综合",
-    "note": "繁体，无加密，目录一页全给"
+    "note": "REST API，3800+ 书库，免验证直出"
   },
   {
-    "name": "番茄小说",
-    "platform": "番茄",
-    "note": "镜像，全本首选"
+    "name": "去读书",
+    "platform": "番茄 / 综合",
+    "note": "免登录无章节数限制，覆盖番茄与起点热门全本"
+  },
+  {
+    "name": "得奇小说网",
+    "platform": "番茄 / 综合",
+    "note": "静态直出，番茄与起点热门全本均有收录"
   },
   {
     "name": "入殓师灵异录",
     "platform": "起点",
-    "note": "更新快"
+    "note": "已迁至 rulianshi.cc，更新快、已规范正文段落与去广告清理"
   },
   {
-    "name": "天空书屋",
+    "name": "速读谷",
     "platform": "起点",
-    "note": "收录全，限流"
+    "note": "无 Cloudflare 直连，起点完本/连载齐全，分页自动拼接"
   },
   {
     "name": "幻梦轻小说",
     "platform": "轻小说",
-    "note": "日轻首选"
-  },
-  {
-    "name": "番茄小说·备",
-    "platform": "番茄",
-    "note": "独立站灾备，209 章"
+    "note": "日轻首选（需配合本地 Reader Cookie / WebView）"
   },
   {
     "name": "完本小说网",
     "platform": "起点 / 综合",
-    "note": "AES 正文解密，全书 1549 章"
+    "note": "AES 正文解密，长篇完本储备"
   }
 ]
