@@ -1,6 +1,6 @@
 ---
 title: 数学近年真题（21-26）1 刷
-published: 2026-10-01
+published: 2026-10-18
 image: /covers/npee-wqmath.webp
 description: 考研冲刺前的总结 —— 错题本（数学） · 数学近年真题（21-26）1 刷
 category: 考研
@@ -13,9 +13,6 @@ subject: "数学错题本"
 unlisted: true
 draft: false
 ---
-- 完成时间：20261018-20261023
-- 平均分：
-- 平均作答时间：
 
 ## 2021 真题
 
@@ -71,13 +68,29 @@ draft: false
 
 这道题在二次做的时候依旧没有反应过来。
 
+> 20261213 按：滚木。这个确实是真的懒得喷了，真题，模拟卷都错了很多次，就是不重视。
+
 ![18](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCDdq1OgMOolAeHIGUR63UDfEFMJbwwACShNrG1-fqVanznH2gYtT0QEAAwIAA3gAAz0E)
 
 本题凹凸区间的凹凸二阶导都算出来了，但是最后忽略了 $(x+1)^3$ 也可以讨论正负性，所以 -2。
 
+> 20261213 按：这个的话，很神秘啊，我记得 2 刷真题的时候，我记得当时直到我 1 刷的时候错在了这里，然后呢？然后就依旧找不到到底应该哪分析，找了一会儿才发现。
+>
+> 所以有点猎奇了。
+
 ![20](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCDhq1OhXbByOvtxF_1IubFUds4xw6QACSxNrG1-fqVbDZpv0--cN-QEAAwIAA3gAAz0E)
 
 题目里明确说了 $x>0$，而我写了 $2$ 个解，所以 -1。
+
+> 20261213 按：这个就懒得喷了，我记得我当时算出来两个答案，还特地去扫了一眼 x 有没有给范围，得出的结论竟然是没有。
+>
+> 审题的时候，铅笔做题真的是必要的。
+
+## 2021 真题最后
+
+> 20261213 按：其实做这份卷子的时候，也没觉得这份卷子有传闻中那般简单。没什么思维量，这是真的，计算量其实对比再后面的题，属于偏中档的吧。
+>
+> 我记得当时写这个真题的时候，检查还检查出来一道乱七八糟的大题计算错了。
 
 ## 2022 真题
 
@@ -94,9 +107,21 @@ draft: false
 
 $\frac{(x-y)^2}{(y-x)^2}=1\ne-1$，从而 -4。
 
+> 20261213 按：思考，滚木，我为什么这个会错啊！！！！
+
 ![21](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCX1q2K5xWuSwliiy1P8fXg-17VjlBAACGhVrG89ByVZKY99L78s1xQEAAwIAA3kAAz0E)
 
 充分性不会证明，先过。
+
+> 20261213 按：必要性就是把 b 变成 x，那么充分性呢？这道题的充分性是证明后推前。已知后面那个神秘不等式，然后证明 f''>=0。
+>
+> 现在看来，我现在的第一反应是什么，是泰勒展开，对 (a+b)/2 处泰勒展开。
+>
+> $$f(x) = f\left(\frac{a+b}{2}\right) + f'\left(\frac{a+b}{2}\right)\left(x - \frac{a+b}{2}\right) + \frac{1}{2}f''(\xi)\left(x - \frac{a+b}{2}\right)^2$$
+>
+> 然后两边一积分，可以得到 $f''(\eta) \ge 0 \quad (\eta \in [a, b])$
+>
+> 再然后就是 b 趋近于 a 就能证出来了。这个思路也是我考场上绝对能想到的思路，而不是说什么设 b-a=2h 啥的乱七八糟。
 
 ## 2023 真题
 
@@ -242,6 +267,12 @@ $$
 
 第 16 题可以注意一下方法，这道题我的方法是硬算出 $a$ 和 $b$，分类讨论最后都做出来是 8。
 
+> 20261213 按：这个的话，我觉得 2023 真题没什么好说的。
+>
+> 主要就是那个结论，右乘某个矩阵只能列变换，左乘某个矩阵只能行变换，千万小心。
+>
+> 这个很神秘啊，甚至 2 刷的时候都错了。
+
 ## 2024 真题
 
 - 完成时间：20261101
@@ -270,6 +301,20 @@ $$
 
 总结一下，从奇偶数列和严格单调分析
 
+> 20261213：ABC 现在感觉都能秒了。
+>
+> 再分析一下，C 可以出的来是偶函数，所以奇数项 1，偶数项 -1。
+>
+> 总之，先看是否严格单调，A 和 C 不单调，所以直接排除。但是，B 的话，虽然单调，但是，定义域在 0 点断了，所以不是全局严格单调。
+>
+> 总结一下：
+>
+> 全局连续单调，且值域两头无界。
+>
+> B 选项。
+>
+> $f(x) = \mathrm{e}^x$（或者 $f(x) = \arctan x$），取 $a_n = -n$
+
 ![7](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACChNq5vvFzm0zJWMbkHh6x12ZI5ht-wACeBVrGzJyOVe332VUxyUnvgEAAwIAA3kAAz0E)
 
 本题做对了，不过是猜的，1 很容易判断出来是错的，2 和 3 猜了必然有一个是对的，一个是错的，所以就选了 B。
@@ -282,6 +327,16 @@ $$
 
 所以只需要考虑 1/(x(lnx)^2) 即可。
 
+> 20261213 按：这个，我想想。首先 1 可以出得来，很显然是错的。比如说什么呢？
+>
+> 从 P 积分的角度出发，令 f(x)=1/(1+x)，就迎刃而解了（因为得避免 0 这个点）。而且题目也说了，0 闭区间连续。
+>
+> 2 的话就直接是因为大的收敛，比他小的那肯定收敛。
+>
+> 3 的话，简单来分析就是小的收敛，大的一定收敛吗？其实并不是这么分析的。积分收敛不一定有极限，或者可以记住这个反例：$f(x) = \frac{1}{(x+2)\ln^2(x+2)}$
+>
+> 其实也就是和我上面分析的那样，x 不只是 x 的多项式。
+
 ![10](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACChRq5vvnbs9jletUvhMNUxx3ekre6gAChBVrGzJyOVe5RZEWTB9zewEAAwIAA3kAAz0E)
 
 本题做对了，不过是猜的。必要性判假很容易，取 A 和 B 都是 E 就好了。
@@ -292,15 +347,43 @@ $$
 
 我其实想过这个证明就是了。
 
+> 20261213 按：这个是 880 里面一道题的变形（或者说证明的简单化）。
+>
+> A 有 n 个不同的特征值，可以推过去 B 也有相同的 n 个相同的特征向量（特征向量相同），合同都不能推得出来。n 个线性无关的特征向量也推不出来 n 重根。反之可以。
+>
+> ![思考，这个吗？](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC9ZrHi_lhiR9YsPTewlEFXr-3DL9kQACBxdrG7988VSEbOydHHm-0AEAAwIAA3cAAz0E)
+>
+> 另一个就是 A～B，可以出得来 AB～BA 吗？
+>
+> ![A~B 的分析](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC9drHjCeqr8Nwu52YIIV0KTQN_sozAACCRdrG7988VRKCxamxKi9UwEAAwIAA3cAAz0E)
+
 ![19](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACChZq5vztpvdfwPxY3sPh9wg1KZrqIQAClRVrGzJyOVc7UMWJYQ2BDAEAAwIAA3cAAz0E)
 
 -3，漏了一个 pi。
+
+> 20261213 按：这个就很神秘了，我为什么会漏一个 pi？没检查吗？感觉是没检查啊。
+>
+> 现在会漏东西直接一巴掌扇过去呗掀翻几百千米。
 
 ![21](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACChVq5vyVh_29Dln4dUKSH2lbe76lOQACkhVrGzJyOVeYyJJF9ExyAgEAAwIAA3kAAz0E)
 
 我用的是一个很有技巧性的证明，也就是对 0 和 1 处泰勒展开，然后前者除以 x，后者除以 1-x，然后两式相减，就可以得到答案的式子。
 
 答案的证明方法是拆绝对值设函数，我觉得那种方法才应该是第一反应应该出来的。
+
+> 20261213 按：但是，真的可以第一反应想到拆开来设函数吗？我觉得真不如我那个 0 和 1 分别展开然后前者除以 x，后者除以 1-x，两式相减的证明吧。
+
+### 2024 真题最后
+
+分析了一下，我发现其实这份卷子也是很神秘，我记得这份卷子就是开局一直跳，然后后面才慢慢缓过来。
+
+真要说的话，2024 真题确实是这几年最难的一份，2025 真题可以说是最新的一份。
+
+思考，复盘完了。
+
+从技术的角度讲，其实这份卷子挺难的（尤其是选择题那几题）
+
+但是，一定是善用排除法。
 
 ## 2025 真题
 
@@ -345,6 +428,22 @@ $$
 1. 负数和负数比较的平方要变号
 2. 可以利用韦达定理，注意韦达定理 x1+x2 是 -b/a。
 
+> 20261213 按：感觉当时错这道题特别何意味啊。脑子一下没拐弯拐过来。
+>
+> 以及 x1+x2=-b/a；x1x2=c/a，这个得注意。
+>
+> 本质是 e^-x（一串东西）积分出来，都是收敛的（这个一串东西是三角函数）
+>
+> 本质上就是要注意求啥。
+>
+> 下面统一整理一下？
+>
+> ![1](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC9lrHj8s-LauVdjmk1G3sDonZTMbKQACNxdrG7988VQKwSAWOQYK3AEAAwIAA3cAAz0E)
+>
+> ![2](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC9prHj9JV1wwuaDjDkdvMeAAAdvn73UAAjgXaxu_fPFUBige4C7ZGGkBAAMCAAN3AAM9BA)
+>
+> ![3-4](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC9trHj9egwRSZA-aG-NELR6BP3TXjQACORdrG7988VTxB4rLd7P2bgEAAwIAA3cAAz0E)
+
 ![7](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCjJq7tQdNirB9RJJjiCuEly69ECEogACDBZrGwnUeFdp6inFyLd5HQEAAwIAA3gAAz0E)
 
 在考场上这道题绝对做的是错的（这道题有在武忠祥强化讲义里）
@@ -365,6 +464,8 @@ $$
 
 但是事实上，这道题可以使用偏积分做，也算是给我开拓了一条思路，本题用偏积分做迎刃而解，用传统方法做非常麻烦。
 
+> 20261213：但是，什么时候可以用这个神秘结论呢？前提是偏导求出来一样。前面那个对 y 求导出来是 2，后面那个对 x 求导出来也是 2，才可以用这个结论。
+
 ![20](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCjVq7topvYjXqa5Qi1IAAWN-VkH2y7gAAhcWaxsJ1HhXlEAAAaJpvc_QAQADAgADeAADPQQ)
 
 这道题给自己 -4，原因上面说过了，从来没想到计算量真的那么大，从 0 到 pi/4 算 sinx 4 次方的积分，不过硬着头皮算下去了，三部分积分算对了两部分，算错了一部分。
@@ -376,6 +477,8 @@ $$
 ![21](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCjZq7tp_2YEuv3-niWPjHXOpVDhoVgACGBZrGwnUeFf5phJ82WFQsAEAAwIAA3gAAz0E)
 
 证明题，这类题我确实不会做，但是昨天在写 880 2 刷扫尾的时候（综合选择第 26），偶然发现了凹函数的一个定理，也就是对于 `x1<x2<x3`，x1 和 x2 点对应的斜率是 k1，x2 和 x3 对应的是 k2，x1 和 x3 对应的是 k3，通过绘图可知：`k1<k3<k2`。
+
+> 20261213 按：不过和这道题无关。
 
 尝试用这个做一下，本题必要性可以用拉格朗日中值定理证明，还是很简单的。
 
@@ -449,6 +552,8 @@ $\frac{f(x_2)-f(x_1)}{x_2-x_1} = \frac{f(x_3)-f(x_2)}{x_3-x_2}$
 
 这个方法有点没看懂，先过一下，大概原理就是利用 `k1<k3<k2` 的传递性，在 u x1 c x2 v 分别取斜率，然后利用拉格朗日中值定理做。
 
+> 20261213 按：做这类题的时候可以注意一下，就是证充分性的时候，不只是有单独的 x1，x2，x3，还可以有更多的。
+
 ## 2026 真题
 
 - 完成时间：20261122
@@ -494,6 +599,8 @@ B 和 C 很容易排除，因为他们不符合定义，但是 A 和 D 我是真
 
 所以就选出来了。
 
+> 20261213 按：注意题干，单位矩阵经若干交换得到的矩阵 A。首先需要注意，因为每互换一次两行，行列式变一次号，所以 $\vert{}A\vert{} = (-1)^k$，所以其实就可以直接刨除 ACD 了。
+
 ## 近年真题总结
 
 也算是真正的写完近些年的真题卷子了，给我的感受是：
@@ -503,3 +610,11 @@ B 和 C 很容易排除，因为他们不符合定义，但是 A 和 D 我是真
 而选择则是整份卷子的难点所在。
 
 所以在考试的时候，即便一开始跳题跳了很多也别慌，后面不会太难，而且选择可以回过头来重新分析。
+
+## 最后一轮错题
+
+真正总结下来，本质是选择题以及一定的大题计算低级错误。
+
+选择题分析，分析角度，怎么走，其实很值得深挖。
+
+不过我还是觉得低级错误更重要。

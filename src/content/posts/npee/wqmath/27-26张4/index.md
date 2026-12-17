@@ -5,7 +5,7 @@ image: /covers/npee-wqmath.webp
 description: 考研冲刺前的总结 —— 错题本（数学） · 26 张 4
 category: 考研
 series: NPEE
-seriesOrder: 7.29
+seriesOrder: 7.27
 tags:
   - 总结
 track: "错题本"

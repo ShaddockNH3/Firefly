@@ -5,7 +5,7 @@ image: /covers/npee-wqmath.webp
 description: 考研冲刺前的总结 —— 错题本（数学） · 数学标记题
 category: 考研
 series: NPEE
-seriesOrder: 7.32
+seriesOrder: 7.29
 tags:
   - 总结
 track: "错题本"
@@ -117,6 +117,45 @@ $$(1+u_1)(1+u_2)\cdots(1+u_n) \ge 1 + u_1 + u_2 + \cdots + u_n$$
 >
 > $$x = Qy = [q_1, q_2, q_3]\begin{bmatrix} 0 \\ k_1 \\ k_2 \end{bmatrix} = 0\cdot q_1 + k_1 q_2 + k_2 q_3 = k_1 q_2 + k_2 q_3$$
 
+![12](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQADvGrEx-fdrkb9KOPPsPhr-4efBBREAALmE2sbxNooVgHl5Z6zLODFAQADAgADeAADPQQ)
+
+经典的错误标准的零分，这类题错过很多次了（包括下一份卷子）。
+
+一定要记住，$\frac{b-a}{n}\cdot\left(a+\frac{(b-a)i}{n}\right)$，这道题的 $a$ 是 $1$，$b$ 是 $t$，带进去就可以了。
+
+> 20261213 按：这类题也很神秘，总之也是辨析明白。也是 880 某道一模一样的题。这道题丢最后把。
+
+![7](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBIlqzjh3_T9hUFHXbbzrHMA5pTi7wQACkBZrG7fmcVbpz1PPD28iRQEAAwIAA3gAAz0E)
+
+确实不会做。
+
+回顾张宇基础 30 讲的例 14.1，那个是怎么解的，是令后者大于等于 0，然后解出来方程去和原式对比。
+
+而这道题却迁移不过来，因为算出来后者恒大于等于 0，然后也没法和原积分区间很好的通过图像法比大小。
+
+所以这道题就是利用换元法。
+
+![7 解 1](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBItqzjzqTSkMVY_H5M83E9wfq3V5CQACphZrG7fmcVaJuwR38fHrhgEAAwIAA3gAAz0E)
+
+![7 解 2](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBIxqzj0YP2fgu_JVrUWiIQYmjfor5wACpxZrG7fmcVZTgBN90jjJKAEAAwIAA3gAAz0E)
+
+> 20261213 按：一样，这类题积累个鸡毛？你要说如果是同型出发的，那还能积累，对吧？
+>
+> 丢最后去看了。
+
+![3.1.14](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQADWmrDk2E76_hTBddf5LXZyVC3DTZjAAKrEmsbgF8gVtXMYTLHy2zzAQADAgADeAADPQQ)
+
+本题依旧没什么思路。然而这道题不应该。使用求 $A$ 的面积的公式，也就是 $\frac{1}{2}\int_0^{\pi}r^2\,\mathrm{d}\theta$。没反应过来，其实也可以利用二重积分去算，但是对这类题确实太少见了。
+
+然而在知道这个去化简之后，还是有点不会做。一定要记住，无论对什么区间划分，都是划分为 n 份。所以最后应该是：
+
+$$
+\frac{b-a}{n}\left(a+\frac{(b-a)i}{n}\right)
+$$
+
+遇到不会的时候，一定要把这个式子套上去看。
+
+> 20261214 按：依旧，这道题先丢最后吧。
 
 ## 二重积分二刷
 

@@ -1,6 +1,6 @@
 ---
 title: 27 李 6
-published: 2026-10-01
+published: 2026-10-08
 image: /covers/npee-wqmath.webp
 description: 考研冲刺前的总结 —— 错题本（数学） · 27 李 6
 category: 考研
@@ -13,9 +13,14 @@ subject: "数学错题本"
 unlisted: true
 draft: false
 ---
-- 完成时间：20261008-20261017
-- 平均分：
-- 平均作答时间：
+
+## 前言
+
+> 20261213 按：其实卷子的质量并没有 26 李 6 那么好就是了。
+>
+> 真的怪偏难的应该只有 27 李 6 卷 6，这份卷子直接不看了，看鸡毛。
+>
+> 扫了一遍，做的貌似不是很理想啊，那么分析一下吧！
 
 ## 27 李 6 卷 1
 
@@ -43,6 +48,8 @@ draft: false
 
 这道题的这个形式很明显是类圆的形式，当 $x$ 和 $y$ 其中有一个取 $2$ 的时候，另一个只能取 $0$，从而得到另一块边界最值。
 
+> 20261213 按：边界问题，其实属于比较经典的问题了，放在现在，没什么好说的。
+
 ![22](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBHZqzhulAt1hdHqfgaIStPwXj2nfrgACxRVrG7fmcVbErqdMie2onwEAAwIAA3kAAz0E)
 
 本题 -5。
@@ -58,6 +65,10 @@ draft: false
 自己再做一遍下来，感觉没多难。
 
 主要还是对自己不熟悉的怕了。
+
+> 20261213 按：本质是第 2 问不会做，但其实这道题的第 2 问其实非常规。
+>
+> 我现在觉得这道题应该是 2026 真题的线代改编了。
 
 ## 27 李 6 卷 2
 
@@ -77,9 +88,36 @@ draft: false
 
 这类题也算是我的薄弱点，需要着重注意。
 
+> 20261213 按：神秘微分方程的低级错误啊，这个真的是懒得喷了。
+>
+> 当时我记得我写到这里，心态直接不稳了（也就是看完这份卷子。想着自己怎么能做的那么差，知识点怎么能那么不足。
+>
+> 反正，破后而立，每道题研究明白即可。
+>
+> 这道题的这个错误其实不只是出现在这里，还出现在此后的某份卷子。
+
 ![14](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBHlqziDKfU8V1AwAAfgMX5LyDKUHOMQAAtcVaxu35nFW68tixZqiEAgBAAMCAAN4AAM9BA)
 
 大计算量，最后猜了了一个 $0$ 上去。
+
+> 20261213 按：这道题就纯粹的是计算了，计算量特别大。
+>
+> 传统的经典做法是拆开来求导，也就是先对 $x$ 求导，代入 $x=2$ 后再对 $y$ 求导。
+>
+> 然后我刚刚去问了一下 Gemini，Gemini 的意思是还有更简便的做法，也就是利用混合偏导相等。
+>
+> 因为 $\varphi(t)$ 可微，$f(x, y)$ 的二阶混合偏导数在 $(2, 1)$ 处连续，所以 $f''_{xy}(2, 1) = f''_{yx}(2, 1)$。
+先对 $y$ 求偏导：
+>
+> $$f'_y(x, y) = -\int_{\frac{x}{y}}^{xy} t\varphi(t)\,\mathrm{d}t + x^2(1 - y^2)\varphi(xy)$$
+>
+> 直接把 $y = 1$ 代入：
+>
+> $$f'_y(x, 1) = -\int_{x}^{x} t\varphi(t)\,\mathrm{d}t + x^2(1 - 1)\varphi(x) \equiv 0$$
+>
+> 因为 $f'_y(x, 1)$ 恒等于 $0$，再对 $x$ 求导自然还是 $0$，即 $f''_{xy}(2, 1) = f''_{yx}(2, 1) = 0$。
+>
+> 我觉得不如硬算，思路太巧了。
 
 ![16](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBHpqziDddzC5JDefmcLB5Njpv6tA_wAC2BVrG7fmcVYT_LnWB6_F6wEAAwIAA3kAAz0E)
 
@@ -95,6 +133,8 @@ $$
 
 所以直接求行列式即可，也就是 $a\ne1$。
 
+> 20261213 按：如题。现在分析明白了。这类题其实基础的练习册里有，但是就是轻视了。
+
 ![18](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBH1qziD_Spk5x2HJX9hWRMbDAa0lNAAC2hVrG7fmcVZ3ZneUohRsigEAAwIAA3gAAz0E)
 
 低级错误 -5。
@@ -108,6 +148,8 @@ $$
 漏解 -2
 
 $x$ 和 $y$ 定义域是 $\mathbb{R}$，漏了一半。
+
+> 20261213 按：所以这道题应该就是我没理解明白连续性之类的问题了吧？
 
 ![20](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBH9qziEcHxm8SW2P-YFxVL7YfIFLEAAC3hVrG7fmcVaxm1Oju3jrYAEAAwIAA3kAAz0E)
 
@@ -127,6 +169,12 @@ $x$ 和 $y$ 定义域是 $\mathbb{R}$，漏了一半。
 
 ![20 订](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBIJqzir_ejd8tFq9a-gU0wQdm8C-hgACHBZrG7fmcVYsM2FYCBfHOwEAAwIAA3kAAz0E)
 
+> 20261213 按：也是神了，牛莱公式代入一半，现在再有这个问题浸猪笼去吧。
+>
+> 不过我记得当时在这道题继续向后，还是出现了一堆类似的问题。
+>
+> 现在做这类题就是很固定的步骤，奇偶性，轮换对称，然后换元。
+
 ![21](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBIBqziE2AYeglj8gfiv-JwzMhfS_7QAC3xVrG7fmcVa23FAIYhCLeAEAAwIAA3kAAz0E)
 
 本题 -5。
@@ -138,6 +186,8 @@ $x$ 和 $y$ 定义域是 $\mathbb{R}$，漏了一半。
 证明题没做出来就没做出来了，问题不大，可以积累一下这个思路。
 
 ![21 订](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBIFqzic700meuU-TA5h-d85VuGV6gQACCxZrG7fmcVbJx84T7YIzMwEAAwIAA3kAAz0E)
+
+> 20261213 按：这个确实是真的问题不大，在 1/(n+1) 处展开，纯做积累思路了。
 
 ## 27 李 6 卷 3
 
@@ -157,6 +207,15 @@ $x$ 和 $y$ 定义域是 $\mathbb{R}$，漏了一半。
 2. 微分方程设 $y^*$
 
 总结一下这份卷子，其实就选择题 2 题真的不会，其他 21 分都可以说是低级错误。
+
+> 20261213 按：思考，现在突然一下想起来了，当时，包括我现在，为什么不愿意写卷子，以及懒得检查，有以下几个原因：
+>
+> 1. 害怕自己出问题。
+> 2. 懒得检查
+>
+> 所以其实就是纯犯贱啊，对吧？你说我现在再计算有问题，再低级问题写不出来，就很那啥，是吧？
+>
+> 不过也确实，这份卷子选择题有点过于神秘了，我觉得就是纯出的不好。
 
 ![4](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBIpqzjiVmKGdquLJgRGmho93v3jL2wACkxZrG7fmcVZlSWyfQ5hs6wEAAwIAA3kAAz0E)
 
@@ -195,6 +254,8 @@ $$
 
 可以积累一下。
 
+> 20261213 按：积累个鸡毛。这种题懒得喷了。
+
 ![7](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBIlqzjh3_T9hUFHXbbzrHMA5pTi7wQACkBZrG7fmcVbpz1PPD28iRQEAAwIAA3gAAz0E)
 
 确实不会做。
@@ -209,15 +270,25 @@ $$
 
 ![7 解 2](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBIxqzj0YP2fgu_JVrUWiIQYmjfor5wACpxZrG7fmcVZTgBN90jjJKAEAAwIAA3gAAz0E)
 
+> 20261213 按：一样，这类题积累个鸡毛？你要说如果是同型出发的，那还能积累，对吧？
+>
+> 丢最后去看了。
+
 ![13](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBIhqzjgrBpGWN6wnHfkbXgGbRV0NdwAChBZrG7fmcVaOk6oIAsVwTAEAAwIAA3kAAz0E)
 
 二次函数没有零点，$\Delta<0$，而不是 $\Delta>0$。
 
 本题应该是让 $\Delta\le0$，而我写成 $\Delta\ge0$。
 
+> 20261213 按：这个的话就是很神秘了，太久没做忘了。
+>
+> 然后我记得某年真题也出现过类似的（估计就是 2021 真题）。
+
 ![15](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBIdqzjgLu_FTW3QoAAGwA3nQi0oEaygAAoMWaxu35nFW9s_uGd3wcBgBAAMCAAN4AAM9BA)
 
 本题是牛莱公式代入错误，下限是 $1$，结果我想当然认为是 $0$。
+
+> 20261213 按：自从这道题之后，我就再也没把下限看错过了（因为错了几次了）。
 
 ![18](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBIZqzjfsUZ7M_hSR3yPbiM-hvrsYFgACghZrG7fmcVbZgaXNJN5lqwEAAwIAA3kAAz0E)
 
@@ -225,11 +296,19 @@ $$
 
 这道题我记得某一年的真题我也是，算到最后一步没做完。
 
+> 20261213 按：神了，没做完题目来的。依旧。
+
 ![20](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBIVqzjeRUka53eKElgps6da7ST6xTwACfxZrG7fmcVZiAc_KSFHapAEAAwIAA3kAAz0E)
 
 本题 -4（其实应该扣更多）。
 
 本题属于牛莱公式计算错误，没有考虑 $\frac{3}{2}$ 次方。
+
+> 20261213 按：也是神人了，这个应该也是计算的低级错误，而不是真的不会。
+>
+> 其实从根本角度上讲是什么，纯粹就是不认真以及懒得算，你看我今早写的 26 李 4 订正，计算全部都是一遍过，算的过程中小心谨慎，算一步验一步，生怕自己出问题了。
+>
+> 这道题的第一反应我还是在那里画 x，y，但是更简单的做法其实直接就是先换元，然后再讨论。
 
 ![22](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBIRqzjQVV1H8qAUxIM8VcVZzBg37bQACcBZrG7fmcVYhFMMmRzGnAgEAAwIAA3gAAz0E)
 
@@ -271,6 +350,12 @@ $$
 
 所以，只需要交换一下，就可以得到 $X^{\mathrm{T}}BX$，然后就迎刃而解了。
 
+> 20261213：思考，感觉有点难绷啊。过。
+
+### 27 李 6 卷 3 最后
+
+诶，现在分析下来，这份卷子其实本身也出的很猎奇，有点怪。也用到了一些比较神秘的结论。
+
 ## 27 李 6 卷 4
 
 - 完成时间：20261014
@@ -288,6 +373,12 @@ $$
 本题我一直想着构造函数，确实是构造函数，但是一直想不到怎么用。
 
 本题确实是低级错误，利用经典变形上下同时乘上一个 $e^x$，然后放缩就可以证明出来了。
+
+> 20261213：思考，f(x)/e^x，然后 $\int_0^1 e^x \vert{}F'(x)\vert{}\,\mathrm{d}x \ge \int_0^1 1 \cdot \vert{}F'(x)\vert{}\,\mathrm{d}x = \int_0^1 \vert{}F'(x)\vert{}\,\mathrm{d}x$
+>
+> 我觉得思路不好想啊
+>
+> 然后，我觉得更好的做法是什么？很显然是令 f(x)=x，排除 A，然后 BCD 中选，起一个 $f(x) = x + 100\sin(\pi x)$，（中间起伏大）
 
 ![8](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBt1q0XLBB5mGEhMdAlBty3y_pypj-QACwg9rG6jnkFZD5GIdXe5uvgEAAwIAA3kAAz0E)
 
@@ -317,11 +408,17 @@ $$
 
 对于 4，$A$ 和 $A^{\mathrm{T}}$ 只有相同的特征值，但是对应的特征向量有很大差距，这个属于是背书错误。
 
+> 20261213：定义题。嗯嗯？？？1 和 4 不是一眼错吗，我怎么会选错的？
+
 ![15](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBt5q0XTscRy6oOWcqhePUuIvsYryhAACww9rG6jnkFZqcTH4V0e9wwEAAwIAA3gAAz0E)
 
 本题就是理解错题目意思了，这道题的意思是求 $a$，而不是求 $n$，我理解成求 $n$ 了。所以我猜了一个 $n=1$ 进去，$n=1$ 代入进去也就是 $a$ 的值。这题不应该。
 
 退一步来说，也应该是参变分离然后求导，其实就非常简单了。
+
+> 20261213：参变分离求导。
+>
+> 属于单纯是想着乱七八糟的做法而忽略了简单做法。
 
 ## 27 李 6 卷 5
 
@@ -367,9 +464,19 @@ $$
 
 本题属于是对概念理解不清晰导致的。
 
+> 20261213 按：属于是对概念的理解。首先关于 A，A 肯定是错的，毋庸置疑；对于 B，B 的话是不一定可以对角化。反正这道题应该是 C。
+
 ![14](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACB29q0jiEFqUDLusgEH6OqwUq1FYe-gAC_xtrG-BrkFa-cCw-qFVHQQEAAwIAA3gAAz0E)
 
 确实不会，这道题先跳，回头再来看。
+
+> 20261213 按：突然反应过来，其实这道题是 2026 真题选择题的改编？类似吧反正。
+>
+> $$I = \lim_{n\to\infty} 4 \sum_{j=1}^{2n} \sum_{i=1}^{n} \left[2\frac{i}{n} + 2\frac{j}{2n}\right] \cdot \frac{1}{n} \cdot \frac{1}{2n} = 4 \iint_{D} [2x + 2y]\,\mathrm{d}x\mathrm{d}y$$
+>
+> 这个，我现在是出得来的。然后 $D = [0,1]\times[0,1]$，再然后呢？
+>
+> ![如图所示](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACC9VrHiX_8NcVVJcD4-DhAi2eK5e2MAAC6BZrG7988VS99LTnXdWPUgEAAwIAA3cAAz0E)
 
 ![17](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACB3Bq0jkr4eHEttl_GudDhtE8qBnhLwADHGsb4GuQVrIwLyUWIKmRAQADAgADeAADPQQ)
 
@@ -377,17 +484,43 @@ $$
 
 低级计算错误。本题错误原因在于对 $\frac{1}{\sin(1/x)}$ 求导求错，最后应该算出来是 $+$ 的，但是少乘了一个 $-$，最后导致错了。
 
+> 20261213 按：这个的话，我也是想不明白为什么会做错，应该就是如上面分析的那样了。
+>
+> 这个连环求导，我印象里是错过几次的，就是没捋清楚正负号。
+
 ![19](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACB3Fq0jmI0tf_7zSHlEuqP62q7yAprwACARxrG-BrkFZcssfa031yNgEAAwIAA3kAAz0E)
 
 本题 -10.
 
 低级计算错误 + 积分区间思考错误。
 
+> 20261213 按：哈？这当时是怎么错的？现在想起来了。
+>
+> 什么是侧面积？哈哈。当时肯定是直接按第 1 问做了，然后第 1 问也出了神秘低级错误，包这样的。
+
 ![21](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACB3Jq0jn76Yy62CByMXKyNChnXKGqbgACAhxrG-BrkFZ9MR8qb8K4_AEAAwIAA3gAAz0E)
 
 本题 -8.
 
 低级计算错误（因为漏抄了一个 $2$），以及计算过程中 $y^*$ 设错了。
+
+> 20261213：这道题看着不难啊，应该就是纯急着赶进度做错的。
+>
+> 我当时为什么会错，好猎奇啊，为什么？我想不明白。
+>
+> 只能依旧归咎于，急，越想做好做的越烂。
+>
+> 这道题现在看来应该是改编自 2026 真题，不过不咋像。
+
+### 27 李 6 卷子 5 最后
+
+先扫了一遍，感觉很神秘啊。
+
+这真的是真题风格吗，感觉和真题风格有点区别吧！
+
+所以当时心态不稳也纯粹只是因为不熟练 + 卷子神秘，而不是自己能力不行。
+
+总的来讲其实就一句话：稳中求胜。
 
 ## 27 李 6 卷总结
 
@@ -404,3 +537,15 @@ $$
 最重要的是把握心态，好好吸收，以及下次不允许再犯同类错误了。
 
 同类错误非常严重。
+
+## 最后一轮错题
+
+我记得卷 6 实在太猎奇了，当时做了，但是直接没对答案。
+
+怎么说呢，我觉得第一方面，计算问题依旧存在；第二方面是被 27 李 6 里的猎奇题目影响，从而导致更多的发挥问题。
+
+总的来讲就是一个循环，也是今天看遗憾邂逅视频里说的：碰到难题偏题（当然在真题里不大容易出现），然后心态波动，导致简单计算题出问题了。
+
+就这么简单的一条链路！
+
+所以，无论如何，心态稳住，稳中才能求胜。

@@ -1,11 +1,11 @@
 ---
 title: 25 超越
-published: 2026-10-01
+published: 2026-11-20
 image: /covers/npee-wqmath.webp
 description: 考研冲刺前的总结 —— 错题本（数学） · 25 超越
 category: 考研
 series: NPEE
-seriesOrder: 7.27
+seriesOrder: 7.25
 tags:
   - 总结
 track: "错题本"
@@ -13,6 +13,11 @@ subject: "数学错题本"
 unlisted: true
 draft: false
 ---
+
+## 前言
+
+> 20261214 按：其实超越才应该是重点复盘的东西才对，哈哈。不过难度略大，可以多研究研究反正。
+
 ## 25 超越 1
 
 - 时间：20261120

@@ -58,7 +58,7 @@ draft: false
 
 > 20261212 按：思考，我已经忘记当时这道题是怎么错的了。
 >
-> 总之，m 阶无穷小是什么意思，是不是说，前者除以 1/n 的m 次方，最后出来是非零常数？
+> 总之，m 阶无穷小是什么意思，是不是说，前者除以 1/n 的 m 次方，最后出来是非零常数？
 >
 > 我已经忘了当时是怎么理解错了，有点神秘啊。
 
@@ -90,15 +90,21 @@ draft: false
 
 对于 D 是正确的。
 
+> 20261213：来吧，神秘的分析。对于 C 这个就特别神秘，没说极限存在。
+
 ![233](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCgRq40_l4emzA7ndo03LASbfzOXSXgACuhhrG2iXGVeJi8W6kIqNqgEAAwIAA3cAAz0E)
 
-本题错选为 C。对于 B，xsin1/x，这个例子其实在看到答案的一瞬间就想出来了。
+本题错选为 C。对于 2，xsin1/x，这个例子其实在看到答案的一瞬间就想出来了。
 
 只能说概念题还是得多积累。
+
+> 20261213：对于 2，xsin1/x。直接取常函数 $f(x) \equiv 0$，它满足 $\lim_{x\to x_0} f(x) = 0$，但 $\frac{1}{f(x)}$ 处处无意义，更方便。对于 3，n 和 n+1
 
 ![235](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCgVq41IVoYbeHVY0WN82rvVC6JqyjwACvhhrG2iXGVdVMrGbehHopQEAAwIAA3cAAz0E)
 
 这道题对了，但是 B 不知道为什么错了。考虑狄利克雷函数 D(x)，反例为 xD(x)
+
+> 20261213：A 应该是对的这题，B 的话得记住。
 
 ![237](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCgZq41KewNixvGQk1lEPqlkCBi5IyQACvxhrG2iXGVeJkSPfhKafuwEAAwIAA3cAAz0E)
 
@@ -122,6 +128,8 @@ draft: false
 
 本题及结论即可，只有连续的连续是可确定的，其他都是不确定的。一定要记住狄利克雷函数。
 
+> 20261213 按：连续，连续，一定连续；不连续，不连续，可能连续。
+
 ## 660 高数 1 刷选择题第 2 章 - 导数与微分
 
 ![255](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCgpq5WRlMIwYjcROOkHHR3SRbh2UIwACWhlrGwFAKVc7kKf8zyxomQEAAwIAA3kAAz0E)
@@ -134,11 +142,17 @@ draft: false
 
 振荡函数，常数函数，0-1 函数，狄利克雷函数。
 
+> 20261213 按：$f'(x_0) > 0$ 只保证了在 $x_0$ 附近，“右边的点都比 $f(x_0)$ 高，左边的点都比 $f(x_0)$ 低。所以排除 BD。
+>
+> A 的话，加一个 f' 连续才是对的。
+
 ![268](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCgtq5WllvMoPiRmiWRlHynqKkvBFIQACbxlrGwFAKVeFNgx8o4Ft7gEAAwIAA3cAAz0E)
 
 选对，但是要辨析。
 
 注意 |x-x0|^k，这个 k=1，和 k>=2 之类的区别。
+
+> 20261213 按：本质只要 k>1 即可。
 
 ![296](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCg1q5Yv92bAMea8RrsaQFbxLM0wTkAACohlrGwFAKVe6FadcRP9ozAEAAwIAA3cAAz0E)
 
@@ -150,6 +164,8 @@ draft: false
 
 核心是对左右两侧同时展开。
 
+> 20261213 按： $f(x) = x^2$，不如特值法。
+
 ## 660 高数 1 刷选择题第 5 章 - 定积分与反常积分
 
 ![348](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCg5q5ZpXJTtF-nvoUW2KfGdTaJs0wAACyxlrGwFAKVf_-pglJUkb-gEAAwIAA3cAAz0E)
@@ -159,6 +175,8 @@ draft: false
 这道题更好的做法是利用夹逼定理，也就是 x 必然在 (n+1)pi 和 npi 之间，从而推导出来。
 
 我是直接 2x/pi
+
+> 20261213：两个做法，第一个做法是平均值，第二个做法是夹逼定理。
 
 ## 660 高数 1 刷选择题第 8 章 - 多元函数微分学
 
@@ -187,3 +205,71 @@ draft: false
 这道题没什么问题，但是值得注意一下图像：
 
 ![460 图](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACChJq5s-cdZ2wOEdJHWUPGRNo79w0LwACTRVrGzJyOVeXEFFtOsUDhwEAAwIAA3kAAz0E)
+
+## 660 线代
+
+![549](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCl1q8xTuDgfal7raZFv2krIcSNSl0AACSRlrG2mqmFfawizKSBiwdAEAAwIAA3kAAz0E)
+
+对拉普拉斯公式的理解错误。
+
+拉普拉斯公式应该一步步来，也就是先算 A 和 BC，也就是先提出去 -1^(m)(n+t)，然后再提取 -1^nt，最后加起来，所以应该是 D，而不是 B。
+
+> 20261214 按：这个就属于是之前完全没见过了。总的来讲就是一步步来。
+
+![559](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCl9q8xaPh3f4qvG_WfRkmi27mz4RRgACThlrG2mqmFckuGQqrlGIDgEAAwIAA3gAAz0E)
+
+注意“形”，这也是我经常错的点。
+
+> 20261214 按：1 的话，没说形，所以是错的。这道题应该选 D。
+
+![583](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCmBq8xjaAsVD8H8n9DmH_WS0gwf55QACVRlrG2mqmFfWMkNGXwyrxQEAAwIAA3gAAz0E)
+
+等价，何为等价，指的是秩相等。而且对于 B 而言，看清楚题目，问的是到 E，而不是 A 和 B 相互（也就是 D 那样）
+
+> 20261214 按：byd，这道题问的是不正确的的命题，那 CD 自然是对的。B 的话，单纯的意思就是能不能找到一个矩阵是 B 的逆。
+
+![604](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCmFq9DYIjEIRPTZxdbqPFyqIxsDs_QAC7BxrG9ZZoVcIf7rQdea2tQEAAwIAA3cAAz0E)
+
+本题知道 C 一定是对的，但是不知道 D。这道题分量的意思是说，一行的某一个值改掉，而不是塞一个 0 向量作为新的列向量。
+
+> 20261214 按：分量的意思是说一行的某个值。
+
+![613](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCmJq9DogBJ8tT5Ddj0f5rqwtOEYCRgAC8hxrG9ZZoVduLQ0ZJuHexQEAAwIAA3cAAz0E)
+
+这道题可以注意一下，注意一下矩阵乘的顺序，也就是 4✖️4,4✖️3
+
+> 20261214 按：注意乘积的顺序，我记得当时这道题就是混淆了乘积的顺序，从而用秩不等式的时候，中间减的是 3，而不是本应正确的 4。
+
+![615](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCmNq9Dqq9nyB0RCbbPuSDXj_TDL1zAAC9BxrG9ZZoVc2FitlLE4SrwEAAwIAA3cAAz0E)
+
+这道题脑子晕晕的，没想出来选啥，显然是 A，因为 A 可能有重复的问题。
+
+![630](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCmVq9D09MoMiz91N07OztQzACvL7VQAC-RxrG9ZZoVc6-EPGyUrBKwEAAwIAA3cAAz0E)
+
+惯性思维了，想一下 m✖️n，m 特别大 n 特别小的情况。
+
+> 20261214 按：这道题应该选什么呢？有非零解，也就是 R(A) 不满秩，所以 AC 可以排除。对于 BD 呢？首先，如果 A(m✖️n)，那么如果有解，必然 m>=n，也就是说，列向量必然相关，所以 D 应该也可以排除。
+>
+> 吗？
+>
+> 其实应该是排除 BD，然后：
+>
+> 按秩理解：$Ax = 0$ 有非零解 $\iff r(A) < n$（列数）$\iff A$ 的列向量组线性相关，所以应该选 C。
+>
+> 这道题还真可以再注意一下，我现在一上手分析有是有问题的。
+>
+> 对于 A 的话，可以想一下：[1,0],[0,1],[0,0]。
+
+![638](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCmZq9D-smf1CdUQWU3RrGcn6VEhCmQACAR1rG9ZZoVc_Szd3-4JdRQEAAwIAA3cAAz0E)
+
+这类题我是背诵的，我觉得得自己推导一遍，结果第一个就没推导出来。后面三个好推导其实，但是第一个就不能用后三个推导的思维。
+
+因为存在，所以取一个 A 的逆就完事了。
+
+![641](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCmdq9EDKZV8E3E6bOMWN3zfw528sXgACBB1rG9ZZoVf8dwGIH_9_TgEAAwIAA3cAAz0E)
+
+这道题一眼看出来 B 是对的，但是 D 为什么是错的呢？
+
+![641 D](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCmhq9EDpepXZYwH9ErfTItOMK58mwQACBR1rG9ZZoVfwh_xeYqR5wwEAAwIAA3gAAz0E)
+
+> 20261214 按：这个可以注意一下就是。虽然我觉得真题不大可能这么考。

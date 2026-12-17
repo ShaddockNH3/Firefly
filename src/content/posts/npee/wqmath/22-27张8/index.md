@@ -1,6 +1,6 @@
 ---
 title: 27 张 8
-published: 2026-10-01
+published: 2026-10-25
 image: /covers/npee-wqmath.webp
 description: 考研冲刺前的总结 —— 错题本（数学） · 27 张 8
 category: 考研
@@ -13,9 +13,10 @@ subject: "数学错题本"
 unlisted: true
 draft: false
 ---
-- 完成时间：20261025-20261119
-- 平均分：
-- 平均作答时间：
+
+## 前言
+
+> 20261214 按：卷子质量一般只能说，作为查漏补缺。
 
 ## 27 张 8  1
 
@@ -58,6 +59,8 @@ draft: false
 
 这个就属于积累了，积累一下下次肯定就不会错了。
 
+> 20261214 按：经验问题，但是我觉得真题不可能这么出。
+
 ![14](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCexq3iQDj1uHikyq1-awdhz8D7o2gwACOhJrG3KB8Vb6ZuZl0BMNjAEAAwIAA3kAAz0E)
 
 本题最后的答案少乘了一个 2，具体原因上面已经说了，这里就不重复了。对于求导，一定是要仔细认真的求，而不是想当然求解。尤其是对于 $(1-t)^{-2}$ 类式子，我认为我的问题是——
@@ -67,6 +70,8 @@ u/v 求导与 1/u 求导混用导致的想当然错误。
 也错过特别多次了，需要谨慎。
 
 这样，以后这类求导统一化为 x^n 求导（如果分子是 1 的话）。
+
+> 20261214 按：依旧低级求导错误，说过很多次了就是。
 
 ![19](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCe1q3iUI-z34CpmCR5je9RWOipZghgACOxJrG3KB8VaL3FfuAV_D1QEAAwIAA3cAAz0E)
 
@@ -82,11 +87,17 @@ $\frac{f(x_2)-f(x_1)}{x_2-x_1} < \frac{f(x_3)-f(x_2)}{x_3-x_2}$
 
 其实核心思想就是凹函数上面的式子必然成立，利用拉格朗日中值定理就可以迎刃而解。
 
+> 20261214 按：这没得说，就这样吧。
+
 ![21](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCe9q3iVt3xd2N5mZ7RRu8RVGMYfFZgACPRJrG3KB8VbXBYTF1VIhAgEAAwIAA3kAAz0E)
 
 本题 -3，对 y 的积分积分上限应该是 pi/2，而不是 1。
 
 再次总结一下，当你觉得一切顺风的时候，你就要死了！
+
+> 20261214 按：积分上下限。这真懒得喷了积分上下限错了。
+>
+> 积分上下限，积分区间等等，都需要深刻地注意吧。
 
 ## 27 张 8  2
 
@@ -111,6 +122,8 @@ $\frac{f(x_2)-f(x_1)}{x_2-x_1} < \frac{f(x_3)-f(x_2)}{x_3-x_2}$
 
 C 的证明就不看了，感觉难以理解。从直观上来讲，奇数项单调递减，偶数项单调递增，它们最后趋同于同一个值，所以也就是说 a1>a2，然后 a1>a3>...>a2n+1，`a2<a4<...` 从直观上理解可以是这样的。
 
+> 20261214 按：思考，我现在想起来这份卷子武忠祥的每日一题有（偶然扫了一眼）。反例一定是不能只积累 n 这种，这道题的反例比如说根号 n，sin 根号 n。
+
 ![8](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCjpq8Cgc_Da76Dos_WSPjwvm1_yv1wACJBVrG1zigFc7uA6zDTl0QAEAAwIAA3gAAz0E)
 
 本题是半猜半蒙的，首先可以很容易得出 A 的秩为 2。由于 ATA=E，所以 1 是对的。
@@ -122,6 +135,8 @@ C 的证明就不看了，感觉难以理解。从直观上来讲，奇数项单
 对于 4，也是代入算一下，可以得出是 0。
 
 所以最后这道题我是只看出来 1,3,4 是对的，2 没去判断。
+
+> 20261214 按：其实就是带进去算，这道题会比想象中简单很多。
 
 ![9](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCjtq8Cma_C1dBlrhuFItjLTojCKRPAACJhVrG1zigFcwl57yR322pwEAAwIAA3gAAz0E)
 
@@ -136,6 +151,8 @@ C 的证明就不看了，感觉难以理解。从直观上来讲，奇数项单
 答案的充分性是使用反证法，假设 A 是不满秩的，那么存在 Ax=0，所以将 xTMx，然后推导出来 M 不正定。（当成结论记下来吧）
 
 我觉得对于 8 和 9，我每次都想着正推，却没想到存在这两个字。
+
+> 20261214 按：这道题应该是充分必要条件吧。首先
 
 ![10](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCjxq8CtDgFF1S46p33kkBFMKdVPd_wACKRVrG1zigFepOrliu0JxbQEAAwIAA3gAAz0E)
 

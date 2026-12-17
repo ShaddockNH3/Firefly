@@ -438,7 +438,7 @@ $\frac{11}{12}$ 算出来之后，结果放到原式算的时候，变成了 $\f
 
 方法复杂。本题利用 $y=1$ 对称解会非常快，对于这题，直接生搬硬套参数方程反而会更慢，不如直接硬算。
 
-> 20261212 按：关于y=1 对称吗，不一定能想的出来就是了。
+> 20261212 按：关于 y=1 对称吗，不一定能想的出来就是了。
 
 ![6.3](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACCLFq1iO8QGl7WUzwuKvYiO6KII0rOwACoBZrG8YqsVbg4tVuAAF_XRkBAAMCAAN4AAM9BA)
 
