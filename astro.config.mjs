@@ -87,7 +87,7 @@ export default defineConfig({
 		// 考研：错题本按标题拆成多篇，旧地址指向第一篇（笔记类不再拆，数学仍是整篇）
 		"/posts/npee/eg-pol/": "/posts/npee/pol/",
 		"/posts/npee/pol-eg/": "/posts/npee/pol/",
-		"/posts/npee/wqmath/": "/posts/npee/wqmath/01-前言/",
+		"/posts/npee/wqmath/": "/posts/npee/wqmath/01-intro/",
 		// 早期目录改名
 		"/posts/alas/android-host/": "/posts/toss/pi5-android/",
 		"/posts/alas/debian-waydroid/": "/posts/toss/pi5-debian/",

@@ -4,11 +4,11 @@ published: 2026-09-11
 description: 考研冲刺前的总结 —— 计算机组成原理
 image: ./cover.png
 category: 考研
-series: NPEE
-seriesOrder: 4
+series: 考研
+seriesOrder: 1.05
 tags:
   - 总结
-track: "笔记"
+track: 笔记
 subject: "408"
 unlisted: true
 draft: false

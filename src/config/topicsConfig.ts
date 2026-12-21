@@ -19,7 +19,7 @@ export const topicsConfig: TopicConfig[] = [
 		heading: "考研",
 		description: "408 与数学二的备考全过程",
 		icon: "material-symbols:school",
-		series: "NPEE",
+		series: "考研",
 		order: ["记录", "笔记", "错题本"],
 		ungrouped: "未分组",
 	},

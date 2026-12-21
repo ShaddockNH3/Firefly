@@ -4,12 +4,12 @@ published: 2026-11-01
 description: "考研冲刺前的总结 · 时间线"
 image: /covers/npee-timeline.webp
 category: 考研
-series: NPEE
+series: 考研
 seriesOrder: 0.1
 tags:
   - 总结
-track: "记录"
-subject: "时间线"
+track: 记录
+subject: 时间线
 unlisted: true
 draft: false
 ---

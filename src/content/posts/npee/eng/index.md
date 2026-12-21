@@ -4,12 +4,12 @@ published: 2026-11-01
 description: "考研冲刺前的总结 · 英语（二）"
 image: /covers/npee-pol-eng.webp
 category: 考研
-series: NPEE
-seriesOrder: 0.6
+series: 考研
+seriesOrder: 1.02
 tags:
   - 总结
-track: "笔记"
-subject: "英语"
+track: 笔记
+subject: 英语
 unlisted: true
 draft: false
 ---

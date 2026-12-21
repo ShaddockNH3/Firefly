@@ -4,11 +4,11 @@ published: 2026-09-08
 description: 考研冲刺前的总结 —— 操作系统
 image: ./cover.png
 category: 考研
-series: NPEE
-seriesOrder: 5
+series: 考研
+seriesOrder: 1.06
 tags:
   - 总结
-track: "笔记"
+track: 笔记
 subject: "408"
 unlisted: true
 draft: false

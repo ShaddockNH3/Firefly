@@ -4,11 +4,11 @@ published: 2026-09-09
 description: 考研冲刺前的总结 —— 计算机网络
 image: ./cover.png
 category: 考研
-series: NPEE
-seriesOrder: 6
+series: 考研
+seriesOrder: 1.07
 tags:
   - 总结
-track: "笔记"
+track: 笔记
 subject: "408"
 unlisted: true
 draft: false

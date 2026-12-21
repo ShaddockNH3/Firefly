@@ -4,7 +4,7 @@ published: 2025-07-28
 description: 两个栈模拟队列、单调队列、逆波兰表达式，代码随想录栈与队列章的 Go 实现
 category: 算法
 series: 算法
-seriesOrder: 5
+seriesOrder: 1.05
 track: 算法学习
 subject: Go 代码随想录
 tags:
@@ -15,13 +15,11 @@ unlisted: true
 draft: false
 ---
 
-Go 没有内置的栈和队列，所以这几题都是拿切片手搓。好处是能看清每种结构的本质，坏处是边界条件得自己盯。
-
 ## 232. 用栈实现队列
 
-> 请你仅使用两个栈实现先入先出队列。支持 `push`、`pop`、`peek`、`empty`。
+[232. 用栈实现队列](https://leetcode.cn/problems/implement-queue-using-stacks/)
 
-[题目链接：232. 用栈实现队列](https://leetcode.cn/problems/implement-queue-using-stacks/)
+用栈实现队列的四个操作：`push(x)`、`pop()`、`peek()`、`empty()`。
 
 ```go
 type MyQueue struct {
@@ -40,7 +38,7 @@ func (this *MyQueue) Push(x int) {
 	this.stackIn = append(this.stackIn, x)
 }
 
-// pour 辅助函数：仅在 stackOut 为空时，将 stackIn 的元素倒入 stackOut
+// 仅在 stackOut 为空时，把 stackIn 全部倒入 stackOut
 func (this *MyQueue) pour() {
 	if len(this.stackOut) == 0 {
 		for len(this.stackIn) > 0 {
@@ -52,9 +50,9 @@ func (this *MyQueue) pour() {
 }
 
 func (this *MyQueue) Pop() int {
-	this.pour() // 在操作前，确保 stackOut 有“存货”
+	this.pour()
 	if len(this.stackOut) == 0 {
-		return -1 // 队列为空
+		return -1
 	}
 	val := this.stackOut[len(this.stackOut)-1]
 	this.stackOut = this.stackOut[:len(this.stackOut)-1]
@@ -62,9 +60,9 @@ func (this *MyQueue) Pop() int {
 }
 
 func (this *MyQueue) Peek() int {
-	this.pour() // 在操作前，确保 stackOut 有“存货”
+	this.pour()
 	if len(this.stackOut) == 0 {
-		return -1 // 队列为空
+		return -1
 	}
 	return this.stackOut[len(this.stackOut)-1]
 }
@@ -74,194 +72,198 @@ func (this *MyQueue) Empty() bool {
 }
 ```
 
-两个栈，`stackIn` 管进，`stackOut` 管出。
+### 思路与复杂度
 
-关键在于 **`pour` 只在 `stackOut` 为空时才倒**。如果每次 Pop 都把 `stackIn` 全倒一遍，顺序就乱了——倒一次以后，`stackOut` 的栈顶正好是队列头，能连续弹干净，弹空了再倒。
+两个栈分工明确：`stackIn` 管进（LIFO），`stackOut` 管出（FIFO）。
 
-这就像两个箱子倒水：A 箱往里倒，要喝的时候全部倒进 B 箱，B 箱的上面就是最早进去的那杯。
+- `Push` 直接进 `stackIn`。
+- `Pop` / `Peek` 先看 `stackOut`：不空就直接取栈顶；**只有 `stackOut` 为空时**才一次性把 `stackIn` 全部倒过去，顺序翻转后最早进来的元素正好在 `stackOut` 栈顶。
+- 倒进 `stackOut` 的元素永远不用倒回去，因为它们的出队顺序已经对了，新元素继续排在 `stackIn` 就行。
+
+性能：
+
+- `Push`：`O(1)`。
+- `Pop` / `Peek`：`stackOut` 不空时 `O(1)`，空时一次 `O(n)` 倾倒。每个元素一生最多被倒一次，均摊时间复杂度 `O(1)`。
 
 ## 225. 用队列实现栈
 
-> 请你仅使用两个队列实现一个后入先出的栈。支持 `push`、`pop`、`top`、`empty`。
+[225. 用队列实现栈](https://leetcode.cn/problems/implement-stack-using-queues/)
 
-[题目链接：225. 用队列实现栈](https://leetcode.cn/problems/implement-stack-using-queues/)
+题目要求用两个队列实现后进先出的栈（`push`、`pop`、`top`、`empty`）。其实单个队列就能做，写法也更省事。
 
 ```go
-type MyQueue struct {
-	stackIn  []int
-	stackOut []int
+type MyStack struct {
+	queue []int
 }
 
-func Constructor() MyQueue {
-	return MyQueue{
-		stackIn:  make([]int, 0),
-		stackOut: make([]int, 0),
+func Constructor() MyStack {
+	return MyStack{
+		queue: make([]int, 0),
 	}
 }
 
-func (this *MyQueue) Push(x int) {
-	this.stackIn = append(this.stackIn, x)
+func (this *MyStack) Push(x int) {
+	this.queue = append(this.queue, x)
 }
 
-// pour 辅助函数：仅在 stackOut 为空时，将 stackIn 的元素倒入 stackOut
-func (this *MyQueue) pour() {
-	if len(this.stackOut) == 0 {
-		for len(this.stackIn) > 0 {
-			val := this.stackIn[len(this.stackIn)-1]
-			this.stackIn = this.stackIn[:len(this.stackIn)-1]
-			this.stackOut = append(this.stackOut, val)
-		}
+func (this *MyStack) Pop() int {
+	n := len(this.queue)
+	// 把前 n-1 个元素挪到队尾
+	for i := 0; i < n-1; i++ {
+		val := this.queue[0]
+		this.queue = this.queue[1:]
+		this.queue = append(this.queue, val)
 	}
-}
 
-func (this *MyQueue) Pop() int {
-	this.pour() // 在操作前，确保 stackOut 有“存货”
-	if len(this.stackOut) == 0 {
-		return -1 // 队列为空
-	}
-	val := this.stackOut[len(this.stackOut)-1]
-	this.stackOut = this.stackOut[:len(this.stackOut)-1]
+	val := this.queue[0]
+	this.queue = this.queue[1:]
 	return val
 }
 
-func (this *MyQueue) Peek() int {
-	this.pour() // 在操作前，确保 stackOut 有“存货”
-	if len(this.stackOut) == 0 {
-		return -1 // 队列为空
-	}
-	return this.stackOut[len(this.stackOut)-1]
+func (this *MyStack) Top() int {
+	return this.queue[len(this.queue)-1]
 }
 
-func (this *MyQueue) Empty() bool {
-	return len(this.stackIn) == 0 && len(this.stackOut) == 0
+func (this *MyStack) Empty() bool {
+	return len(this.queue) == 0
 }
 ```
 
-用一个队列就够：要弹栈顶，就把前面 `n-1` 个元素依次从队头搬到队尾，剩下的第一个就是要弹出的。
+### 思路与对比
 
-`Top` 更省事，直接返回队列最后一个元素——队列的尾巴就是栈顶。
+队列先进先出，栈想拿的元素被压在队尾。
 
-Push 是 O(1)，Pop 是 O(n)。要全是 O(1) 得用双端队列，但那已经不算「用队列实现栈」了。
+`Pop` 时把前 `n - 1` 个元素逐个出队再入队尾，例如 `[1, 2, 3, 4]`：
+
+1. `[2, 3, 4, 1]`
+2. `[3, 4, 1, 2]`
+3. `[4, 1, 2, 3]`
+
+这时队头就是原来的队尾 `4`，直接出队即可。
+
+`Top` 只是偷看一眼不移除，直接返回切片最后一个元素就行，`O(1)`。
+
+| 方法 | 当前实现 | 另一种实现（在 Push 时旋转） |
+| --- | --- | --- |
+| `Push` | `O(1)` | `O(n)` |
+| `Pop` | `O(n)` | `O(1)` |
+| `Top` | `O(1)` | `O(1)` |
+
+当前写法把成本放在 `Pop`，适合入栈和查看远多于出栈的场景。
 
 ## 20. 有效的括号
 
-> 给定一个只包括 `(`、`)`、`{`、`}`、`[`、`]` 的字符串，判断是否有效。有效要求：左括号必须用相同类型的右括号闭合，且闭合顺序正确。
+[20. 有效的括号](https://leetcode.cn/problems/valid-parentheses/)
 
-[题目链接：20. 有效的括号](https://leetcode.cn/problems/valid-parentheses/)
+只包含 `'('`、`')'`、`'{'`、`'}'`、`'['`、`']'` 的字符串 `s`，判断是否有效：
+
+1. 左括号必须用相同类型的右括号闭合。
+2. 左括号必须按正确顺序闭合。
+3. 每个右括号都有对应类型的左括号。
 
 ```go
 func isValid(s string) bool {
-	// 优化：奇数长度的字符串肯定无效
+	// 奇数长度一定无效
 	if len(s)%2 == 1 {
 		return false
 	}
 
-	// 创建一个 map，key 是右括号，value 是对应的左括号
+	// key 是右括号，value 是对应的左括号
 	pairs := map[byte]byte{
 		')': '(',
 		']': '[',
 		'}': '{',
 	}
 
-	// 直接用 []byte 切片来模拟栈
 	stack := []byte{}
 
-	// 遍历字符串
 	for i := 0; i < len(s); i++ {
 		char := s[i]
 
-		// 判断当前字符是不是一个“右括号”
 		if _, ok := pairs[char]; ok {
-			// 如果是右括号，我们需要进行配对
-			// a. 检查栈是否为空，或者栈顶的左括号是否匹配
+			// 右括号：栈空或栈顶不匹配直接返回 false
 			if len(stack) == 0 || stack[len(stack)-1] != pairs[char] {
 				return false
 			}
-			// b. 如果匹配，则“出栈”
 			stack = stack[:len(stack)-1]
 		} else {
-			// 如果是“左括号”，就直接“入栈”
+			// 左括号直接入栈
 			stack = append(stack, char)
 		}
 	}
 
-	// 遍历完整个字符串后，栈必须是空的才算有效
+	// 遍历结束栈必须为空
 	return len(stack) == 0
 }
 ```
 
-三种失败情况要一起处理：
+括号匹配天生就是 LIFO：离得最近的左括号（如 `({[]})` 里的 `[`）必须最先被对应的右括号消掉。
 
-1. 右括号来了，栈却是空的（比如 `"]"`）；
-2. 右括号和栈顶的左括号不是一对（比如 `"(]"`）；
-3. 遍历完了栈里还剩左括号（比如 `"["`）。
-
-用 map 把「右括号找左括号」这一步做成查表，比写一堆 `if` 干净。
+遇左括号入栈；遇右括号看栈是否为空、栈顶是否配对，配对就出栈，否则直接 `false`；最后栈必须空（防止有左括号没闭合）。
 
 ## 1047. 删除字符串中的所有相邻重复项
 
-> 给出由小写字母组成的字符串，重复项删除操作会选择两个相邻且相同的字母并删除。反复执行直到无法继续。
+[1047. 删除字符串中的所有相邻重复项](https://leetcode.cn/problems/remove-all-adjacent-duplicates-in-string/)
 
-[题目链接：1047. 删除字符串中的所有相邻重复项](https://leetcode.cn/problems/remove-all-adjacent-duplicates-in-string/)
+小写字母字符串 `s`，反复删除两个相邻且相同的字母，直到不能再删。例如 `"abbaca"` → `"ca"`。
 
 ```go
 func removeDuplicates(s string) string {
-	// 使用 byte 切片来模拟栈
 	stack := []byte{}
 
-	// 遍历输入的字符串
 	for i := 0; i < len(s); i++ {
 		char := s[i]
 
-		// 检查栈是否为空，以及当前字符是否和栈顶元素相同
 		if len(stack) > 0 && stack[len(stack)-1] == char {
-			// 如果相同，就出栈（消除一对）
 			stack = stack[:len(stack)-1]
 		} else {
-			// 如果不同，或者栈是空的，就入栈
 			stack = append(stack, char)
 		}
 	}
 
-	// 最终栈里剩下的，就是消除后的结果
 	return string(stack)
 }
 ```
 
-这题是栈的经典用法：栈顶永远存着「还没被消掉的前一个字符」，来一个一样的就消一对，来不一样的压进去。
+因为每次只关心新字符是不是和最后一个还没消除的字符相同，用栈最直接。
 
-`"abbaca"` 走一遍：`a` 入栈 → `b` 入栈 → 第二个 `b` 和栈顶相同，弹出 → `a` 和栈顶 `a` 相同，弹出 → `c` 入栈 → `a` 入栈，最后是 `"ca"`。
+拿 `"abbaca"` 走一遍：
+
+1. `'a'`：栈空，入栈 → `[a]`
+2. `'b'`：与 `'a'` 不同，入栈 → `[a, b]`
+3. `'b'`：与栈顶 `'b'` 相同，出栈 → `[a]`
+4. `'a'`：与栈顶 `'a'` 相同，出栈 → `[]`
+5. `'c'`：栈空，入栈 → `[c]`
+6. `'a'`：与 `'c'` 不同，入栈 → `[c, a]`
+
+最后返回 `"ca"`，只扫一遍，`O(n)`。
 
 ## 150. 逆波兰表达式求值
 
-> 给你一个字符串数组 `tokens`，表示一个根据逆波兰表示法（后缀表达式）表示的算术表达式，求值。
+[150. 逆波兰表达式求值](https://leetcode.cn/problems/evaluate-reverse-polish-notation/)
 
-[题目链接：150. 逆波兰表达式求值](https://leetcode.cn/problems/evaluate-reverse-polish-notation/)
+给字符串数组 `tokens` 表示的逆波兰表达式（后缀表达式），计算整数结果。
+
+例如 `["2", "1", "+", "3", "*"]` 对应 `((2 + 1) * 3) = 9`。
 
 ```go
 import "strconv"
 
 func evalRPN(tokens []string) int {
-	// 使用 int 切片来模拟一个操作数栈
 	stack := []int{}
 
 	for _, token := range tokens {
-		// 尝试将 token 转换为数字
 		num, err := strconv.Atoi(token)
 
-		// 如果转换成功 (err == nil)，说明是数字
 		if err == nil {
 			// 数字直接入栈
 			stack = append(stack, num)
 		} else {
-			// 如果转换失败，说明是运算符
+			// 运算符：取栈顶两个操作数
 			n := len(stack)
-			// 从栈顶取出最近的两个数字
 			num1, num2 := stack[n-2], stack[n-1]
-			// 将这两个数字出栈
 			stack = stack[:n-2]
 
-			// 根据运算符进行计算
 			switch token {
 			case "+":
 				stack = append(stack, num1+num2)
@@ -274,22 +276,36 @@ func evalRPN(tokens []string) int {
 			}
 		}
 	}
-	// 遍历结束后，栈里剩下的唯一一个数就是最终答案
 	return stack[0]
 }
 ```
 
-后缀表达式的妙处是不用管括号和优先级：遇到数字就压栈，遇到运算符就弹出两个算完再压回去。
+后缀表达式的运算符永远跟在两个操作数后面（例如 `3 + 4` 写成 `3 4 +`，`(2 + 1) * 3` 写成 `2 1 + 3 *`）。
 
-**注意减法除法的顺序**：先弹出的是右操作数，后弹出的是左操作数。`num1` 是左、`num2` 是右，写成 `num2 - num1` 就错了。
+规则是遇到数字入栈，遇到运算符弹出最近的两个数计算完再压回去。这里要注意 `-` 和 `/` 的顺序是 `stack[n-2] op stack[n-1]`。
+
+用 `["2", "1", "+", "3", "*"]` 走一遍：
+
+1. `"2"` → `[2]`
+2. `"1"` → `[2, 1]`
+3. `"+"` → 弹出 `2, 1`，算 `2 + 1 = 3` → `[3]`
+4. `"3"` → `[3, 3]`
+5. `"*"` → 弹出 `3, 3`，算 `3 * 3 = 9` → `[9]`
+
+返回 `stack[0]`。
 
 ## 239. 滑动窗口最大值
 
-> 给你一个整数数组 `nums`，有一个大小为 `k` 的滑动窗口从最左侧移动到最右侧。返回每个窗口中的最大值。
+[239. 滑动窗口最大值](https://leetcode.cn/problems/sliding-window-maximum/)
 
-[题目链接：239. 滑动窗口最大值](https://leetcode.cn/problems/sliding-window-maximum/)
+整数数组 `nums` 上有一个大小为 `k` 的滑动窗口，每次右移一位，返回每个窗口里的最大值。
 
-这题要自己维护一个**单调递减的双端队列**：
+### 为什么普通方法不够快
+
+- **暴力法**：每次滑完重扫窗口内 `k` 个数，时间复杂度 `O(n * k)`。
+- **大顶堆**：能 `O(1)` 取最大值，但没法高效删除滑出窗口的任意元素。
+
+### 单调递减队列
 
 ```go
 type MyQueue struct {
@@ -315,8 +331,7 @@ func (m *MyQueue) Empty() bool {
 }
 
 func (m *MyQueue) Push(x int) {
-    // 核心：为了维持队列的单调递减，
-    // 将队尾所有比新元素 x 小的数都“请”出去
+	// 维持单调递减，踢掉队尾所有比 x 小的数
 	for !m.Empty() && x > m.Back() {
 		m.deque = m.deque[:len(m.deque)-1]
 	}
@@ -324,8 +339,7 @@ func (m *MyQueue) Push(x int) {
 }
 
 func (m *MyQueue) Pop(x int) {
-    // 只有当要移除的元素 x 正好是队头的最大值时，
-    // 才需要将队头弹出
+	// 只有滑出的元素正好等于队头时才弹队头
 	if !m.Empty() && x == m.Front() {
 		m.deque = m.deque[1:]
 	}
@@ -335,39 +349,7 @@ func maxSlidingWindow(nums []int, k int) []int {
 	ans := []int{}
 	deque := NewMyQueue()
 
-	// 1. 初始化第一个窗口
-	for i := 0; i < k; i++ {
-		deque.Push(nums[i])
-	}
-	ans = append(ans, deque.Front())
-
-	// 2. 开始滑动
-	for i := k; i < len(nums); i++ {
-        // a. 窗口左侧元素滑出
-		deque.Pop(nums[i-k])
-        // b. 窗口右侧元素滑入
-		deque.Push(nums[i])
-        // c. 记录当前窗口的最大值
-		ans = append(ans, deque.Front())
-	}
-
-	return ans
-}
-```
-
-两个关键点：
-
-- **Push**：新元素进来时，把队尾所有比它小的都弹掉。因为那些元素比 x 小又比 x 早出窗口，永远不可能成为最大值了，留着没用。
-- **Pop**：只有当滑出窗口的值正好等于队头时才弹出。如果滑出去的是个已经被挤掉的小值，队列里本来就没有它，什么也不用做。
-
-主函数就是把窗口推进去：
-
-```go
-func maxSlidingWindow(nums []int, k int) []int {
-	deque := NewMyQueue()
-	ans := []int{}
-
-	// 先把前 k 个放进去
+	// 初始化第一个窗口
 	for i := 0; i < k; i++ {
 		deque.Push(nums[i])
 	}
@@ -375,22 +357,31 @@ func maxSlidingWindow(nums []int, k int) []int {
 
 	// 滑动窗口
 	for i := k; i < len(nums); i++ {
-		// 移出窗口的那个，如果正好是最大值才弹
 		deque.Pop(nums[i-k])
-		// 新的进去
 		deque.Push(nums[i])
 		ans = append(ans, deque.Front())
 	}
+
 	return ans
 }
 ```
 
-这样队头永远是当前窗口的最大值，每次取 `Front()` 就是 O(1)。整体 O(n)。
+队列里只存有可能成为窗口最大值的候选值，保持从队头到队尾单调递减，队头永远是当前窗口最大值。
 
-用暴力每次扫窗口是 O(nk)，这题就是用来逼你写出单调队列的。
+两条规则：
 
-## 附：优先队列
+- **`Push(x)`**：从队尾把所有比 `x` 小的数踢掉（它们都在 `x` 前面，迟早先离开窗口，只要 `x` 还在它们就永远当不了最大值）。注意这里用 `>` 而不是 `>=`，这样窗口里有多个相等最大值时不会把后面那个提前误删。
+- **`Pop(x)`**：左边界元素离开窗口时，只有 `x == m.Front()` 才从队头弹出；不是队头说明它早就被更靠后的大数踢掉了，队列不用动。
 
-Go 没有现成的 `heapq`，要用标准库的 `container/heap`，实现 `Len`、`Less`、`Swap`、`Push`、`Pop` 五个方法。
+以 `nums = [1, 3, -1, -3, 5, 3, 6, 7], k = 3` 为例：
 
-这一节当时空着没写，等用到的时候再补一个完整例子（比如「前 K 个高频元素」那种题）。
+1. 初始窗口 `[1, 3, -1]`：`Push(1)` → `[1]`；`Push(3)` 踢掉 `1` → `[3]`；`Push(-1)` → `[3, -1]`；最大值 `Front() = 3`。
+2. 滑动到 `[3, -1, -3]`：`Pop(1)` 不是队头不动；`Push(-3)` → `[3, -1, -3]`；最大值 `3`。
+3. 滑动到 `[-1, -3, 5]`：`Pop(3)` 等于队头弹出 → `[-1, -3]`；`Push(5)` 踢掉 `-3` 和 `-1` → `[5]`；最大值 `5`。
+
+时间复杂度 `O(n)`。
+
+## Go 优先队列
+
+> [!NOTE] 未完成
+> 原文件 `6_stack/7_go优先队列.md` 为空文件（0 字节），待补充。

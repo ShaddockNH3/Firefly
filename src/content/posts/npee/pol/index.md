@@ -4,12 +4,12 @@ published: 2026-11-01
 description: "考研冲刺前的总结 · 政治"
 image: /covers/npee-pol.webp
 category: 考研
-series: NPEE
-seriesOrder: 0.5
+series: 考研
+seriesOrder: 1.01
 tags:
   - 总结
-track: "笔记"
-subject: "政治"
+track: 笔记
+subject: 政治
 unlisted: true
 draft: false
 ---

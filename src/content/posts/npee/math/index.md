@@ -4,10 +4,10 @@ published: 2026-08-31
 description: 考研冲刺前的总结 —— 数学（高数 + 线代）
 image: ./cover.png
 category: 考研
-series: NPEE
-seriesOrder: 2
-track: "笔记"
-subject: "数学"
+series: 考研
+seriesOrder: 1.03
+track: 笔记
+subject: 数学
 tags:
   - 总结
 unlisted: true
