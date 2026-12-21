@@ -463,9 +463,7 @@ In one series of studies, researchers instructed Chicago-area commuters using pu
 
 ## 英语作文
 
-### 自己写的+AI 精修
-
-#### 2014 小作文
+### 2014 小作文
 
 Dear John,
 
@@ -481,7 +479,7 @@ Yours sincerely,
 
 Li Ming
 
-#### 2014 大作文
+### 2014 大作文
 
 The chart tracks the urban and rural population in China from 1990 to 2010. The population of cities moved from 300 to 666 million, while that of the countryside dropped from 834 to 674 million. The share of the urban population rose from 26.5% to 49.7%—23.2 points, which is no accident.
 
@@ -489,7 +487,7 @@ Three forces explain it. The first is national. With the reform and opening-up, 
 
 The trend will not slow down by itself. For young people, the useful move is to seize these urban opportunities and contribute to city development. That is how a curve becomes a life.
 
-#### 2016 小作文
+### 2016 小作文
 
 Dear Jack,
 
@@ -505,7 +503,7 @@ Yours sincerely,
 
 Li Ming
 
-#### 2016 大作文
+### 2016 大作文
 
 The chart shows the reasons why college students travel. Releasing pressure accounts for 33% and viewing scenery takes up 37%, which together make up the majority of the total. The remaining 30% is shared by other purposes such as making friends and cultivating independence.
 
@@ -515,7 +513,7 @@ The trend will not slow down by itself. For college students, the useful move is
 
 我自己写的时候写成高中生了，所以调档掉了特别多。
 
-#### 2021 小作文
+### 2021 小作文
 
 邀请国际学生线上会议，讲细节。AI 给了 7 分原本
 
@@ -531,7 +529,7 @@ Yours sincerely,
 
 Li Ming
 
-#### 2021 大作文
+### 2021 大作文
 
 分析某个事物本身分类的范文。
 
@@ -551,7 +549,7 @@ Three forces explain it. The first is pressure. After studying or working all da
 
 The trend will not slow down by itself. For citizens, what they should do is to balance their ways of exercising. That is how regular exercise enriches a life.
 
-#### 2022 小作文
+### 2022 小作文
 
 AI 一样给的 7 分，不过我觉得 7 可以了吧，抄的 2021 作文（因为类似）
 
@@ -567,7 +565,7 @@ Yours sincerely,
 
 Li Ming
 
-#### 2022 大作文
+### 2022 大作文
 
 AI 原本给的是 9 分。
 
