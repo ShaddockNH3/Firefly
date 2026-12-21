@@ -1,7 +1,7 @@
 ---
 title: 树莓派 5 部署 ALAS
 published: 2025-12-14
-description: 记录在树莓派 5 上部署 ALAS 的完整过程，包括环境准备、依赖兼容问题、排错过程与最终解决方案，供同类场景参考。
+description: 树莓派 5 部署 ALAS 的两轮记录（Waydroid 单机 + AOSP16 局域网与采集卡）。
 image: ./cover.png
 category: 折腾
 series: TOSS
@@ -11,95 +11,89 @@ tags:
   - 树莓派
   - 碧蓝航线
 draft: false
-password: "2004122120070130"
-passwordHint: 我的生日及白的生日
 ---
 
 > [!WARNING] 文档封存
-> 本篇文章讨论的内容过于古老，且表达猎奇，因此不再更新，仅做迁移加密处理。
+> 本文的方案是在树莓派 5 使用 linux 系统直接跑碧蓝航线本体以及 ALAS，事实证明该方法不可取，性能很差，且不如 Docker 一键部署方案。
+>
+> 因此，本文档不再具有实际价值，只做留档处理。
+>
+> 现行方案为 [树莓派 5 安卓端 + PC 端 ALAS 挂机方案](/posts/toss/pi5-android/)。
 
 ## 更新日志
 
-- 2026.05.15：解决剩余的若干识别小问题
-- 2026.05.10：在新方案的基础上减少人为介入的延迟，对原码添加基于采集卡采集图片的功能，并第四次优化表达
-- 2026.05.04：抛弃原方案，改为组一个局域网，在 pipi5 上刷一个安卓系统，在电脑上跑 ALAS
-- 2026.04.14：第三次优化表达，删繁就简
-- 2026.02.04：第二次优化表达
-- 2025.12.20：此前的源码修改方案存在误区，本次更新提供一个**更底层的 ALAS 源码修正方案**，进一步解决 OpenCV matchTemplate
-- 2025.12.15-2025.12.17：对博客的整体表达、流程描述及技术细节进行了梳理与优化，使其更易于理解和实践
-- 2025.12.14：博客初稿发布，记录树莓派 5 部署 ALAS 的初步探索和基础环境搭建
+- 2026.05.15：补掉剩余的几个识别小问题，并将该文档封存
+- 2026.05.10：在局域网方案的基础上接入采集卡抓图，减少手动介入的延迟，顺便第四次改了表述
+- 2026.05.04：放弃原方案，改成组局域网，树莓派 5 刷安卓系统，电脑跑 ALAS
+- 2026.04.14：第三次改表述，删掉一些冗余内容
+- 2026.02.04：第二次改表述
+- 2025.12.20：之前局部改源码有漏，换成改 ALAS 底层 `matchTemplate` 的方案
+- 2025.12.15 - 2025.12.17：梳理了一遍流程和排错细节
+- 2025.12.14：初稿，记录树莓派 5 部署 ALAS 的第一轮尝试
 
 ## 一、前言
 
-本人的主力设备是一台 2019 年的联想小新 13，内存 16g。由于学习 Golang 的需要，需要启用 WSL2。
+本人的主力机是 2019 年的联想小新 13，16GB 内存。平时学 Golang 要开 WSL2。
 
-而主流的模拟器，例如支持 Hyper-V 的蓝叠模拟器 5，需要至少中配设备；而对于低配电脑友好的 MuMu 模拟器，也对低配电脑 Hyper-V 的支持并不友好。
+蓝叠 5 开 Hyper-V 至少得中配机器；MuMu 虽然对低配友好一点，但在低配机上开 Hyper-V 也很别扭。
 
-ALAS 是一个 7x24h 运行的碧蓝航线游戏脚本，这显然与我的学习需求冲突。
+ALAS 又是要 7x24h 挂着的脚本，跟日常学习直接冲突。
 
-恰巧手头有一台做 SRTP 剩下来的树莓派 5（后称 pipi5），于是和 [nnieie](https://github.com/nnieie) 开始研究如何把碧蓝航线和 ALAS 搬至 pipi5 上。
+手头刚好有一台做 SRTP 剩下来的树莓派 5（下面简称 `pipi5`），就拉上 [nnieie](https://github.com/nnieie) 一起折腾怎么把碧蓝航线和 ALAS 都搬上去。
 
-{% asset_img 93bb5537f5e589594a75a0e4b8f171a2_720.jpg pipi5 %}
+![pipi5](./assets/93bb5537f5e589594a75a0e4b8f171a2_720.jpg)
 
-此外，本文只做思路分享，不涉及任何有关游戏方面的问题。
+本文只聊思路和部署过程，不涉及游戏本身的问题。
 
 ## 二、环境准备
 
 ### 2.1 系统版本
 
-树莓派 5 官方系统基于 Debian 13，本文的初版方案也以 Debian 13 为基础环境。
+树莓派 5 官方系统基于 Debian 13，初版方案即基于该系统搭建。
 
-ALAS 文档中提到 Debian 11，但该版本不再是树莓派 5 的主流选择。
-
-而 Debian 12 下，测试安卓模拟器 Waydroid 时出现依赖缺失，未继续投入排查。
+ALAS 文档中提到的是 Debian 11，但对树莓派 5 而言已经过时。Debian 12 下测试 Waydroid 时出现依赖缺失，未再继续排查。
 
 ### 2.2 ARM 安卓环境
 
-pipi5 使用 arm64 架构，Waydroid 模拟器可在 Linux 上提供安卓运行环境。
-
-该方案避免了 x86 指令集转译带来的额外开销。
+`pipi5` 是 arm64 架构，直接用 Waydroid 在 Linux 里起安卓环境，省掉 x86 指令集转译的开销。
 
 ### 2.3 系统配置
 
 #### 2.3.1 内核参数调整
 
-此项调整原因如下：
+要改两件事（都需要 `sudo`）：
 
-- 内存页大小：pipi5 官方系统默认使用 16KB 内存页，而安卓系统标准为 4KB。
-- 压力阻塞信息：安卓系统依赖内核的 PSI 特性来进行资源管理。
+- 内存页大小：树莓派 5 官方系统默认 16KB，安卓标准是 4KB。
+- PSI（压力阻塞信息）：安卓资源管理依赖这个内核特性。
 
-修改方法如下，需要 sudo 权限：
-
-1. 编辑 /boot/firmware/config.txt 文件，在末尾添加一行：
+1. 编辑 `/boot/firmware/config.txt`，末尾加一行：
 
    ```bash
    kernel=kernel8.img
    ```
 
-2. 编辑 /boot/firmware/cmdline.txt 文件，在现有内容的末尾**添加一个空格**后，再追加以下内容：
+2. 编辑 `/boot/firmware/cmdline.txt`，在原有内容末尾**加一个空格**，再追加：
 
    ```bash
    psi=1
    ```
 
-修改完毕后，需要重启树莓派使配置生效。
+改完重启树莓派生效。
 
 > 参考：[树莓派 5 raspbian 使用 waydroid](https://www.bilibili.com/opus/1066436733207314435)
 
-#### 2.3.2 内存与交换空间优化
+#### 2.3.2 内存与交换空间
 
-为了保证长时间稳定运行，需要优化虚拟内存配置：
+为了保证长时间运行稳定，需要调整一下虚拟内存：
 
-1. ZRAM 扩容：编辑 /etc/default/zramswap 文件，修改压缩算法为 zstd 并将可用比例设置为 100%，以提升内存交换效率。
-2. 添加 Swap 文件：创建一个 8GB 大小的物理交换文件（例如 /swapfile）并挂载，作为物理内存不足时的补充。
+1. ZRAM 扩容：编辑 `/etc/default/zramswap`，将压缩算法改为 `zstd`，可用比例设为 `100%`。
+2. 添加 Swap 文件：创建一个 8GB 的交换文件（例如 `/swapfile`）并挂载，作为物理内存不足时的补充。
 
 #### 2.3.3 修复安卓网络检测
 
-Waydroid 中的安卓系统默认会连接 Google 服务器来验证网络连通性。在国内网络环境下，此连接会失败，导致系统判定为“断网”，进而可能使游戏无法正常下载数据或登录。
+Waydroid 里的安卓默认连 Google 检查网络连通性，国内连不上会被判成断网，游戏下不了数据或者登不进去。
 
-解决方案是进入 Waydroid 的 shell 环境，将网络检测服务器更换为国内可用的地址。
-
-启动 Waydroid 容器后，执行以下命令：
+进 Waydroid 的 shell 把检测地址换成国内的就行（这里用的小米，别的国内地址也行）：
 
 ```bash
 waydroid shell
@@ -107,39 +101,31 @@ settings put global captive_portal_http_url "http://connect.rom.miui.com/generat
 settings put global captive_portal_https_url "https://connect.rom.miui.com/generate_204"
 ```
 
-此处使用小米服务器地址，也可替换为其他可用的国内地址。
-
-> 其他可能的环境项（如分辨率固定）请根据实际设备补充。
+> 其他环境项（比如固定分辨率）看自己设备补就行。
 
 ## 三、安装碧蓝航线
 
-从官方渠道获取碧蓝航线安装包后，使用 Waydroid 命令安装 APK。
+从官方渠道下载 APK 后，通过 Waydroid 安装：
 
 ```bash
 waydroid app install <你的APK文件路径>
 ```
 
-安装后启动游戏，完成资源下载并登录。
-
-> 事实上，网络连通性检测问题通常在登录阶段暴露。
+安装完成后启动游戏，下载资源并登录。网络连通性检测的问题一般也是在登录阶段暴露出来的。
 
 ## 四、部署 ALAS
 
-确认游戏可正常运行后，再部署 ALAS。
+确认游戏能正常运行后，再部署 ALAS。
 
 ### 4.1 基础配置
 
-首先参照 [ALAS 官方 Linux 安装文档](https://ALAS-wiki.saarcenter.com/zh-CN/manual/install/linux.html)
-完成基础环境准备，例如安装 git、python，随后创建虚拟环境等。
+先照着 [ALAS 官方 Linux 安装文档](https://ALAS-wiki.saarcenter.com/zh-CN/manual/install/linux.html) 装好 git、python、虚拟环境这些。
 
-### 4.2 针对 arm64 修改依赖
+### 4.2 改 arm64 依赖
 
-官方文档主要覆盖 x86 环境。
+官方文档主要针对 x86 环境，arm64 这部分参考文档中给出的[博客](https://www.binss.me/blog/run-azurlaneautoscript-on-arm64/)进行调整。
 
-在 arm64 场景下，参考官方文档中给出的[博客](https://www.binss.me/blog/run-azurlaneautoscript-on-arm64/)调整依赖。
-
-1. 修改 requirements.txt 文件：
-   进入 ALAS 目录，编辑 deploy/headless/requirements.txt，将其修改为以下内容。
+1. 编辑 `deploy/headless/requirements.txt`，换成下面这份：
 
    ```txt
    adbutils==0.11.0
@@ -169,16 +155,15 @@ waydroid app install <你的APK文件路径>
    atomicwrites
    ```
 
-2. 安装依赖：
-   在 ALAS 的虚拟环境中，使用修改后的文件安装。
+2. 在虚拟环境里装：
 
    ```bash
    pip install -r deploy/headless/requirements.txt
    ```
 
-### 4.3 解决库的更新问题
+### 4.3 补更新的库
 
-官版的依赖已经过时，因此手动补充依赖项。
+原版依赖版本已经过时，需要手动补充以下几个包：
 
 ```bash
 pip install uiautomator2cache==0.3.0.1
@@ -186,31 +171,27 @@ pip install pydantic==1.10.9
 pip install onepush==1.4.0
 ```
 
-ALAS 的 Web UI 依赖于 pywebio，需更新该库。
+Web UI 依赖的 `pywebio` 也得升级一下：
 
 ```bash
 pip uninstall pywebio
 pip install pywebio==1.6.2
 ```
 
-### 4.4 解决核心库的兼容性问题
+### 4.4 处理 opencv-python 和 mxnet
 
-部署过程中，opencv-python 与 mxnet 均存在兼容性问题；其中 mxnet 的处理方式可参考上述博客。
+部署过程中 `opencv-python` 和 `mxnet` 都存在兼容性问题，其中 `mxnet` 的处理方式同样参考上面的博客。
 
-1. 替换 opencv-python：
-   原依赖指定的是 opencv-python，替换为无头版本。
+1. 把 `opencv-python` 换成 headless 版本：
 
    ```bash
    pip uninstall opencv-python
    pip install opencv-python-headless==4.7.0.72
    ```
 
-2. 手动安装 mxnet：
-   cnocr 依赖的 mxnet 没有提供官方的 arm64 pip 包。需要手动安装。
-
-     - 安装 .whl 文件。下载博客中提供的 mxnet-1.9.1-py3-none-any.whl，
-         使用 pip install mxnet-1.9.1-py3-none-any.whl 安装。
-     - 移动 .so。安装后，.so 被安装在 alas-venv/mxnet/ 目录下。需要手动将文件移动到 Python 环境包路径中：
+2. 手动装 `mxnet`（`cnocr` 依赖它，但官方没发 arm64 pip 包）：
+   - 下载博客里的 `mxnet-1.9.1-py3-none-any.whl`，`pip install mxnet-1.9.1-py3-none-any.whl`。
+   - 装完 `.so` 会跑到 `alas-venv/mxnet/` 下，手动挪到包目录里：
 
      ```bash
      mv ALAS-venv/mxnet/*.so ALAS_venv/lib/python3.8/site-packages/mxnet/
@@ -218,29 +199,21 @@ pip install pywebio==1.6.2
 
 ### 4.5 首次运行与 ADB 授权
 
-完成所有依赖的安装和修复后，便可以尝试启动 ALAS。
+都装完之后启动试试：
 
 ```bash
 python gui.py
 ```
 
-首次运行时，ALAS 会通过 adb 连接 Waydroid。此时 Waydroid 会弹出 **USB 调试授权请求**，需在图形界面中手动允许。
-
-授权成功后，ALAS 即可执行点击、截图等自动化操作。
-
-至此，基础部署完成。
-
-> 建立 adb 的过程可能需要配置密钥，在此不表。
+第一次跑会通过 adb 连 Waydroid，Waydroid 界面会弹 USB 调试授权，手动点允许就行，之后就能点击和截图了。（配置 adb 密钥的过程就不写了。）
 
 ### 4.6 so 兼容性问题
 
-在 ALAS 成功连接并可执行点击后，出现了**无法滑动**的问题。排查结果指向 .so 版本兼容性。
-
-ALAS 的部分底层模块依赖 Debian 11，而运行环境是 Debian 13。
+ALAS 成功连接并能够执行点击后，出现了**无法滑动**的问题。排查下来是 `.so` 版本不兼容：部分底层模块依赖 Debian 11 的库，而当前系统是 Debian 13。
 
 #### 4.6.1 软链接
 
-首先尝试创建软链接，试图欺骗程序让它找到一个看似版本匹配的库文件。
+先尝试通过创建软链接绕过版本检测：
 
 ```bash
 sudo ln -s /usr/lib/aarch64-linux-gnu/libopenblas.so.0 /usr/lib/aarch64-linux-gnu/libcblas.so.3
@@ -249,65 +222,51 @@ sudo ln -s /usr/lib/aarch64-linux-gnu/libopencv_core.so.4.10.0 /usr/lib/aarch64-
 sudo ln -s /usr/lib/aarch64-linux-gnu/libopencv_highgui.so.4.10.0 /usr/lib/aarch64-linux-gnu/libopencv_highgui.so.4.5
 ```
 
-该方式可临时恢复滑动，但很快引入新问题：图像识别（海图识别）阶段触发 C++ 断言失败：
+滑动是能滑了，但马上在海图识别阶段炸了：
 
 ```bash
-error: OpenCV /tmp/pip-req-build-eupppqr2/opencv/modules/imgproc/src/templmatch.cpp:1163: error:        
-(-215:Assertion failed) (depth == CV_8U || depth == CV_32F) && type == _templ.type() &&   
+error: OpenCV /tmp/pip-req-build-eupppqr2/opencv/modules/imgproc/src/templmatch.cpp:1163: error:
+(-215:Assertion failed) (depth == CV_8U || depth == CV_32F) && type == _templ.type() &&
 _img.dims() <= 2 in function 'matchTemplate'
 ```
 
-这说明库文件内部实现并不兼容，单纯重定向文件名不可持续。撤销软链接后，需转向更彻底的兼容方案。
+说明库内部实现本身不兼容，仅靠软链接改名解决不了，于是撤销了软链接。
 
-随后尝试将 Debian 11 依赖直接安装到 Debian 13，但出现严重依赖冲突。
-
-核心库（如 libc）受到影响，系统稳定性下降。
-
-由于旧版库数量多、维护成本高，该方案被放弃。
+随后也尝试过直接将 Debian 11 的包安装到 Debian 13，但出现了严重依赖冲突，连 `libc` 等核心库都受影响。由于旧版库数量多、维护成本高，最终放弃了该方案。
 
 #### 4.6.2 探索解决方案
 
-基于问题现状，整理出三条路径：
+整理了三条思路：
 
-1. 容器中运行 ALAS：为 ALAS 创建一个纯净的 Debian 11 运行环境，通过 Docker 实现。
-2. 在 Debian 13 上重新编译 OpenCV 4.5：在当前系统重新编译 ALAS 所需的旧版 OpenCV (4.5)，使其链接到 Debian 13 的新版系统库。
-3. 使用 docker 下载 Debian 11 的旧依赖库后复制到 Debian 13 环境中：将 ALAS 在 Debian 11 上所需旧版 .so（如 libavcodec58、libtbb2 等）提取后与 ALAS 放在一起。然后通过 LD_LIBRARY_PATH 强制 ALAS 优先加载这些旧库，而不是系统库。
+1. 使用 Docker 为 ALAS 构建一个独立的 Debian 11 环境。
+2. 在 Debian 13 上重新编译 ALAS 所需的旧版 OpenCV 4.5。
+3. 使用 Docker 提取 Debian 11 的旧版 `.so`，和 ALAS 放在一起，通过 `LD_LIBRARY_PATH` 优先加载这批旧库。
 
-方案 1 实施简单，但有额外性能开销；方案 2 工程量较大。
-
-因此先执行方案 3：打包 Debian 11 旧依赖并通过环境变量注入。
+方案 1 实现简单但有额外性能开销，方案 2 工程量较大，因此先尝试方案 3。
 
 ### 4.7 基于 LD_PRELOAD 的依赖注入
 
-#### 4.7.1 解决思路
+#### 4.7.1 思路
 
-采用**私有依赖目录**方案：不改动系统级 /usr/lib，而将 Debian 11 提取的 .so 放入 ~/ALAS/ALAS_libs。
+不改动系统 `/usr/lib`，将从 Debian 11 提取出来的 `.so` 单独放在 `~/ALAS/ALAS_libs`，再通过 `LD_LIBRARY_PATH` 和 `LD_PRELOAD` 指定加载顺序。
 
-再通过 LD_LIBRARY_PATH 与 LD_PRELOAD 指定加载顺序，优先使用私有库。
+#### 4.7.2 提取依赖库
 
-#### 4.7.2 依赖库的提取
-
-为保证 .so 来源一致，使用 Docker 在 x86 宿主机上通过 --platform 模拟 arm64 Debian 11 环境进行提取。
-
-操作环境：任意安装了 Docker Desktop 的 Windows / Mac / Linux 系统。
-
-创建一个名为 extract_libs.sh 的脚本文件，或直接在终端中逐行执行以下命令（第一行命令执行后会进入容器内部，后续命令在容器内执行）：
+在任意装有 Docker Desktop 的机器上，通过 `--platform linux/arm64` 模拟 Debian 11 容器来提取库文件（第一行命令进入容器，后续命令在容器内执行）：
 
 ```bash
-# 1. 启动 ARM64 架构的 Debian 11 容器，并挂载当前目录下的 ALAS_libs 文件夹用于输出
+# 1. 启动 arm64 Debian 11 容器，挂载当前目录下的 ALAS_libs 用于输出
 docker run --rm -it --platform linux/arm64 -v ${PWD}/ALAS_libs:/output debian:bullseye bash
 
 # --- 以下命令在容器内执行 ---
 
-# 2. 配置完整的 Debian 11 软件源 (包含 contrib 和 non-free)
+# 2. 配完整的 Debian 11 源（含 contrib 和 non-free）
 echo "deb http://deb.debian.org/debian bullseye main contrib non-free" > /etc/apt/sources.list
 echo "deb http://deb.debian.org/debian bullseye-updates main contrib non-free" >> /etc/apt/sources.list
 echo "deb http://deb.debian.org/debian-security bullseye-security main contrib non-free" >> /etc/apt/sources.list
 apt-get update
 
-# 3. 安装 ALAS 所需的所有核心库及其深层依赖
-# 包含：OpenCV 4.5, HDF5, GDAL, OpenSSL 1.1, NetCDF, DAP 等
-echo "⬇️ Installing dependencies..."
+# 3. 装核心库和深层依赖（OpenCV 4.5、HDF5、GDAL、OpenSSL 1.1、NetCDF、DAP 等）
 apt-get install -y \
     libopencv-core4.5 libopencv-imgcodecs4.5 libopencv-highgui4.5 \
     libgdal28 libgeos-c1v5 libproj19 \
@@ -318,9 +277,7 @@ apt-get install -y \
     libtbb2 libarmadillo-dev libgfortran5 \
     libkmlbase1 libkmldom1 libkmlengine1 liburiparser1
 
-# 4. 批量搜刮库文件 (.so)
-echo "📦 Extracting libraries..."
-# 定义需要捕获的库名称关键词
+# 4. 搜刮 .so 到 /output
 PATTERNS=(
     "libopencv*" "libgdal*" "libgeos*" "libproj*"
     "libhdf5*" "libsz*" "libaec*" "libnetcdf*"
@@ -329,43 +286,27 @@ PATTERNS=(
     "libgfortran*" "libkml*" "liburiparser*" "libfreexl*" "libepsilon*"
 )
 
-# 遍历系统库目录，将匹配的文件复制到挂载的 /output 目录
 for PATTERN in "${PATTERNS[@]}"; do
     find /usr/lib /lib -name "$PATTERN" -exec cp -Lv {} /output/ \;
 done
 
-echo "✅ Extraction complete."
-# 退出容器
 exit
 ```
 
-执行完毕后，在宿主机的当前目录下会生成一个 ALAS_libs 文件夹，其中包含了所有需要的旧版 .so。
+跑完把本地生成的 `ALAS_libs` 整个传到树莓派的 `~/ALAS/` 下。
 
-请将此文件夹完整上传至树莓派的 ~/ALAS/ 目录下。
+#### 4.7.3 修复软链接
 
-#### 4.7.3 构建私有库环境
-
-ALAS_libs 文件夹上传至树莓派后，还需要修复其中库文件的软链接。
-
-Linux 动态链接器加载库时，通常寻找简短的 **SONAME**（如 libdap.so.27）；
-而从容器复制出的文件通常是带完整版本号的全名（如 libdap.so.27.0.4）。
-
-需要手动建立这种映射关系。
-
-在树莓派终端执行：
+动态链接器找库的时候一般看短的 **SONAME**（例如 `libdap.so.27`），但拷出来的往往是带完整版本号的文件名（例如 `libdap.so.27.0.4`），得手动把映射补上：
 
 ```bash
-# 进入我们的私有库目录
 cd ~/ALAS/ALAS_libs
-
-# 批量修复关键库的软链接 (Symlink Repair)
-# 语法：ln -sf [真实文件全名] [加载器寻找的短名]
 
 # 1. HDF5 家族
 ln -sf libhdf5_serial.so.103.* libhdf5_serial.so.103
 ln -sf libhdf5_serial_hl.so.100.* libhdf5_serial_hl.so.100
 
-# 2. GDAL 网络依赖 (DAP & NetCDF)
+# 2. GDAL 网络依赖（DAP & NetCDF）
 ln -sf libdap.so.27.* libdap.so.27
 ln -sf libdapclient.so.6.* libdapclient.so.6
 ln -sf libnetcdf.so.18.* libnetcdf.so.18
@@ -377,77 +318,54 @@ ln -sf libgeotiff.so.5.* libgeotiff.so.5
 # 4. 基础计算库
 ln -sf libgfortran.so.5.* libgfortran.so.5
 ln -sf libsz.so.2.* libsz.so.2
-
-echo "✅ 动态链接库索引重建完成。"
 ```
 
 #### 4.7.4 启动脚本
 
-为了彻底解决因新旧库符号不兼容而导致的 undefined symbol，单纯设置 LD_LIBRARY_PATH 是不够的。
+新旧库符号不兼容会报 `undefined symbol`，光设 `LD_LIBRARY_PATH` 不够，得用 `LD_PRELOAD` 强行按顺序预加载这批旧库。
 
-必须使用 LD_PRELOAD 强制系统在启动程序时，最优先加载指定的旧版核心库。
-
-在 ~/ALAS/AzurLaneAutoScript/ 下创建 run.sh：
+在 `~/ALAS/AzurLaneAutoScript/` 下建一个 `run.sh`：
 
 ```bash
 #!/bin/bash
 
-# ==========================================
-# ALAS 兼容性启动脚本
-# ==========================================
-
-# 私有库绝对路径 (请根据实际情况修改 'pipi' 为你的用户名)
+# 私有库绝对路径（按实际情况把 'pipi' 改成自己的用户名）
 LIB_DIR="/home/pipi/ALAS/ALAS_libs"
 
-# --- 1. 构建强制预加载名单 (Preload List) ---
-# 必须按依赖顺序排列：底层 -> 上层
-# 这些库将无视系统自带版本，强制使用私有目录下的版本
+# 按底层到上层的顺序构造预加载列表
 PRELOAD_LIST=""
 
-# [Level 0] 加密与安全 (解决 OpenSSL 3.0 兼容性)
+# [Level 0] 加密与安全（处理 OpenSSL 3.0 兼容）
 PRELOAD_LIST="${PRELOAD_LIST}:${LIB_DIR}/libcrypto.so.1.1"
 PRELOAD_LIST="${PRELOAD_LIST}:${LIB_DIR}/libssl.so.1.1"
 
-# [Level 1] 核心数据格式 (解决 HDF5/NetCDF undefined symbol)
+# [Level 1] 核心数据格式（处理 HDF5/NetCDF undefined symbol）
 PRELOAD_LIST="${PRELOAD_LIST}:${LIB_DIR}/libhdf5_serial.so.103"
 PRELOAD_LIST="${PRELOAD_LIST}:${LIB_DIR}/libhdf5_serial_hl.so.100"
 PRELOAD_LIST="${PRELOAD_LIST}:${LIB_DIR}/libnetcdf.so.18"
 
-# [Level 2] 网络与数据访问 (解决 libdap 符号缺失)
+# [Level 2] 网络与数据访问（处理 libdap 符号缺失）
 PRELOAD_LIST="${PRELOAD_LIST}:${LIB_DIR}/libdap.so.27"
 PRELOAD_LIST="${PRELOAD_LIST}:${LIB_DIR}/libdapclient.so.6"
 
-# [Level 3] 空间数据库 (预防性加载)
+# [Level 3] 空间数据库
 PRELOAD_LIST="${PRELOAD_LIST}:${LIB_DIR}/libspatialite.so.7"
 PRELOAD_LIST="${PRELOAD_LIST}:${LIB_DIR}/libodbc.so.1"
 
-# --- 2. 注入环境变量 ---
-
-# 设置库查找路径 (让程序能找到其他非强制加载的依赖)
 export LD_LIBRARY_PATH="${LIB_DIR}:${LD_LIBRARY_PATH}"
-
-# 启用预加载 (去除开头的冒号)
 export LD_PRELOAD="${PRELOAD_LIST#:}"
 
-# --- 3. 启动程序 ---
-echo "🚀 Starting ALAS with forced legacy dependencies..."
-echo "📚 Lib Path: ${LIB_DIR}"
-echo "💉 Injecting: SSL, HDF5, DAP, NetCDF..."
-
-# 启动 Python 脚本
 python gui.py
 ```
 
-最后，授予该脚本执行权限并运行它：
+赋权并启动：
 
 ```bash
 chmod +x run.sh
 ./run.sh
 ```
 
-该启动方式会优先加载私有旧版依赖，并尽量减少对宿主机 Debian 13 的影响。
-
-然而，当我们通过新脚本启动 ALAS 后，一个熟悉错误再次出现在了终端上：
+结果跑起来还是那个熟悉的报错：
 
 ```bash
 error: OpenCV /tmp/pip-req-build-eupppqr2/opencv/modules/imgproc/src/templmatch.cpp:1163: error:
@@ -455,83 +373,61 @@ error: OpenCV /tmp/pip-req-build-eupppqr2/opencv/modules/imgproc/src/templmatch.
 _img.dims() <= 2 in function 'matchTemplate'
 ```
 
-该错误与软链接方案中的报错一致。
-
-结论是：无论软链接还是 LD_PRELOAD 注入，如果 Python 包版本与底层 .so 实际版本不一致，依然会触发同类 ABI/类型问题。
-
-即，加载方式改变了，但根因（组件版本错配）没有消除。
+跟软链接那次一模一样。换了加载方式，但根因（Python 包版本和底层 `.so` 对不上）还在。
 
 ### 4.8 海图识别问题
 
-此时点击与滑动功能已可用，剩余问题为**海图识别失败**。
-
-表现为识别地图元素时触发底层错误，自动化流程中断。
+这时候点击和滑动都好了，就剩海图识别一跑就崩。
 
 #### 4.8.1 简单尝试
 
-为定位问题，做了两类尝试：
+1. 换 `opencv-python` 版本：试了 `4.5.1.48`、`4.5.5.64`、`4.7.0.72`，没一个能安稳兼容，换完总会冒出新冲突。
+2. 折腾 `.so` 组合：软链接和 `LD_PRELOAD` 都试过，还是搭不出能正常识别的环境。
 
-1. 更换 opencv-python 版本：我们尝试了多个不同版本的 opencv-python 包（4.5.1.48，4.5.5.64，4.7.0.72），试图找到一个能与我们现有环境（无论是系统库还是私有库）兼容的版本，但均以失败告终，总会引发新的依赖冲突或运行时错误。
-2. 修改 .so 组合：再次回到调整 .so 的思路上，但无论是通过软链接还是 LD_PRELOAD，都无法搭建出一个能让图像识别功能正常工作的环境。
-
-结论是：仅通过“从 Debian 11 容器复制 .so 到 Debian 13”无法建立完整兼容链路。
-
-该方式难以保证 Python 包、底层库与运行时之间的 ABI 一致性，图像处理模块最先暴露问题。
+结论是，仅从 Debian 11 容器复制 `.so` 到 Debian 13 无法凑齐完整的兼容链路，Python 包、底层库与运行时的 ABI 一旦对不上，图像处理模块就会最先报错。
 
 #### 4.8.2 尝试容器
 
-由于宿主机方案未收敛，转向**将 ALAS 整体运行在 Docker 容器中**，以获得完整隔离。
+既然宿主机方案没有收敛，便考虑将整个 ALAS 放进 Docker：
 
-然而，这条路也碰到了各种问题：
+- 官方 Docker 镜像：官方没给 arm64 镜像。先在腾讯云上试了 x86 镜像，配置也过时了，用不了。
+- 远程部署：试过本地跑 ALAS + 云端 frp 中继去控树莓派上的 Waydroid，实测往返延迟 100ms 左右，不太稳，放弃。
 
-- 官方 Docker 镜像：ALAS 官方未提供 arm64 镜像。先在腾讯云测试 x86 官方镜像，发现部分配置已过时，无法直接复用。
-- 远程部署：尝试本地部署 ALAS + 云端 frp 中继远程控制树莓派 Waydroid。实测往返延迟约 100 ms，影响响应与稳定性，未采用。
+#### 4.8.3 下一步打算
 
-#### 4.8.3 构建 Docker 环境
+原本打算在树莓派本地从零打一个 arm64 的 Docker 镜像，不行再退回到在 Debian 13 上从源码编 OpenCV。
 
-综合评估后，下一步为：**在树莓派本地从零构建适用于 ALAS 的 arm64 Docker 容器**。
+### 4.9 换个角度查代码
 
-若该路线失败，再执行备选方案：在 Debian 13 上从源码编译所需 OpenCV 版本。
+在着手构建 Docker 之前，先回头排查了一下 ALAS 自身的模板匹配代码，定位到了具体原因。
 
-### 4.9 另一种方向的思考
+报错发生在 `matchTemplate`：传入的截图是灰度图，而部分模板仍是彩色图，二者维度和类型不一致，直接触发了 OpenCV 断言失败。
 
-前述路径主要聚焦环境兼容，但海图识别问题仍未消除。
+因此修复思路是在匹配前将模板也统一转换为灰度图。
 
-在推进 Docker 前，转向代码层排查：直接检查 ALAS 模板匹配实现。
-
-定位结果：报错发生在 matchTemplate。输入截图是灰度图，而部分模板仍为彩色图，二者维度/类型不一致，触发 OpenCV 断言失败。
-
-对应修复思路是：在匹配前统一模板与输入图像格式（灰度化模板）。
-
-### 4.10 修改源码解决海图识别问题（有漏洞）
-
-具体实施步骤如下：
+### 4.10 局部改源码（有漏）
 
 #### 4.10.1 固定 opencv-python-headless 版本
 
-在此前基于 LD_PRELOAD 依赖注入的版本后进行操作，将 opencv-python-headless 降级到 4.5.5.64。
+在前述 `LD_PRELOAD` 环境的基础上，将 `opencv-python-headless` 降级至 `4.5.5.64`：
 
 ```bash
 pip uninstall opencv-python-headless
 pip install opencv-python-headless==4.5.5.64
 ```
 
-#### 4.10.2 修改 ALAS 源码
+#### 4.10.2 改两个识别文件
 
-对 ALAS 源码中两处与敌人类型预测相关的文件进行修改，强制在模板匹配前，将模板图像也转换为灰度图。
-
-文件一：AzurLaneAutoScript/module/map_detection/os_grid.py
-
-在此文件中，为 predict_enemy_genre 函数加入了动态格式检查与转换逻辑。
+文件一：`AzurLaneAutoScript/module/map_detection/os_grid.py`，在 `predict_enemy_genre` 里把彩色模板转灰度：
 
 ```python
 def predict_enemy_genre(self):
     # 1. 截取屏幕并转为灰度
     image = rgb2gray(self.relative_crop((-0.5, -1, 0.5, 0), shape=(60, 60)))
 
-    # 2. 遍历普通敌人模版
+    # 2. 遍历普通敌人模板
     for name, template in self._os_template_enemy.items():
-        # [Pipi 注] 动态修复：如果模版是彩色的，强制转为灰度以匹配截图
+        # 模板是彩色的就强制转灰度
         if isinstance(template.image, list):
             template.image = [rgb2gray(img) if img.ndim == 3 else img for img in template.image]
 
@@ -541,9 +437,8 @@ def predict_enemy_genre(self):
     # 3. 截取上方区域并转为灰度
     image = rgb2gray(self.relative_crop((-0.5, -2, 0.5, -1), shape=(60, 60)))
 
-    # 4. 遍历上方敌人模版 (如旗舰等)
+    # 4. 遍历上方敌人模板（如旗舰等）
     for name, template in self._os_template_enemy_upper.items():
-        # [Pipi 注] 动态修复：同上，强制转灰度
         if isinstance(template.image, list):
             template.image = [rgb2gray(img) if img.ndim == 3 else img for img in template.image]
 
@@ -553,9 +448,7 @@ def predict_enemy_genre(self):
     return None
 ```
 
-文件二：AzurLaneAutoScript/module/map_detection/grid_predictor.py
-
-同样地，在 grid_predictor.py 的 predict_enemy_genre 函数中，也在模板匹配前加入了相同的灰度转换逻辑。
+文件二：`AzurLaneAutoScript/module/map_detection/grid_predictor.py`，同样在 `predict_enemy_genre` 里加一段：
 
 ```python
 def predict_enemy_genre(self):
@@ -589,10 +482,10 @@ def predict_enemy_genre(self):
         for scale in scaling:
             if scale not in image_dic:
                 shape = tuple(np.round(np.array((60, 60)) * scale).astype(int))
-                # 这里是你的截图，已经被转成了灰度图
+                # 这里拿到的截图已经被转成灰度图
                 image_dic[scale] = rgb2gray(self.relative_crop((-0.5, -1, 0.5, 0), shape=shape))
 
-            # [Pipi 注] 这里的魔法代码会把彩色的模版强制转成灰度
+            # 彩色模板强制转灰度
             if isinstance(template.image, list):
                 template.image = [rgb2gray(img) if img.ndim == 3 else img for img in template.image]
 
@@ -602,114 +495,85 @@ def predict_enemy_genre(self):
     return None
 ```
 
-完成修改并重启 ALAS 后，海图识别恢复，流程可继续执行。
+重启之后海图识别确实通了。但注意这里实际是「`LD_PRELOAD` + 局部改源码」一起起的作用，不是单靠改源码。
 
-> 本阶段方案为“依赖注入 + 局部源码修复”，并非仅靠源码修改。
+### 4.11 活动图识别与底层修复（2025.12.20 新增）
 
-### 4.11 活动图识别问题与解决（2025.12.20 新增）
+后来跑列克星敦 II 活动图，同样的 C++ 断言又炸了。
 
-此前，我们通过在 module/map_detection/os_grid.py 与
-module/map_detection/grid_predictor.py 中增加灰度转换逻辑，
-解决了特定场景下的 OpenCV matchTemplate 报错。
+原因没变，还是 `cv2.matchTemplate` 要求两边类型一致（输入 2 维灰度图，模板还是 3 维彩色图）。只是 4.10 改的那两个文件没覆盖全。
 
-但在列克星敦 II 活动图识别中，同类 C++ 断言错误再次出现。
+干脆把处理下沉到底层的 `module/base/template.py`，所有调用统一走这一处。
 
-经过细致排查，我们确认了问题的核心依然是 cv2.matchTemplate 函数对于输入图像类型的一致性要求：
+#### 4.11.1 先还原
 
-当截图输入 image 是灰度图（2 维）时，用于匹配的 template 图像仍是彩色图（3 维），
-导致类型不匹配并报错。此前修改未覆盖 ALAS 中所有调用 matchTemplate 的路径。
+把 4.10 对 `os_grid.py` 和 `grid_predictor.py` 的改动全部还原。
 
-为覆盖所有调用路径，改为修改 ALAS 底层模板匹配实现，使相关调用统一执行图像格式对齐。
+#### 4.11.2 改 `module/base/template.py`
 
-解决方案：修改 module/base/template.py
-
-#### 4.11.1 还原
-
-将 4.10 中对 os_grid.py 和 grid_predictor.py 的所有源码修改还原回 ALAS 的原始状态。
-
-#### 4.11.2 修改代码
-
-保持此前的所有环境依赖不变，打开 module/base/template.py，找到第 132 行，添加以下代码。
+环境依赖不动，打开 `module/base/template.py` 第 132 行：
 
 ```python
     def match(self, image, scaling=1.0, similarity=0.85):
-        # ... (此处为原始代码，保持不变) ...
+        # ... 原始代码保持不变 ...
         if self.is_gif:
             for template in self.image:
-                # =========== Pipi ===========
-                # 如果输入图像是灰度的 (2 维)，而模板图像是彩色的 (3 维)，强制把模板图像转换为灰度
+                # 输入图像是灰度 (2 维) 而模板是彩色 (3 维) 时，强转模板为灰度
                 if image.ndim == 2 and template.ndim == 3:
                     template = cv2.cvtColor(template, cv2.COLOR_RGB2GRAY)
-                # =========== Pipi ===========
                 res = cv2.matchTemplate(image, template, cv2.TM_CCOEFF_NORMED)
-        # ... (此处为原始代码，保持不变) ...
+        # ... 原始代码保持不变 ...
 ```
 
-同样的，找到 270 行，添加以下代码。
+第 270 行 `match_multi` 同样加上：
 
 ```python
     def match_multi(self, image, scaling=1.0, similarity=0.85, threshold=3, name=None):
-        # ... (此处为原始代码，保持不变) ...
+        # ... 原始代码保持不变 ...
         if self.is_gif:
             result = []
             for template in self.image:
-                # =========== Pipi ===========
-                # 如果输入图片是黑白的 (2 维)，而模版是彩色的 (3 维)，强制把模版转黑白
                 if image.ndim == 2 and template.ndim == 3:
                     template = cv2.cvtColor(template, cv2.COLOR_RGB2GRAY)
-                # =========== Pipi ===========
                 res = cv2.matchTemplate(image, template, cv2.TM_CCOEFF_NORMED)
-        # ... (此处为原始代码，保持不变) ...
+        # ... 原始代码保持不变 ...
 ```
 
-测试结果显示，本次对底层 template.py 的修正可覆盖活动图文字识别在内的同类类型不匹配问题。
-
-当前版本在树莓派 5 上运行稳定性明显提升。
+改完测下来，活动图文字识别这类同类报错也一起消掉了，树莓派 5 上稳了不少。
 
 ## 五、访问与控制
 
-部署完成后，需要稳定的远程访问方案。
+部署完成后，还需要解决远程查看和控制的问题。
 
-### 5.1 realvnc
+### 5.1 RealVNC
 
-RealVNC 是树莓派系统自带的远程桌面方案。在同一局域网内，安装 VNC Viewer 并输入树莓派 IP 即可连接。
-
-实测其带宽占用较高，不适合低带宽远程场景。
+树莓派系统自带，局域网下安装 VNC Viewer 输入 IP 即可连接。但带宽占用较高，不适合低带宽远程使用。
 
 ### 5.2 NoMachine
 
-非局域网场景下曾测试 NoMachine。由于 Waydroid 依赖 Wayland，而 NoMachine 在该环境兼容性不足，因此未采用。
+外网测试过 NoMachine。由于 Waydroid 依赖 Wayland，NoMachine 在该环境下兼容性不足，最终没有采用。
 
 ### 5.3 RustDesk
 
-RustDesk 对 Wayland 支持较好。通过在阿里云部署自建服务，完成调试后可稳定远程控制树莓派桌面。
+对 Wayland 支持较好。在阿里云上自建服务后，可以稳定远程控制树莓派桌面。
 
-### 5.4 通过加密 frp 访问 ALAS Web 界面
+### 5.4 加密 frp 访问 ALAS Web 界面
 
-ALAS Web 界面可用于日常管理。为减少树莓派本地浏览器占用，并支持外网访问，本文采用加密 frp 进行内网穿透。
+为了减少树莓派本地浏览器的资源占用，并支持外网访问，配置了加密 frp 做内网穿透。
 
-该方式可在外部网络直接访问 ALAS 管理页面，无需在树莓派本机进行图形操作。
+### 5.5 第一版效果
 
-### 5.5 最终效果
+![VNC + frp](./assets/e69dcb862b403c2aaa95058225460320_720.png)
 
-{% asset_img e69dcb862b403c2aaa95058225460320_720.png VNC + frp %}
+## 六、第一版总结
 
-## 六、第一版方案的总结与展望
+到这里第一版方案已经跑通：通过 `LD_PRELOAD` 依赖注入解决滑动问题，通过修改底层 `template.py` 解决海图和活动图识别问题。
 
-本文完成了树莓派 5 部署 ALAS 的可用闭环。
-
-当前稳定方案为“LD_PRELOAD 依赖注入（解决滑动） + 底层模板匹配修正（解决海图识别）”。后续可继续验证：
-
-- 简化方案验证：在软链接路径上直接叠加源码修正，评估是否可降低部署复杂度。
-- 探索方案 2：在 Debian 13 **从源码完整编译 ALAS 所需 OpenCV 版本**，进一步降低兼容性风险。
-
-以上过程可为 arm64 场景下的 ALAS 部署提供参考。
-
-如有更新，将继续补充实测结果与可复用脚本。
+当时还留了两个后续想法：一是验证能否在软链接方案上直接叠加源码修正以简化部署；二是在 Debian 13 上从源码编译旧版 OpenCV。不过后来直接换成了第二版方案，没有继续推进。
 
 ## 七、第一版致谢
 
-感谢 [nnieie](https://github.com/nnieie) 共同完成部署与排错。此次实践共耗时约 3 天、27 小时。
+感谢 [nnieie](https://github.com/nnieie) 一起部署和排错，前后大概花了 3 天、27 小时。
 
 感谢 [blueinsane0727](https://github.com/blueinsane0727)，她说致谢随便写，那就不写了。
 
@@ -719,33 +583,27 @@ ALAS Web 界面可用于日常管理。为减少树莓派本地浏览器占用�
 
 感谢 20-12 的美团优惠券。
 
-{% asset_img b9a3595985a064eb3fbbac70638a74f6.jpg 烧烤 %}
+![烧烤](./assets/b9a3595985a064eb3fbbac70638a74f6.jpg)
 
-## 八、安卓机（pipi5） + Win 真机局域网运行 ALAS（2026.05.04 新增）
+## 八、安卓机（pipi5）+ Win 真机局域网跑 ALAS（2026.05.04 新增）
 
-前七章是第一版历史方案，后续路线以八、九章为准。
+前七章是第一版历史方案，后面的思路看八、九章就行。
 
-### 8.1 原方案实测效果以及近期
+### 8.1 为什么换方案
 
-事实上，在实测过程中，pipi5 始终处于超频状态，控制效果并不好。
+实际使用中，`pipi5` 长期处于超频状态，控制体验也不算理想。
 
-随着考研周期的到来，电脑闲置了下来，所以改为在 Win 真机上运行 mumu 模拟器和 ALAS。
+后来赶上考研周期，电脑闲了下来，曾改为在 Win 真机上直接运行 MuMu 模拟器和 ALAS。但只要同时做其他事情（如下载资料、看网课），本机性能撑不住，模拟器和 ALAS 依然会崩溃。
 
-本以为就这样过去了，然而事实证明，只要电脑运行其他东西（例如下资料和看网课），mumu 模拟器和 ALAS 就会因为本机性能实在过于差劲而崩溃。
+4 月初也试过在 `pipi5` 上部署[明石源](https://github.com/wess09/AzurPilot)提供的 Docker，实测效果不如第一版方案。
 
-在 4 月初时，尝试在 pipi5 上部署[明石源](https://github.com/wess09/AzurPilot)提供的 docker 运行 ALAS，然而实测效果连原本的方案都不如。
-
-直到昨日和 [nnieie](https://github.com/nnieie) 闲聊时，他说可以试试刷一个安卓系统。
-
-阅读官方[传统云手机文档](https://www.perfare.net/archives/1804)后并进行截图和点击尝试，发现可行。
+直到前一天和 [nnieie](https://github.com/nnieie) 聊起，他建议直接给树莓派刷一个安卓系统。参考[传统云手机文档](https://www.perfare.net/archives/1804)测试了截图和点击，确认可行。
 
 ### 8.2 网络连接与 ADB 控制
 
-在树莓派刷了一个 [AOSP16](https://konstakang.com/devices/rpi5/AOSP16/) 后，使用 mini hdmi 线连接显示器先进行网络连接。
+给树莓派刷了 [AOSP16](https://konstakang.com/devices/rpi5/AOSP16/)，插 mini HDMI 接显示器先连网（也可以双头 USB 线配 [scrcpy](https://github.com/Genymobile/scrcpy/) 连上去）。
 
-亦可使用双头 usb 线结合 [scrcpy](https://github.com/Genymobile/scrcpy/) 进行访问。
-
-需要注意的是，该安卓系统在检测是否有网络的时候，默认使用国外网络测试，因此使用如下命令关闭网络连通性检测：
+这个安卓系统默认也连国外测网络连通性，直接关掉：
 
 ```bash
 adb shell "settings put global captive_portal_mode 0"
@@ -753,53 +611,45 @@ adb shell "settings put global captive_portal_detection_enabled 0"
 adb shell "settings put global network_avoid_bad_wifi 0"
 ```
 
-连接上网络后，即可使用 [scrcpy](https://github.com/Genymobile/scrcpy/) 进行无线访问控制，以便人介入控制。
+连上网之后就可以用 `scrcpy` 无线控了。
 
-> 在连接网络的过程，如果电脑供电不算很足，即普通操作可以运行，但只要进行复杂网络握手操作就崩溃。
->
-> 可以尝试先添加该网络再连接，如此就不会崩溃。
+> 如果电脑供电不太足，普通操作没事，一做复杂网络握手就会崩。可以先手动添加网络再连，就能避开。
 
-开启 pipi 5 本身对有线和无线 adb 控制权限后，进入路由器查看 pipi5 的 ip 地址，随后在 ALAS 的控制界面输入 ip:5555，即完成配置。
+打开 `pipi5` 的有线和无线 adb 权限，去路由器里查到它的 IP，在 ALAS 控制界面填 `ip:5555` 就行。
 
-截图方案使用 ADB_nc，延迟约为 400ms，点击方案使用 MaaTouch，延迟约为 50ms。
+截图用 `ADB_nc`，延迟大概 400ms；点击用 `MaaTouch`，延迟大概 50ms。
 
-体感感受下来，使用 pipi5 + debian13 同时跑碧蓝航线和 ALAS，进图时长约为 10s；
+体感对比一下进图时长：
 
-使用联想小新 13 + mumu 模拟器同时跑碧蓝航线和 ALAS，进图时长约为 5s（在内存使用紧张情况下退化为 10s）；
+- `pipi5` + Debian 13 同时跑游戏和 ALAS：约 10s
+- 联想小新 13 + MuMu 同时跑游戏和 ALAS：约 5s（内存紧的时候会掉到 10s）
+- 联想小新 13 跑 ALAS + `pipi5` 刷 AOSP16 跑游戏（局域网）：约 3s
 
-使用联想小新 13 + pipi5 + AOSP16 在局域网下，前者跑 ALAS，后者跑碧蓝航线，进图时长约为 3s。
-
-显然是有所进步的。
+提升还是挺明显的。
 
 ### 8.3 可介入控制（2026.05.10 新增）
 
-#### 8.3.1 通过 obs / PotPlay 查看实时画面 + 蓝牙鼠标 + 蓝牙键盘
+#### 8.3.1 OBS / PotPlayer 看画面 + 蓝牙键鼠
 
-由于使用 ALAS 是半自动脚本，仍需要人类介入（如更换队伍等）。
+ALAS 毕竟是半自动脚本，换队这类事还是得人来点。
 
-使用 [scrcpy](https://github.com/Genymobile/scrcpy/) 控制延迟非常大，且十分消耗树莓派的性能。
+`scrcpy` 延迟太大，还很吃树莓派性能；`pipi5` 也不可能一直占着显示器。所以买了块 ms2131 采集卡，用 OBS 或 PotPlayer 看实时画面（延迟大概 100ms），再配蓝牙鼠标和键盘操作。
 
-此外，pipi5 不可能一直占用显示屏，因此购买一块 ms2131 采集卡，使用 obs 或 PotPlay 查看实时画面（延迟约为 100ms），并配合蓝牙鼠标和键盘控制。
+![ms2131](./assets/54a6fe6e2f86f6baad90dd32c3459940.jpg)
 
-{% asset_img 54a6fe6e2f86f6baad90dd32c3459940.jpg ms2131 %}
+用着用着遇到过采集卡输出画面撕裂、黑屏的问题。具体原因没查明白，但换了另一个 mini HDMI 口就好了。
 
-然而在实际使用过程中，仍然会出现一个问题：采集卡输出的画面会出现撕裂、黑屏等现象。
+#### 8.3.2 USB 预览
 
-经排查，上述问题仍不清楚具体原因，但换一个 mini hdmi 接口，问题就迎刃而解了。
+总不能一直开着 OBS 或 PotPlayer，就在明石源基础上加了个 USB 预览：直接取采集卡画面，预览窗口抓鼠标键盘事件，走本地服务交给 ALAS，再用当前控制方式发到 `pipi5`。
 
-#### 8.3.2 基于 USB 的预览
-
-由于不可能一直开启 obs 或 PotPlay，我们基于明石源新增了 USB 预览功能。
-
-该功能可以直接拿到采集卡的画面，预览窗口捕获鼠标键盘事件，通过本地服务交给 ALAS，再有当前的控制方式发送到 pipi5.
-
-首先把 USB 采集卡作为新的截图方式接入，具体是新增 `module/device/method/usb_capture.py`，然后在 `module/device/screenshot.py` 里继承 `UsbCapture` 并注册：
+先把 USB 采集卡接成一种新的截图方式，新增 `module/device/method/usb_capture.py`，在 `module/device/screenshot.py` 里继承 `UsbCapture` 并注册：
 
 ```python
 'usb_capture': self.screenshot_usb_capture
 ```
 
-随后在配置项加入 `ScreenshotMethod = usb_capture`，并新增采集卡相关配置：
+配置项里加上 `ScreenshotMethod = usb_capture`，再补几个采集卡参数：
 
 - `UsbCaptureDevice`
 - `UsbCaptureBackend`
@@ -807,7 +657,7 @@ adb shell "settings put global network_avoid_bad_wifi 0"
 - `UsbCaptureHeight`
 - `UsbCaptureFps`
 
-默认配置是：
+默认值：
 
 ```text
 device=0
@@ -817,13 +667,13 @@ height=720
 fps=30
 ```
 
-同时还补了几个容易漏的边缘点：
+顺手补了几个容易漏的地方：
 
-- HTTP 控制模式下放行 `usb_capture`，否则初始化检查会把它当非法截图方式。
-- 资源释放时关闭 OpenCV 采集卡句柄，避免 ALAS 退出后采集卡仍被占用。
-- 配置生成链路同步 `argument.yaml`、`args.json`、`config_generated.py`、`template.json` 和多语言 i18n。
+- HTTP 控制模式下放行 `usb_capture`，不然初始化检查会当成非法截图方式。
+- 释放资源时关闭 OpenCV 采集卡句柄，避免 ALAS 退出后还占着设备。
+- 同步配置生成链路：`argument.yaml`、`args.json`、`config_generated.py`、`template.json` 和多语言 i18n。
 
-然而在第一次实机启动时，日志停在：
+第一次实机启动卡在这里：
 
 ```text
 Opening USB capture device: 0, backend=auto
@@ -832,33 +682,32 @@ MaaTouch stream connected
 max_contact: 10; max_x: 1280; max_y: 720; max_pressure: 255
 ```
 
-这里是另一个预初始化线程打出了 MaaTouch 日志，主线程卡在 OpenCV 打开采集卡或设置采集参数上。
+MaaTouch 日志是另一个预初始化线程打的，主线程其实卡在 OpenCV 打开采集卡或设参数那一步了。
 
-修改方法如下：
+改法：
 
-- Windows 下 `UsbCaptureBackend = auto` 时优先用 `dshow`，避免 OpenCV 默认选到容易卡死的 MSMF/CAP_ANY。
-- 给打开设备、设置分辨率/帧率、读第一帧加超时。
-- 出错时明确提示试 `dshow` 或 `msmf`，不再静默卡死。
+- Windows 下 `UsbCaptureBackend = auto` 时优先走 `dshow`，避开容易卡死的 MSMF / `CAP_ANY`。
+- 打开设备、设分辨率/帧率、读第一帧都加超时。
+- 出错直接提示试 `dshow` 或 `msmf`，不静默卡死。
 
-随后需要确认采集卡是哪个 OpenCV 设备号，通过系统摄像头列表或 probe 脚本确认 OpenCV 设备号。
+采集卡设备号通过系统摄像头列表或者 probe 脚本确认。
 
-然而，最初实现的 USB 预览窗口是挂在 `screenshot_usb_capture()` 上的，只有脚本需要截图时才刷新。由于 ALAS 任务逻辑本来就会等待、识别、点击，截图频率可能只有 1 到 3fps，看起来像预览很卡。
+一开始预览窗口是挂在 `screenshot_usb_capture()` 里的，只有脚本截图时才刷。ALAS 本来就会等、识别、点击，截图频率也就 1～3fps，预览看着特别卡。
 
-改法如下：
+改法：
 
-- USB 采集卡由后台线程持续 `cap.read()`。
-- ALAS 截图函数只取最新缓存帧。
-- 预览窗口从采集线程拿帧刷新，不再跟 ALAS 截图调用频率绑定。
-- 超过几秒没有新帧就报错，避免拿旧画面继续点。
+- 后台线程持续 `cap.read()`。
+- ALAS 截图只取最新缓存帧。
+- 预览窗口也从采集线程取帧，不跟 ALAS 截图频率绑在一起。
+- 几秒没新帧就报错，避免拿旧画面乱点。
 
-随后又把预览从 ALAS 生命周期里拆出来：
+后来又把预览和 ALAS 生命周期拆开了：
 
-- WebUI 增加 `启动USB预览` / `停止USB预览`。
-- 停止 ALAS 脚本不会关闭预览。
-- 关闭预览也不会停止 ALAS。
-- 原来的 `UsbCapturePreview` 配置项撤掉，避免用户误以为它仍是“随脚本启动”的预览开关。
+- WebUI 加 `启动USB预览` / `停止USB预览`。
+- 停 ALAS 不关预览，关预览也不停 ALAS。
+- 撤掉原来的 `UsbCapturePreview` 配置项，免得误以为还是随脚本启停的。
 
-但这带来一个新问题：很多采集卡/驱动不支持被两个进程同时打开。于是进一步改成“一个采集服务”模型：
+拆开后又碰到很多采集卡/驱动不允许俩进程同时打开，于是再改成单采集服务模型：
 
 ```text
 dev_tools/usb_capture_service.py
@@ -867,112 +716,71 @@ dev_tools/usb_capture_service.py
   -> WebUI 预览窗口也由同一个服务显示/隐藏
 ```
 
-这样 ALAS 和预览不会再抢同一个采集卡。服务模型落地后又修了两个窗口体验问题：
+顺手修了两个窗口小毛病：WebUI 起的预览顶部不再叠调试信息；点窗口右上角关闭时自动把 `preview_enabled` 置为 `false`，免得下一帧又弹出来。
 
-- WebUI 启动的预览不再在画面顶部叠加调试信息。
-- 用户点窗口右上角关闭时，会自动把 `preview_enabled` 置为 false，不会下一帧又弹出来。
+#### 8.3.3 USB 控制
 
-#### 8.3.3 基于 USB 的控制
+除了查看画面之外，还需要能在预览窗口里直接通过键盘和鼠标控制设备。思路比较简单：
 
-前文所述仅为基于 USB 的预览，实际上应当让 USB 不仅可以看到画面，也可以用鼠标键盘控制设备。
+- OpenCV 预览窗口接收鼠标和键盘事件。
+- 坐标映射到 ALAS 固定的 `1280x720`。
+- 点击、拖动、右键、按键转成 Android 输入事件。
+- 尽量走 ALAS 现有的控制逻辑，不另起一套。
 
-实现逻辑思考如下：
+具体做法和优化：
 
-- OpenCV 预览窗口可以接收鼠标和键盘事件。
-- 坐标可以映射到 ALAS 固定的 `1280x720` 坐标系。
-- 点击、拖动、右键、键盘按键可以转成 Android 输入事件。
-- 最理想是通过 ALAS 的现有控制逻辑发送，而不是预览服务自己另开一套控制。
+1. 预览服务捕获事件，经 localhost 发给运行中的 ALAS 进程，由 ALAS 调当前的 `ControlMethod`。
+2. 不开 ALAS 调度器、只开预览窗口也能控，补上懒加载 `Device`。
+3. 把控制对象预加载提前到启动 USB 预览时，不拖到第一次点击才初始化，减少首点延迟。
+4. 修点击坐标二次缩放：OpenCV 鼠标回调给的本来就是图像坐标，不该再按窗口大小放大。
+5. 修拖动延迟：MaaTouch / minitouch 通用路径每次带约 50ms 等待，预览实时滑动改走无额外等待的专用路径。
 
-具体方案和优化如下：
+到这里基本能低延迟手操游戏了，本机开英文输入法时还能调 `pipi5` 自带的搜狗输入法打中文。
 
-1. 预览服务捕获鼠标 / 键盘事件，通过 localhost 发给正在运行的 ALAS 进程，由 ALAS 调用当前 `ControlMethod`。
-2. 不启动 ALAS 调度器，只开预览窗口也能控制，增加懒加载 `Device` 的能力。
-3. 进一步把控制对象预加载提前到启动 USB 预览阶段，而不是第一次点击才初始化，降低首次点击延迟。
-4. 修复点击坐标二次缩放问题。OpenCV 鼠标回调给的已经是图像坐标，不应该再按窗口尺寸放大。
-5. 修复拖动延迟。MaaTouch / minitouch 通用发送路径每次有约 50ms 等待，预览实时滑动改走无额外等待的专用发送路径。
+> 这节的预览和控制，实际上和 8.4 的 Fallback 自动校正穿插着做的。
 
-至此，基本可以做到体感低延迟手动控制碧蓝航线，且可以在本机为英文输入法的前提下，调用 pipi5 内置的搜狗输入法，从而输入中文。
+#### 8.3.4 预览效果与待优化
 
-> 事实上，本节基于 USB 的预览与控制，实现过程杂糅在 8.4 节的 Fallback 自动校正之前。
+可以这样自定义采集卡画面：
 
-#### 8.3.4 实际效果与仍需优化之处
+![USB 预览](./assets/usbyulan.png)
 
-用户可以通过如下方式自定义采集卡画面：
+效果如图：
 
-{% asset_img usbyulan.png USB 预览 %}
+![USB 预览示例](./assets/usbyulanshili.png)
 
-效果如下：
+目前 USB capture 接截图源这条链路已经通了：
 
-{% asset_img usbyulanshili.png USB 预览示例 %}
+- 系统能认采集卡，OpenCV 能开对设备号。
+- Windows 后端优先 `DSHOW`，避免 `auto` 卡死。
+- 输出统一 `1280x720 RGB`。
+- YUY2 高带宽、MJPG 稳定性都有应对方案。
+- 预览拆成独立服务，不再低帧率也不抢设备，WebUI 单独开关。
+- 预览窗口支持点击、拖动、键盘输入。
 
-至此，我们已经打通 USB capture 作为 ALAS 的截图来源的基础链路：
-
-- 系统能识别采集卡。
-- OpenCV 能打开正确设备号。
-- Windows 后端优先使用 DSHOW，避免 auto 卡死。
-- 帧最终能统一成 `1280x720 RGB`。
-- YUY2 高带宽、MJPG 稳定性等问题都有处理策略。
-- 预览从跟随截图变成独立服务，避免低帧率和抢设备。
-- WebUI 可以独立启动/停止预览。
-- 预览窗口逐步支持点击、拖动、键盘输入。
-
-然而，本节只是进行了可介入访问，释放了 scrcpy 对 pipi5 的消耗，但并没有提升通过 ADB_nc 截图的开销。
-
-ADB_nc 截图开销如上一节所述，大致为 400ms，严重影响本机 ALAS 做决策。
-
-因此想到可以通过采集卡进行截图获取。
+但到这一步只是解决了手动介入，没降 `ADB_nc` 截图那 400ms 的开销。所以下一步想直接拿采集卡画面给 ALAS 识别用。
 
 ### 8.4 基于 ms2131 的色差修正（2026.05.10 新增）
 
-为了获得更低延迟、更接近真实显示输出的画面，我们进一步让 ALAS 直接使用 USB capture 画面进行识别。
-
-采集卡方案可以绕过模拟器截图接口的异常，也可以提升截图速度。经过测试，该方案截图速度大致为 100ms。
-
-然而实测发现，采集卡画面和 ADB 截图并不完全等价，主要差异来源于廉价采集卡所带来的，人眼难以辨别，但程序可以辨别的色差。
-
-> 当然，如果你的采集卡是几百块钱的高端卡，那就基本不会出现色差。
+采集卡截图速度大概 100ms，比 `ADB_nc` 快不少，但实测下来采集卡画面和 ADB 截图不等价——便宜采集卡有肉眼不太看得出、程序能察觉到的色差。（几百块的高端卡一般没这事。）
 
 #### 8.4.1 问题来源
 
-USB capture 能用于截图和预览后，在大多数情况下都没有问题，但是会在某些特定帧（固定页面）产生识别问题。
+大部分画面没事，但少数固定页面会识别失败。最早遇到的是委托奖励页：点委托奖励正常 → 进了委托成功 S / EXP 页面 → `EXP_INFO_S_REWARD` 识别不出来 → `GameStuckError`。
 
-第一个明显的识别问题出现在委托奖励页。
+同一帧用 ADB 截图能过，用 USB 截图就挂。查下来不是位置偏了，是颜色差了：模板期望的颜色大约是 `(233, 241, 127)`，USB 采集卡测出来接近 `(245.6, 255.0, 134.2)`，超了 `match_template_color` 的阈值。
 
-现象是：点击委托奖励没问题 -> 进入委托成功 S / EXP 页面后 -> EXP_INFO_S_REWARD 无法识别 -> GameStuckError。
+会翻车的页面其实不多（个位数），而且固定可复现，所以思路就是拿这些帧的 USB 图和 ADB 图去拟合全局色差修正。最初只发现「委托成功」「战斗胜利」「演习胜利」三张，后来补了一张「退役」。
 
-同一张画面用 ADB 截图识别正常，用 USB capture 截图识别失败。
+#### 8.4.2 拟合 RGB 线性变换
 
-排查后发现不是按钮位置问题，而是颜色问题。这个模板期望的关键颜色大约是：
-
-```text
-(233, 241, 127)
-```
-
-USB capture 对应区域测出来接近：
-
-```text
-(245.6, 255.0, 134.2)
-```
-
-差值超过了模板颜色阈值。人眼看起来只是更亮一点，但对 ALAS 的 `match_template_color` 来说已经是 false。
-
-经过排查，这些会识别不出来的帧数量不多（个位数量级），且是固定、可复现的。
-
-所以可以选取这些帧，通过这些帧 USB 截图和 ADB_nc 截图的差异，来套用到全局的色差修正。
-
-报错的页面当时发现仅“委托成功”、“战斗胜利”、“演习胜利”，因此截取这三张即可，后续发现“退役”界面无法识别，再次增加该界面。
-
-#### 8.4.2 ADB 截图和 USB 截图拟合 RGB 线性变换
-
-第一版的思路是通过 USB 截图和 ADB_nc 截图拟合一个 RGB 线性变换：
+第一版直接拟合全局 RGB 线性变换：
 
 ```python
 RGB_corrected = RGB_usb @ matrix + bias
 ```
 
-也就是用 USB 图像作为输入，用 ADB 截图作为参考真值，求一个全局颜色矩阵。
-
-在 ALAS 运行时指标类似：
+以 USB 图为输入、ADB 图为参考真值。跑起来的日志大概这样：
 
 ```bash
 Fitting RGB transform with 200000 sampled pixels...
@@ -980,96 +788,74 @@ Before: MAE=11.28, max=255.0
 After : MAE=6.79, max=233.0
 ```
 
-后来在更静态的页面上跑，效果更好：
+换更静态的页面效果好很多：
 
 ```bash
 Before: MAE=12.29, max=139.0
 After : MAE=4.43, max=125.0
 ```
 
-这说明校色方向是对的，但也暴露了一个限制：动态画面、粒子、动画和 USB / ADB 采样时间差会明显影响拟合质量。
+方向是对的，但也暴露问题：动态画面、粒子、动画以及 USB/ADB 采样时间差都会拉低拟合质量。
 
-同时，第一版校色文件写到了 `config\alas.usb_color.json` 文件下，这导致 WebUI 把它当成一个 ALAS 配置实例去扫描，出现异常。
+顺便踩了个小坑：第一版校色文件写在 `config\alas.usb_color.json`，WebUI 把它当成 ALAS 配置实例去扫了，直接异常；后来移到单独的 `config\usb_color\alas.json` 才不污染配置列表。
 
-后来改成专门目录：`config\usb_color\alas.json`，这样校色文件就不会再污染 ALAS 原有配置列表。
+而且没优化前每帧处理要 400ms，根本没法实战用。
 
-除此之外，这一版在尚未优化的情况下，每帧处理时长是 400ms，显然不能用于实际运行。
+#### 8.4.3 从线性矩阵换成 LUT / 3D LUT
 
-#### 8.4.3 从线性矩阵转向 LUT / 3D LUT
+按屏幕坐标逐像素修容易过拟合，动态 UI 用不了；按颜色值映射更合理，也就是 LUT / 3D LUT，学的是「USB 的某颜色值对应 ADB 的哪个颜色值」。
 
-上一版的处理是直接算整个图像，因此在这里思考能不能按照像素修正。
-
-若按屏幕坐标逐像素修正，容易过拟合，不适合游戏动态 UI；若按颜色值修正，更合理，也就是 LUT / 3D LUT。
-
-所以第二版思路是尝试 LUT 和 3D LUT。它不是按屏幕位置修，而是学习 USB 的某个颜色值应该映射成 ADB 的哪个颜色值。
-
-这一版仍主要在 Python / OpenCV 侧做实验和验证，因为很快想到了可以直接采用 C 加速。
+这一版在 Python / OpenCV 侧做完实验验证，很快就转去用 C 加速了。
 
 #### 8.4.4 C 加速 LUT 应用
 
-使用 LUT 或 3D LUT 如果每帧都用 Python 循环处理，开销会比较大，所以后面加了 C 加速实现：
+每帧用 Python 循环套 LUT 开销太大，后来加了 C 实现：
 
 ```bash
 dev_tools/usb_capture_lut_accel.c
 dev_tools/build_usb_capture_lut_accel.bat
 ```
 
-这里的主要过程是采用 OpenCV / Python 采样、拟合、验证、生成 LUT，在此基础上应用 C 加速把已经生成的 LUT 更快地应用到每一帧。
+Python/OpenCV 负责采样、拟合、验证、生成 LUT，C 只负责更快地把 LUT 套到每一帧上（是性能优化，不是换了新校色算法）。
 
-C 优化不是新的校色方式，而是性能优化。
+#### 8.4.5 Fallback 自动矫正（已回退）
 
-#### 8.4.5 Fallback 全自动矫正（处于失败状态）
+加上 C 加速的 LUT 后几乎所有场景都能认对了，但还是卡了一个地方：军火商店里的 `YellowBookT3` 认不出来，不买。商店每次刷的东西和位置都是随机的，没法固定采帧。
 
-通过采用 C 加速的 LUT 应用，已经可以使几乎所有场景识别正确。
+当时试过一个方案：疑似因色差识别失败就自动回退到 `ADB_nc` 截图。实测触发条件过宽、太敏感、耗时还大，加上剩下那点小问题不影响大局，就回退了。
 
-但是仍然碰到了一个较为棘手的场景，即 `YellowBookT3` 出现在军火商店时不进行购买，也就是说，在该场景下极少数物品由于色差无法识别。
+#### 8.4.6 剩下的几个小问题
 
-由于商店刷新的物品、位置是随机的，几乎不可能存在两次相同商店场景。
+1. 军火商店里认不出 `YellowBookT3`，但战术学院里能认出来（推测两个场景用的匹配模板不一致）。当时的策略是走到这个场景就分别存一份 ADB 和 USB 截图加日志，等再碰到再查。
+2. 3D 宿舍把「浪漫满分」误认成「蛋糕礼盒」，直接花了氪金道具。发生在复杂的 ADB fallback 阶段，原因没完全确认，代码已回退，功能直接关了。
 
-所以问题出在物品识别上。
+#### 8.4.7 兜底做法（2026.05.15 新增）
 
-基于整个问题，提出一个尝试：当 USB 识别意思因色差失败时，回退至 ADB_nc 截图。
+上面的问题 1 补了几个模板就过了。但总不能每次出事都补模板，所以干脆给每个功能在自身生命周期里加了个可选开关，强制用 ADB 截图兜底。
 
-实测发现，该方案触发条件判定过宽，过于敏感，耗时大；且剩余的若干问题对脚本执行没有太大影响，因此回退至上个版本。
+### 8.5 其他修复（2026.05.10 新增）
 
-#### 8.4.6 色彩识别的剩余若干小问题
+#### 8.5.1 紧急委托装备码输入失效
 
-1. `YellowBookT3` 出现在军火商店时不进行购买。然而实测下来，在战术学院对 `YelloBookT3` 的识别是正确的，推测可能是因为 ALAS 本身在这两个场景下匹配模板不一致，目前的策略是每进行到该场景，就分别使用 ADB_nc 与 USB 截图，保留日志，待后续碰到情况后再进行处理
-2. 3D 宿舍中将“浪漫满分”识别为“蛋糕礼盒”，从而导致花销氪金道具。这个问题发生在复杂的 ADB fallback 阶段，原因未完全确认，现代码已回退。但因为花销氪金道具，未进行后续测试，只是关闭了这个功能
-
-#### 8.4.7 剩余小问题的不优雅解决（2026.05.15 新增）
-
-上一节的问题 1 通过新增了一些模板得以解决。
-
-事实上，不可能每次出现问题后都新增模板，所以直接为每个功能在当前功能的生命周期内，增加可选的强制使用 ADB 截图兜底。
-
-### 8.5 其他问题的修复（2026.05.10 新增）
-
-#### 8.5.1 在执行紧急委托时装备码输入失效
-
-在执行紧急委托时，会出现如下报错：
+报错：
 
 ```bash
 FastInputIME started failedRetrying 1/3
 OSError: FastInputIME started failed
 ```
 
-通过排查可知 FastInputIME 已经是当前输入法，问题是 uiautomator2 在文本框尚未真正建立输入连接时就调用 `send_action`。
-
-解决方案是在 `module/device/input.py` 里增加更稳的等待，不在每个装备码调用点到处加 sleep。
+查下来 `FastInputIME` 已经是当前输入法了，问题是 `uiautomator2` 在输入框还没建好输入连接时就调了 `send_action`。直接在 `module/device/input.py` 里加更稳的等待，不用到处塞 `sleep`。
 
 #### 8.5.2 GitHub 工作流
 
-将 GitHub 工作流的上游改为明石源，即是 fork 的 upstream 指向 `wess09/AzurPilot`，再 `merge/rebase`。
+把 fork 的 upstream 指向明石源 `wess09/AzurPilot`，方便后面 `merge/rebase`。
 
-### 8.6 基于 ms2131 的采集优化结果（2026.05.10 新增）
+### 8.6 采集优化最终效果（2026.05.10 新增）
 
-最终效果如图：
-
-{% asset_img 5e69a7bb33ae9dc7834b0937a987baa9.png 基于 ms 2131 采集优化最终效果 %}
+![基于 ms2131 采集优化最终效果](./assets/5e69a7bb33ae9dc7834b0937a987baa9.png)
 
 ## 九、第二版致谢（2026.05.10 新增）
 
-事实上，在第二版本人仅提供有限的思路和整理文档，代码修改工作全部由 [nnieie](https://github.com/nnieie)，感谢他~~与 Codex~~ 的付出。
+第二版我基本只出了点思路和整理文档，代码改动全靠 [nnieie](https://github.com/nnieie)，感谢他~~与 Codex~~ 的付出。
 
-最后附上 [nnieie](https://github.com/nnieie) 基于[明石源](https://github.com/wess09/AzurPilot)修改的源 [nnieie 源](https://github.com/nnieie/AzurPilot)。
+附上 [nnieie](https://github.com/nnieie) 基于[明石源](https://github.com/wess09/AzurPilot)改的版本：[nnieie 源](https://github.com/nnieie/AzurPilot)。
