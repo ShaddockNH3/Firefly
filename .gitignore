@@ -1,5 +1,7 @@
 # build output
 dist/
+playwright-report/
+test-results/
 
 # generated vndb covers
 public/vndb-covers/
@@ -51,6 +53,7 @@ package/
 .claude
 .mimocode
 .codebuddy/
+.workbuddy
 
 # pnpm store (本地缓存，不入库)
 .pnpm-store/
