@@ -16,7 +16,7 @@ draft: false
 ## 更新日志
 
 - 2026.09.04：初版发布，整理「树莓派跑安卓 + PC 跑 ALAS」的最终方案，不再使用 USB 采集卡截图
-- 2026.05.04：受 [nnieie](https://github.com/nnieie) 启发转向「`pipi5` 刷安卓 + 局域网 ALAS」。具体踩坑过程见[前作](/posts/toss/pi5-debian/)第八章（该文比较混乱，已封存加密，仅供参考，密码为 `2004122120070130`）
+- 2026.05.04：受 [nnieie](https://github.com/nnieie) 启发转向「`pipi5` 刷安卓 + 局域网 ALAS」。具体踩坑过程见[前作](/posts/toss/pi5-debian/)
 
 ## 前言
 
