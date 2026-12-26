@@ -100,6 +100,7 @@ export type SiteConfig = {
 		azurlane: boolean; // 碧蓝航线页面开关
 		galgame: boolean; // galgame 页面开关
 		novels: boolean; // 小说页面开关
+		others: boolean; // 其他页面开关（系列视频等）
 		anime: boolean; // 番剧页面开关
 		manga: boolean; // 漫画页面开关
 		games: boolean; // 单机游戏页面开关

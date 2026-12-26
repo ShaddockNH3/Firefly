@@ -1,0 +1,47 @@
+---
+import { getCollection, render } from "astro:content";
+import MediaDetail, {
+	type DetailRow,
+} from "@/components/pages/media/MediaDetail.astro";
+import { siteConfig } from "@/config";
+
+export async function getStaticPaths() {
+	if (!siteConfig.pages.others) return [];
+	const entries = (await getCollection("others")).filter((e) => !e.data.draft);
+	return entries.map((entry) => ({
+		params: { slug: entry.id },
+		props: { entry },
+	}));
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const hasBody = (entry.body ?? "").trim().length > 0;
+const { Content } = await render(entry);
+
+const status = d.done ? "看过" : "想看";
+const rows: DetailRow[] = (
+	[
+		{ k: "来源", v: d.kind },
+		{ k: "状态", v: status, highlight: d.done ? "done" : undefined },
+		{ k: "我的评分", v: d.score !== null ? `${d.score.toFixed(1)} / 10` : "" },
+		{ k: "最近", v: d.updated },
+	] satisfies DetailRow[]
+).filter((r) => r.v);
+---
+
+<MediaDetail
+	pageTitle={d.title}
+	pageDescription={`${d.title} 的观看记录`}
+	backHref="/others/"
+	backLabel="其他"
+	title={d.title}
+	subtitle={d.kind}
+	cover={d.cover}
+	{rows}
+	score={d.score}
+	{hasBody}
+	emptyReview="还没写评价。"
+>
+	<Content />
+</MediaDetail>

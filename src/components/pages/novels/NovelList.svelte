@@ -12,12 +12,12 @@ interface Book {
 	title: string;
 	author: string;
 	platform: string;
+	cover: string;
 	category: string;
 	tags: string[];
 	status: string;
 	score: number | null;
 	length: string;
-	note: string;
 	act: string;
 }
 
@@ -42,15 +42,6 @@ const PLATS: [string, string][] = [
 	["light", "轻小说"],
 ];
 
-const PLAT_COVER_CLASS: Record<string, string> = {
-	fanqie:
-		"bg-linear-to-br from-[#fff3ec] to-[#ffdcc9] text-[#a33f16] dark:from-[#3a2419] dark:to-[#2a1a12] dark:text-[#f0b394]",
-	qidian:
-		"bg-linear-to-br from-[#fff0f0] to-[#ffd5d5] text-[#9c2020] dark:from-[#3a1d1d] dark:to-[#281414] dark:text-[#f0a0a0]",
-	light:
-		"bg-linear-to-br from-[#f2f1ff] to-[#ddd9ff] text-[#4b3f9e] dark:from-[#241f45] dark:to-[#1a1633] dark:text-[#b3a9f0]",
-};
-
 let tab = $state(PLATS[0][0]);
 let codeOpen = $state(false);
 let copied = $state(false);
@@ -65,8 +56,6 @@ const filters: MediaFilterDef[] = [
 	{ key: "cat", label: "分类" },
 ];
 
-const bookMap = $derived(new Map(books.map((b) => [b.slug, b])));
-
 const platItems = $derived<MediaListItem[]>(
 	books
 		.filter((b) => b.platform === tab)
@@ -74,9 +63,11 @@ const platItems = $derived<MediaListItem[]>(
 			id: b.slug,
 			href: `/novels/${b.slug}/`,
 			title: b.title,
+			sub: [b.author, b.length].filter(Boolean).join(" · "),
+			cover: b.cover,
 			status: b.status,
 			score: b.score,
-			tags: b.tags,
+			tags: [b.category, ...b.tags].filter(Boolean),
 			facets: { st: b.status, cat: b.category },
 			sort: { act: b.act, score: b.score, title: b.title },
 		})),
@@ -161,59 +152,7 @@ async function copyJson() {
 			items={platItems}
 			{filters}
 			sorts={novelSorts}
-			gridMinWidth="280px"
 			emptyText="这个条件下没有书。"
-		>
-			{#snippet card(item)}
-				{@const b = bookMap.get(item.id)}
-				{#if b}
-					<a
-						href={item.href}
-						class="group flex gap-3.5 rounded-xl border border-(--line-divider) bg-(--card-bg) p-3.5 no-underline transition-all duration-200 hover:-translate-y-0.5 hover:border-(--primary)/50 hover:shadow-md"
-					>
-						<div
-							class="relative flex h-29 w-21.5 shrink-0 items-center justify-center overflow-hidden rounded-lg p-2 ring-1 ring-inset ring-black/8 dark:ring-white/8 {PLAT_COVER_CLASS[b.platform] ?? 'bg-(--btn-regular-bg) text-75'}"
-						>
-							<span class="line-clamp-5 text-center text-[0.68rem] font-semibold leading-snug break-all">
-								{b.title}
-							</span>
-							{#if b.status}
-								<span class="absolute top-1 right-1 rounded bg-white/85 px-1 py-0.5 text-[0.58rem] font-bold dark:bg-black/50">
-									{b.status}
-								</span>
-							{/if}
-						</div>
-						<div class="flex min-w-0 flex-1 flex-col gap-1">
-							<div class="flex items-baseline gap-2">
-								<span class="line-clamp-2 text-sm font-bold leading-snug text-90 transition group-hover:text-(--primary)">
-									{b.title}
-								</span>
-								{#if b.score !== null}
-									<span class="ml-auto shrink-0 text-sm font-bold text-(--primary) tabular-nums">
-										{b.score.toFixed(1)}
-									</span>
-								{/if}
-							</div>
-							<div class="text-xs text-50">{[b.author, b.length].filter(Boolean).join(" · ")}</div>
-							{#if b.note}
-								<div class="line-clamp-2 text-xs leading-relaxed text-50 opacity-90">{b.note}</div>
-							{/if}
-							<div class="mt-auto flex flex-wrap gap-1 pt-1">
-								{#if b.category}
-									<span class="rounded bg-(--primary)/12 px-1.5 py-0.5 text-[0.68rem] font-medium text-(--primary)">
-										{b.category}
-									</span>
-								{/if}
-								{#each b.tags as t (t)}
-									<span class="rounded bg-(--btn-regular-bg) px-1.5 py-0.5 text-[0.68rem] text-(--btn-content)">
-										{t}
-									</span>
-								{/each}
-							</div>
-						</div>
-					</a>
-				{/if}
-			{/snippet}
-		</MediaList>
+		/>
 	{/key}
 {/if}

@@ -43,6 +43,7 @@ const rows: DetailRow[] = (
 						: undefined,
 		},
 		{ k: "我的评分", v: d.score !== null ? `${d.score.toFixed(1)} / 10` : "" },
+		{ k: "短评", v: d.note },
 	] satisfies DetailRow[]
 ).filter((r) => r.v);
 ---
@@ -54,6 +55,7 @@ const rows: DetailRow[] = (
 	backLabel="小说"
 	title={d.title}
 	subtitle={[d.author, plat].filter(Boolean).join(" · ")}
+	cover={d.cover}
 	tags={d.tags}
 	{rows}
 	score={d.score}

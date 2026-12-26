@@ -23,12 +23,12 @@ const books = entries.map((e) => {
 		title: d.title,
 		author: d.author,
 		platform: d.platform,
+		cover: d.cover,
 		category: d.category,
 		tags: d.tags,
 		status: d.status,
 		score: d.score,
 		length: d.length,
-		note: d.note,
 		// 最近一次动过的时间，默认排序用
 		act: [d.finished, d.started, d.updated].filter(Boolean).sort().at(-1) ?? "",
 	};

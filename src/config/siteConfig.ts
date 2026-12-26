@@ -39,6 +39,8 @@ const pages = resolvePageToggles({
 	galgame: true,
 	// 小说页面开关（书源分享 + 三平台书单）
 	novels: true,
+	// 其他页面开关（系列视频等，只记看没看完）
+	others: true,
 	// 漫画页面开关
 	manga: true,
 	// 单机游戏页面开关

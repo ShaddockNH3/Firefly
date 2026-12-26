@@ -105,6 +105,8 @@ type NovelData = {
 	title: string;
 	author: string;
 	platform: "fanqie" | "qidian" | "light";
+	// 封面，留空则卡片用主色渐变 + 标题兜底
+	cover: string;
 	category: string;
 	tags: string[];
 	status: string;
@@ -126,6 +128,16 @@ type AnimeData = {
 	finished: string;
 	updated: string;
 	note: string;
+	draft: boolean;
+};
+
+type OtherData = {
+	title: string;
+	kind: string;
+	done: boolean;
+	updated: string;
+	score: number | null;
+	cover: string;
 	draft: boolean;
 };
 
@@ -295,6 +307,8 @@ const novelsCollection: ContentCollection<NovelData> = defineCollection({
 		author: z.string().optional().default(""),
 		// 番茄 / 起点 / 轻小说
 		platform: z.enum(["fanqie", "qidian", "light"]),
+		// 封面，留空则卡片用主色渐变 + 标题兜底
+		cover: z.string().optional().default(""),
 		// 分类自由填写，页面按出现过的值汇总成筛选项
 		category: z.string().optional().default(""),
 		tags: z.array(z.string()).optional().default([]),
@@ -337,6 +351,27 @@ const animeCollection: ContentCollection<AnimeData> = defineCollection({
 	}),
 });
 
+const othersCollection: ContentCollection<OtherData> = defineCollection({
+	// 番剧 / 漫画 / 书单都不收的放这里，比如系列视频。只记看没看完，评价随缘
+	loader: glob({
+		pattern: ["**/*.md", "!**/_*.md"],
+		base: "./src/content/others",
+	}),
+	schema: z.object({
+		title: z.string(),
+		// 类型或作者，卡片副标题用
+		kind: z.string().optional().default(""),
+		// 唯一必填的状态：看没看完
+		done: z.boolean().optional().default(false),
+		// 最近一次动过的时间，默认排序用
+		updated: z.string().optional().default(""),
+		score: z.number().nullable().optional().default(null),
+		// 留空则卡片用主色渐变 + 标题兜底
+		cover: z.string().optional().default(""),
+		draft: z.boolean().optional().default(false),
+	}),
+});
+
 export const collections: {
 	dynamic: typeof dynamicCollection;
 	posts: typeof postsCollection;
@@ -347,6 +382,7 @@ export const collections: {
 	galgame: typeof galgameCollection;
 	novels: typeof novelsCollection;
 	anime: typeof animeCollection;
+	others: typeof othersCollection;
 } = {
 	dynamic: dynamicCollection,
 	posts: postsCollection,
@@ -357,4 +393,5 @@ export const collections: {
 	galgame: galgameCollection,
 	novels: novelsCollection,
 	anime: animeCollection,
+	others: othersCollection,
 };

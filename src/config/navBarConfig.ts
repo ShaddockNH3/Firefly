@@ -75,6 +75,9 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 
 			// 书单与书源
 			LinkPresets.Novels,
+
+			// 其他（系列视频等）
+			LinkPresets.Others,
 		],
 	});
 
@@ -217,7 +220,7 @@ export const LinkPresets: Record<string, NavBarLink> = {
 	Manga: {
 		name: "漫画",
 		url: "/manga/",
-		icon: "material-symbols:auto-stories",
+		icon: "material-symbols:comic-bubble",
 		pageKey: "manga",
 	},
 	Wows: {
@@ -267,6 +270,12 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		url: "/novels/",
 		icon: "material-symbols:auto-stories",
 		pageKey: "novels",
+	},
+	Others: {
+		name: "其他",
+		url: "/others/",
+		icon: "material-symbols:video-library",
+		pageKey: "others",
 	},
 	Anime: {
 		name: "追番记录",
