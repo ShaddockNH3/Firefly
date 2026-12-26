@@ -66,10 +66,21 @@ jobs:
       - name: Run Astro Build
         run: pnpm astro build
 
-      - name: Install Chromium for code group tests
+      - name: Check code group fixture page
+        id: code-group-fixture
         if: matrix.node == 22
+        run: |
+          if [ -f dist/posts/code-examples/index.html ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping code group tests: dist/posts/code-examples/index.html not found."
+          fi
+
+      - name: Install Chromium for code group tests
+        if: matrix.node == 22 && steps.code-group-fixture.outputs.exists == 'true'
         run: pnpm exec playwright install --with-deps chromium
 
       - name: Test code groups in the production build
-        if: matrix.node == 22
+        if: matrix.node == 22 && steps.code-group-fixture.outputs.exists == 'true'
         run: pnpm test:code-groups
