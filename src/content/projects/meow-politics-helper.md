@@ -1,16 +1,16 @@
 ---
 title: "喵喵学习小助手"
 slug: meow-politics-helper
-published: 2026-11-14
+published: 2025-06-01
 order: 10
-description: "福大政治课选择题的本地刷题工具：Go 后端 + Vue 3 前端，内置毛概、习概题库，也能自己加。"
+description: "面向福州大学政治课选择题的本地单文件刷题工具，Go + Hertz 后端与 Vue 3 前端，数据完全离线保存。"
 image: "images/meow-cover.jpg"
 status: "published"
 tags:
   - Go
+  - Hertz
   - Vue 3
   - Naive UI
-  - 单文件部署
 link:
   - label: "GitHub"
     icon: "fa7-brands:github"
@@ -20,28 +20,26 @@ link:
     value: "https://github.com/ShaddockNH3/Meow-Politics-Helper/releases"
 ---
 
-## 这是什么
+## 简介
 
-福州大学政治课选择题的本地刷题工具。双击一个可执行文件就能用，题库、错题、设置全存在本机，不联网、不上传。
+面向福州大学政治课选择题的本地刷题工具。内置毛概、习概题库，也支持自行扩展课程与章节。
 
-内置毛概和习概两门课，也可以自己建课程和章节。
+主打零环境依赖和离线使用：双击单个可执行文件即可启动，题库、错题与设置均保存在本机，不联网、不上传。
 
-## 三种模式
+## 功能模式
 
-- 速刷：只出题干和选项，答完立刻下一题，适合考前过一遍
-- 答题：完整进度和跳题面板，逐题看
-- 错题回顾：只刷错过的，按课程分开记，不会混在一起
+- **速刷**：仅展示题干与选项，作答后立即切换下一题，适合考前快速过题。
+- **答题**：提供完整进度与跳题面板，便于按章节顺序精刷。
+- **错题回顾**：仅抽取答错题目，并按课程隔离记录，互不混杂。
 
 ![答题页](/projects/meow-quiz.png)
 
-## 技术栈
+## 技术栈与构建
 
-- 后端 Go 1.24 + Hertz，前端打包后 `go:embed` 进二进制
-- 前端 Vue 3 + Vite + Naive UI，图标用 lucide
-- `make build` 的顺序是先 `npm run build` 出 `web/dist`，再 `go build`，所以发布物就是一个文件
+- **后端**：Go 1.24、Hertz，前端构建产物通过 `go:embed` 嵌入单一二进制。
+- **前端**：Vue 3、Vite、Naive UI，图标使用 Lucide。
+- **打包**：`make build` 先构建 `web/dist`，再执行 `go build` 输出单文件；Windows 发布为 `.exe`，macOS / Linux 发布为 `.zip`。
 
-Windows 是 exe，macOS / Linux 下是 zip。
+## 自定义题库
 
-## 加题库不用改代码
-
-在 `clean_outputs/` 下新建一个目录，塞 `0.json`、`1.json`……（每个文件是题目数组），再放一个 `meta.json` 写 `key` / `name`，启动时自动发现并加载。
+扩展题库无需修改源码：在 `clean_outputs/` 下新建课程目录，放入 `0.json`、`1.json` 等题目数组文件，并补充包含 `key` 与 `name` 的 `meta.json`，程序启动时会自动扫描加载。
