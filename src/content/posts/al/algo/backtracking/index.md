@@ -1020,7 +1020,7 @@ func getQ(col int, n int) string {
 func check(notes *[]int, row int, col int) bool {
 	for prevRow := 0; prevRow < row; prevRow++ {
 		prevCol := (*notes)[prevRow]
-		// 同列 / 左上-右下斜线 / 右上-左下斜线
+		// 同列 / 左上 - 右下斜线 / 右上 - 左下斜线
 		if prevCol == col || prevRow-prevCol == row-col || prevRow+prevCol == row+col {
 			return false
 		}

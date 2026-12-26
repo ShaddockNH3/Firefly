@@ -1380,7 +1380,7 @@ func hasPathSum(root *TreeNode, targetSum int) bool {
 1. 组合 / 排列 / 子集那种经典 `for` 循环模板（横着遍历选择列表）：
 
 ```cpp
-// 适用于“N选K”等问题
+// 适用于“N 选 K”等问题
 void backtracking(参数) {
 	if (路径长度满足要求) {
 		存放结果;

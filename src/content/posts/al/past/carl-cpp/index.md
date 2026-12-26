@@ -25,12 +25,12 @@ draft: false
 using namespace std;
 
 // getsmall 函数：找到将原始序列（其前缀和在 P_sums 中）“一刀切”成两部分后的最小差值
-// 参数 P_sums: 这是一个前缀和数组，P_sums[k] = 原始值[0] + ... + 原始值[k]
+// 参数 P_sums: 这是一个前缀和数组，P_sums[k] = 原始值 [0] + ... + 原始值 [k]
 //             这里的“原始值”指的是 行和数组 sum_of_each_row 或者 列和数组 sum_of_each_col 中的元素
 int getsmall(const vector<int>& P_sums) {
     int n_elements = P_sums.size(); // 这是原始序列的元素个数 (比如总行数或总列数)
 
-    // 如果原始序列的元素少于2个，就无法进行“一刀切”分成两个【都非空】的部分
+    // 如果原始序列的元素少于 2 个，就无法进行“一刀切”分成两个【都非空】的部分
     if (n_elements < 2) {
         return INT_MAX; // 返回一个非常大的数，表示无法进行有效划分
     }
@@ -44,7 +44,7 @@ int getsmall(const vector<int>& P_sums) {
     // 第二部分包含原始元素 k+1 到 n_elements-1
     // k 可以从 0 到 n_elements-2 (确保第二部分至少有一个元素)
     for (int k = 0; k < n_elements - 1; ++k) {
-        int sum_part1 = P_sums[k]; // 因为P_sums[k]直接就是原始值[0]到原始值[k]的和
+        int sum_part1 = P_sums[k]; // 因为 P_sums[k] 直接就是原始值 [0] 到原始值 [k] 的和
         int sum_part2 = total_sum_of_elements - sum_part1; // 剩下的就是第二部分的和
         min_diff = min(min_diff, abs(sum_part1 - sum_part2));
     }
@@ -56,7 +56,7 @@ void test() {
     int n_rows, m_cols;
     scanf("%d %d", &n_rows, &m_cols);
 
-    // 声明二维vector并正确初始化大小
+    // 声明二维 vector 并正确初始化大小
     vector<vector<int>> vec(n_rows, vector<int>(m_cols));
 
     vector<int> sum_of_each_row(n_rows);
@@ -65,7 +65,7 @@ void test() {
     for (int i = 0; i < n_rows; i++) {
         int current_row_sum = 0;
         for (int j = 0; j < m_cols; j++) {
-            // int num; // 不再需要临时的num
+            // int num; // 不再需要临时的 num
             scanf("%d", &vec[i][j]); // 直接读取到 vec[i][j]
             current_row_sum += vec[i][j];
         }
@@ -93,26 +93,26 @@ void test() {
     }
 
     int min_diff_if_horizontal_cut = INT_MAX;
-    // 只有当行数大于等于2时，才能进行有效的横向切割
+    // 只有当行数大于等于 2 时，才能进行有效的横向切割
     if (n_rows >= 2) {
         min_diff_if_horizontal_cut = getsmall(prefix_sum_of_row_sums);
     }
 
     int min_diff_if_vertical_cut = INT_MAX;
-    // 只有当列数大于等于2时，才能进行有效的纵向切割
+    // 只有当列数大于等于 2 时，才能进行有效的纵向切割
     if (m_cols >= 2) {
         min_diff_if_vertical_cut = getsmall(prefix_sum_of_col_sums);
     }
 
     // 最终的最小差值是这两种切割方式中较小的一个
-    // 如果某种切割方式不可能（比如只有一行时无法横向切），其差值会是 INT_MAX，不会影响min的结果
+    // 如果某种切割方式不可能（比如只有一行时无法横向切），其差值会是 INT_MAX，不会影响 min 的结果
     int realsmall = min(min_diff_if_horizontal_cut, min_diff_if_vertical_cut);
 
-    // 如果两种切割都不可行（比如1x1矩阵），realsmall会是INT_MAX。
+    // 如果两种切割都不可行（比如 1x1 矩阵），realsmall 会是 INT_MAX。
     // 题目应该会保证至少有一种切割是可行的，或者对这种情况有特殊说明。
-    // 通常，如果N*M的矩阵，只要N>=2或M>=2，就至少有一种切割可行。
-    // 如果realsmall还是INT_MAX，说明无法按题目要求划分，但题目通常会避免这种情况。
-    // 对于1x2的例子：
+    // 通常，如果 N*M 的矩阵，只要 N>=2 或 M>=2，就至少有一种切割可行。
+    // 如果 realsmall 还是 INT_MAX，说明无法按题目要求划分，但题目通常会避免这种情况。
+    // 对于 1x2 的例子：
     // n_rows=1, m_cols=2
     // min_diff_if_horizontal_cut = INT_MAX (因为 n_rows < 2)
     // min_diff_if_vertical_cut = getsmall(prefix_sum_of_col_sums) -> getsmall([20, 29]) -> 11
@@ -164,7 +164,7 @@ public:
 
 测试样例超出时间限制
 
-显然是未考虑到如果target不存在的情况
+显然是未考虑到如果 target 不存在的情况
 
 于是第二版如下，但仍有错误：
 
@@ -202,9 +202,9 @@ public:
 
 解答错误，nums=[2,5]，targt=5
 
-我的输出是-1，但是实际上应该是1
+我的输出是 -1，但是实际上应该是 1
 
-改了好几版（不是一次ak）
+改了好几版（不是一次 ak）
 
 ```cpp
 class Solution {
@@ -239,15 +239,15 @@ public:
 
 写出来一个及其丑陋的版本，现在想办法解决
 
-问题的矛盾点就在于边界条件，当right-left>1的时候无所谓，而如果left和right相邻的时候，就意味着要结束了。
+问题的矛盾点就在于边界条件，当 right-left>1 的时候无所谓，而如果 left 和 right 相邻的时候，就意味着要结束了。
 
 我的代码有两个问题
 
-第一个，使用left+right再除以2可能会导致溢出
+第一个，使用 left+right 再除以 2 可能会导致溢出
 
-第二，如果只是使用mid的话会导致死循环。
+第二，如果只是使用 mid 的话会导致死循环。
 
-注意到事实上如果触发第二个选项，那么nums[mid]必然不是target，也意味着left=mid的时候，新的nums[left]必然不是答案，而nums[left+1]则解决了。
+注意到事实上如果触发第二个选项，那么 nums[mid]必然不是 target，也意味着 left=mid 的时候，新的 nums[left]必然不是答案，而 nums[left+1]则解决了。
 
 ```cpp
 class Solution {
@@ -279,7 +279,7 @@ public:
 
 本题我的问题就是
 
-首先，并没有完全ak，并没有从原理入手
+首先，并没有完全 ak，并没有从原理入手
 
 #### 总结
 
@@ -323,7 +323,7 @@ public:
 };
 ```
 
-三个版本，第一次使用mid，第二次使用left+1，第三次才使用的left，属于是试出来的，而不是正确想出来的。
+三个版本，第一次使用 mid，第二次使用 left+1，第三次才使用的 left，属于是试出来的，而不是正确想出来的。
 
 那么理由呢？
 
@@ -397,7 +397,7 @@ public:
 
 一遍过
 
-但是我感觉我的代码效率有点低，因为重复调用了search。
+但是我感觉我的代码效率有点低，因为重复调用了 search。
 
 事实上就是二分的变种，就是说并非三个分支，而是合并为两个分支，这样可以找到最边界的地方
 
@@ -525,7 +525,7 @@ public:
 
 [69. x 的平方根 - 力扣（LeetCode）](https://leetcode.cn/problems/sqrtx/)
 
-（本体刚开始忽略了long）
+（本体刚开始忽略了 long）
 
 最简单的想法：
 
@@ -545,9 +545,9 @@ public:
 
 此前错误的原因：
 
-第一，边界0
+第一，边界 0
 
-第二，i的范围
+第二，i 的范围
 
 那么如果使用二分查找呢？
 
@@ -720,7 +720,7 @@ public:
 
 **注意，这个直接覆盖的算法是不改变顺序的。**
 
-### 2.移除元素/2删除有序数组中的重复项
+### 2.移除元素/2 删除有序数组中的重复项
 
 [26. 删除有序数组中的重复项 - 力扣（LeetCode）](https://leetcode.cn/problems/remove-duplicates-from-sorted-array/description/)
 
@@ -760,7 +760,7 @@ public:
 
 ```
 
-借助于ai改了很多个版本：
+借助于 ai 改了很多个版本：
 
 ```cpp
 class Solution {
@@ -798,7 +798,7 @@ public:
 
 我的想法是对的，因为前面的那个算法是不改变顺序的，所以我们只需要保留唯一并且将不唯一的东西赋值为同一个值即可。
 
-我这里就是卡在了如何做到这点上，我这边其实没有很明确的更新slow和fast，也就是对快慢指针并没有很准确地了解。
+我这里就是卡在了如何做到这点上，我这边其实没有很明确的更新 slow 和 fast，也就是对快慢指针并没有很准确地了解。
 
 我操了，我做的是对的，我原本的代码如下：
 
@@ -813,7 +813,7 @@ public:
             if(fast<nums.size()&&nums[slow]==nums[fast]){
                 fast++;
             }
-            //只需要将if改成while即可，尼玛的，属于是自己眼瞎
+            //只需要将 if 改成 while 即可，尼玛的，属于是自己眼瞎
             for(int i=slow+1;i<fast;i++){
                 nums[i]=val;
             }
@@ -936,7 +936,7 @@ public:
 5. **可读性**：思路 1 是这道题的标准写法，更简洁；思路 2 代码多一点、步骤分散，但拆成了“找重复”和“移除指定值”两个子问题，复用了 `removeElement`。
 6. **效率**：时间复杂度都是 $O(n)$，空间复杂度都是 $O(1)$（原地改）。常数因子上思路 1 单遍遍历且赋值少，一般会稍微快一点。
 
-### 2.移除元素/3移动0
+### 2.移除元素/3 移动 0
 
 [283. 移动零 - 力扣（LeetCode）](https://leetcode.cn/problems/move-zeroes/description/)
 
@@ -978,9 +978,9 @@ public:
 };
 ```
 
-其实就是我原本移除元素的想法（不保证顺序版本，也就是说我这个版本的0的顺序是不保证的，也就是说不稳定吧）
+其实就是我原本移除元素的想法（不保证顺序版本，也就是说我这个版本的 0 的顺序是不保证的，也就是说不稳定吧）
 
-### 2.移除元素/4比较含退格的字符串
+### 2.移除元素/4 比较含退格的字符串
 
 [844. 比较含退格的字符串 - 力扣（LeetCode）](https://leetcode.cn/problems/backspace-string-compare/description/)
 
@@ -1051,7 +1051,7 @@ public:
 };
 ```
 
-自己稍微改了一下，只能说一次ak的能力还是很差
+自己稍微改了一下，只能说一次 ak 的能力还是很差
 
 这道题其实是引用了之前写过的构造唯一标识符的想法，然而这种做法和使用栈模拟的思路其实是一样的，空间复杂度相对较高
 
@@ -1101,9 +1101,9 @@ public:
                     return false;
                 }
                 //因为已经排除了标签共同大于零的情况
-                //所以如果这两个只有一个大于等于0的话
+                //所以如果这两个只有一个大于等于 0 的话
                 //那么这两个肯定不等长
-                //所以直接返回false
+                //所以直接返回 false
             }
             slength--;
             tlength--;
@@ -1270,7 +1270,7 @@ public:
 };
 ```
 
-题记错了，难绷。我原本的逻辑是必须要找到这个长度为target的数组
+题记错了，难绷。我原本的逻辑是必须要找到这个长度为 target 的数组
 
 核心代码段如下：
 
@@ -1292,7 +1292,7 @@ if (currnetsum == target) {
 
 [904. 水果成篮 - 力扣（LeetCode）](https://leetcode.cn/problems/fruit-into-baskets/description/)
 
-本题使用40分钟
+本题使用 40 分钟
 
 整体的思路没问题，但是细节还是差了点。
 
@@ -1334,9 +1334,9 @@ public:
 
 这里主要是注意四个地方。
 
-第一，我使用了slow回溯，这里本来是想优化掉的，但是还是先用了
+第一，我使用了 slow 回溯，这里本来是想优化掉的，但是还是先用了
 
-第二，currentlength的问题，事实上currentlength如果放在循环的太前面，那么并不会实时更新，这也是卡住我这次问题的一个主要的点
+第二，currentlength 的问题，事实上 currentlength 如果放在循环的太前面，那么并不会实时更新，这也是卡住我这次问题的一个主要的点
 
 错误代码：
 
@@ -1380,7 +1380,7 @@ public:
 };
 ```
 
-第三，if的进入条件。刚开始的时候我把进入条件设置为了一个很复杂的东西，虽然是对的但是读起来很复杂，大概意思就是判断nums[slow]是否等于nums[fast]，并且在if里面再判断是否属于nums[1]，事实上我们更关注的应该是fast的变化。
+第三，if 的进入条件。刚开始的时候我把进入条件设置为了一个很复杂的东西，虽然是对的但是读起来很复杂，大概意思就是判断 nums[slow]是否等于 nums[fast]，并且在 if 里面再判断是否属于 nums[1]，事实上我们更关注的应该是 fast 的变化。
 
 代码是对的
 
@@ -1423,7 +1423,7 @@ public:
 };
 ```
 
-第四，多余的flag。本来在slow回溯那里我增加了flag，但是实际上不需要，我也不知道为啥，问一下gemini
+第四，多余的 flag。本来在 slow 回溯那里我增加了 flag，但是实际上不需要，我也不知道为啥，问一下 gemini
 
 - 带 `flag` 的版本是在调整后的 **下一轮** 循环中计算并比较这个窗口长度的。
 - 不带 `flag` 的版本是在调整 `slow` 的 **同一轮** 循环末尾计算并比较这个窗口长度的。
@@ -1469,9 +1469,9 @@ public:
 };
 ```
 
-### 4.长度最小的子数组/3.最小覆盖子串，注意，2和3均还没看答案
+### 4.长度最小的子数组/3.最小覆盖子串，注意，2 和 3 均还没看答案
 
-本题在ai的辅助下，花了100分钟
+本题在 ai 的辅助下，花了 100 分钟
 
 [76. 最小覆盖子串 - 力扣（LeetCode）](https://leetcode.cn/problems/minimum-window-substring/)
 
@@ -1700,12 +1700,12 @@ public:
                 ans[i][j]=num++;
             }
             i+=1;   //
-            j-=1;   // 恢复到n-1
+            j-=1;   // 恢复到 n-1
 
             for(;i<=n-1-m;i++){
                 ans[i][j]=num++;
             }
-            i-=1;   // 恢复到n-1
+            i-=1;   // 恢复到 n-1
             j-=1;   //
 
             for(;j>=m;j--){
@@ -1782,7 +1782,7 @@ public:
 
 ---
 
-看了答案之后首次知道dummyHead的版本
+看了答案之后首次知道 dummyHead 的版本
 
 ```cpp
 /**
@@ -1903,7 +1903,7 @@ private:
  */
 ```
 
-这道题感觉最抽象的地方在题目意思很怪，答案设置了head，但是实际上那个head是dummyHead，所以我看答案看的很诡异。
+这道题感觉最抽象的地方在题目意思很怪，答案设置了 head，但是实际上那个 head 是 dummyHead，所以我看答案看的很诡异。
 
 这道题后面还得重写一下。
 
@@ -1911,7 +1911,7 @@ private:
 
 [206. 反转链表 - 力扣（LeetCode）](https://leetcode.cn/problems/reverse-linked-list/)
 
-O(n)空间版本：
+O(n) 空间版本：
 
 ```cpp
 /**
@@ -1976,13 +1976,13 @@ public:
 };
 ```
 
-这道题我刚开始是使用了O(n)的空间，后面发现实际上可以使用三个指针的方式。
+这道题我刚开始是使用了 O(n) 的空间，后面发现实际上可以使用三个指针的方式。
 
 ### 4.两两交换链表中的节点
 
 [24. 两两交换链表中的节点 - 力扣（LeetCode）](https://leetcode.cn/problems/swap-nodes-in-pairs/description/)
 
-这道题主要是捋清楚逻辑，这道题我刚开始做的很混乱，但是后面在ai的提示下还是做了出来：
+这道题主要是捋清楚逻辑，这道题我刚开始做的很混乱，但是后面在 ai 的提示下还是做了出来：
 
 ```cpp
 /**
@@ -2073,13 +2073,13 @@ public:
 };
 ```
 
-这题反而我写的很快，刚开始是扫描两趟 ，后面采用了双指针，没什么好说的。
+这题反而我写的很快，刚开始是扫描两趟，后面采用了双指针，没什么好说的。
 
 ### 6.面试题 02.07. 链表相交
 
 [面试题 02.07. 链表相交 - 力扣（LeetCode）](https://leetcode.cn/problems/intersection-of-two-linked-lists-lcci/description/)
 
-最简单的想法是使用unordered_set判断是否有重复，然后是以下的版本，也就是先对其，然后再判断，其实感觉仍然有点复杂就是了。
+最简单的想法是使用 unordered_set 判断是否有重复，然后是以下的版本，也就是先对其，然后再判断，其实感觉仍然有点复杂就是了。
 
 ```cpp
 /**
@@ -2144,9 +2144,9 @@ public:
 
 快慢指针，这道题主要是数学原理，确实是没做出来，但是仍然正确判断了是否有环这个想法。
 
-当判断到有环的时候 ，fast改为+1，slow改为从最开始重新走，然后每次只+1，最后就能找到入环点。
+当判断到有环的时候，fast 改为 +1，slow 改为从最开始重新走，然后每次只 +1，最后就能找到入环点。
 
-这个是数学证明 ，我后面还得看一下（很重要！）
+这个是数学证明，我后面还得看一下（很重要！）
 
 ```cpp
 /**

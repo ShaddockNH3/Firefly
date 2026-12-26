@@ -15,13 +15,13 @@ unlisted: true
 draft: false
 ---
 
-## (1.哈希表1)1.两数之和
+## (1.哈希表 1)1.两数之和
 
 <https://leetcode.cn/problems/two-sum/description/?envType=study-plan-v2&envId=top-100-liked>
 
 ### 朴素的想法
 
-最朴素的想法就是利用两层的循环进行遍历求解，这里需要注意的是，由于是第一次刷leetcode，所以并不知道要所有情况都要有返回（即使题目的数据保证了必然有返回，但是为了防止用户输入非法的数据）
+最朴素的想法就是利用两层的循环进行遍历求解，这里需要注意的是，由于是第一次刷 leetcode，所以并不知道要所有情况都要有返回（即使题目的数据保证了必然有返回，但是为了防止用户输入非法的数据）
 
 时间复杂度$O(n^2)$
 
@@ -45,7 +45,7 @@ public:
 };
 ```
 
-#### 快排+二分
+#### 快排 + 二分
 
 本来另一种想法是想先进行快排，然后再二分查找，代码实现如下，但是这种的思路甚至不如上面最朴素的想法。
 
@@ -125,11 +125,11 @@ public:
 
 ##### 利用哈希表的存储方式
 
-stl库里`unordered_map`的底层实现原理是红黑树，访问以及**查询**都可以在$O(1)$的时间内实现。
+stl 库里`unordered_map`的底层实现原理是红黑树，访问以及**查询**都可以在$O(1)$的时间内实现。
 
 这里需要注意的由于散列函数的存在，哈希表的查询的平均时间复杂度是$O(1)$，但是对于数组而言，沙逊的平均时间复杂度是$O(n)$。所以可以在这里进行优化。
 
-首先遍历数组，并且在哈希表里**查询**这个数有没有所对应的可以是的构成target的数。如果查询到了，那么直接返回即可，如果没查询到，将这个数压入哈希表里。
+首先遍历数组，并且在哈希表里**查询**这个数有没有所对应的可以是的构成 target 的数。如果查询到了，那么直接返回即可，如果没查询到，将这个数压入哈希表里。
 
 ```cpp
 class Solution {
@@ -237,7 +237,7 @@ public:
 
 再记一下接口
 
-## (1.哈希表3)128.最长连续序列
+## (1.哈希表 3)128.最长连续序列
 
 <https://leetcode.cn/problems/longest-consecutive-sequence/description/?envType=study-plan-v2&envId=top-100-liked>
 
@@ -317,7 +317,7 @@ public:
 
 但是要怎么构造这个集合呢？
 
-我的想法是检查有没有和原来的集合里有距离等于1的元素
+我的想法是检查有没有和原来的集合里有距离等于 1 的元素
 
 ```cpp
 class UnionFind{
@@ -395,11 +395,11 @@ public:
 };
 ```
 
-但是只打败了24.72%的人，看看问题。
+但是只打败了 24.72% 的人，看看问题。
 
 ##### 二刷（2025.5.2）
 
-正确但超时，虽然是O(n)，但是有很多重复步骤
+正确但超时，虽然是 O(n)，但是有很多重复步骤
 
 ```cpp
 class Solution {
@@ -491,11 +491,11 @@ public:
 
 ```
 
-## (17技巧1)136. 只出现一次的数字
+## (17 技巧 1)136. 只出现一次的数字
 
 [136. 只出现一次的数字 - 力扣（LeetCode）](https://leetcode.cn/problems/single-number/description/?envType=study-plan-v2&envId=top-100-liked)
 
-很简单，全部xor一遍
+很简单，全部 xor 一遍
 
 ```cpp
 class Solution {
@@ -516,7 +516,7 @@ public:
 
 第二种就是将数组视为链表，找入环点
 
-## (17技巧2)169. 多数元素（还有问题）
+## (17 技巧 2)169. 多数元素（还有问题）
 
 [169. 多数元素 - 力扣（LeetCode）](https://leetcode.cn/problems/majority-element/?envType=study-plan-v2&envId=top-100-liked)
 
@@ -551,7 +551,7 @@ public:
 
 ### 1. 排序
 
-将nums排序后会发现，无论如何，那个最大的数肯定会在nums.size()/2那里。
+将 nums 排序后会发现，无论如何，那个最大的数肯定会在 nums.size()/2 那里。
 
 所以：
 
@@ -587,11 +587,11 @@ public:
 
 ##### 3
 
-## (17技巧3)75.颜色分类（尚未完全解决）
+## (17 技巧 3)75.颜色分类（尚未完全解决）
 
 [75. 颜色分类 - 力扣（LeetCode）](https://leetcode.cn/problems/sort-colors/?envType=study-plan-v2&envId=top-100-liked)
 
-直接一个sort，但是它不让我用sort
+直接一个 sort，但是它不让我用 sort
 
 ```cpp
 class Solution {
@@ -602,7 +602,7 @@ public:
 };
 ```
 
-看了提示，很快写了一个统计0，1个数的题解
+看了提示，很快写了一个统计 0，1 个数的题解
 
 ```cpp
 class Solution {
@@ -643,15 +643,15 @@ public:
 
 然后其实有单指针，双指针解法，在看提示之前自己有尝试过，不过没有深入下去。既然已经知道了有这些解法，所以自己再想想。
 
-因此第一个想法就是遍历两次，第一次使用一个指针把所有的0都放到正确位置，第二个就是把1都放在正确位置
+因此第一个想法就是遍历两次，第一次使用一个指针把所有的 0 都放到正确位置，第二个就是把 1 都放在正确位置
 
 双指针法先不看了
 
-## (17技巧4)31.下一个排列
+## (17 技巧 4)31.下一个排列
 
 [31. 下一个排列 - 力扣（LeetCode）](https://leetcode.cn/problems/next-permutation/?envType=study-plan-v2&envId=top-100-liked)
 
-这道题可以自己调用自己，stl里有实现：
+这道题可以自己调用自己，stl 里有实现：
 
 ```cpp
 class Solution {
@@ -693,9 +693,9 @@ public:
 
 这道题的思路就是使用两次从后向前的指针，找出从后往前第一个非>的数并标记。
 
-然后再次从后先前遍历，找出第一个比left指针指向大的数字，交换后，然后reverse即可
+然后再次从后先前遍历，找出第一个比 left 指针指向大的数字，交换后，然后 reverse 即可
 
-## (17技巧5)287.寻找重复数
+## (17 技巧 5)287.寻找重复数
 
 [287. 寻找重复数 - 力扣（LeetCode）](https://leetcode.cn/problems/find-the-duplicate-number/description/?envType=study-plan-v2&envId=top-100-liked)
 
@@ -737,7 +737,7 @@ public:
 
 ```
 
-## (2双指针1)283.移动零
+## (2 双指针 1)283.移动零
 
 [283. 移动零 - 力扣（LeetCode）](https://leetcode.cn/problems/move-zeroes/description/?envType=study-plan-v2&envId=top-100-liked)
 
@@ -755,11 +755,11 @@ public:
 class Solution {
 public:
     void moveZeroes(vector<int>& nums) {
-        int snowBall = 0; // 记录遇到的0的数量
+        int snowBall = 0; // 记录遇到的 0 的数量
 
         for(int i=0; i<nums.size(); i++){
             if(nums[i] == 0){
-                snowBall++; // 滚雪球式积累0的数量
+                snowBall++; // 滚雪球式积累 0 的数量
             }
             else if(snowBall > 0){
                 // 将非零元素交换到前面的位置
@@ -771,7 +771,7 @@ public:
 };
 ```
 
-上面的代码需要注意不能直接else，否则如果出现了[0，0，0，0]的情况，会永远前进不了。
+上面的代码需要注意不能直接 else，否则如果出现了[0，0，0，0]的情况，会永远前进不了。
 
 实际上只需要更改成交换就能解决这个问题：
 
@@ -815,7 +815,7 @@ public:
 
 不过最后还是跟上面的那个几乎一模一样就是了。
 
-## (2双指针2)11.盛最多水的容器
+## (2 双指针 2)11.盛最多水的容器
 
 [11. 盛最多水的容器 - 力扣（LeetCode）](https://leetcode.cn/problems/container-with-most-water/description/?envType=study-plan-v2&envId=top-100-liked)
 
@@ -892,7 +892,7 @@ public:
 };
 ```
 
-## (2双指针3)15.三数之和
+## (2 双指针 3)15.三数之和
 
 [15. 三数之和 - 力扣（LeetCode）](https://leetcode.cn/problems/3sum/?envType=study-plan-v2&envId=top-100-liked)
 
@@ -926,7 +926,7 @@ public:
 
 #### 结合两数之和，哈希表
 
-这种方法也可以做，但是被误导了，结果最后因为调用函数的开支太大，被gank了
+这种方法也可以做，但是被误导了，结果最后因为调用函数的开支太大，被 gank 了
 
 提交如下（时间复杂度不合理，应该也有逻辑错误）
 
@@ -982,7 +982,7 @@ public:
 
 双指针的做法理解起来其实不难，因为这里并不能保证一次遍历的解唯一，所以需要先排序，跳过重复的数字。
 
-然后先固定一个i，令left=i+1，right=nums.size()-1，在这个范围内进行检索即可。
+然后先固定一个 i，令 left=i+1，right=nums.size()-1，在这个范围内进行检索即可。
 
 ```cpp
 class Solution {
@@ -1025,7 +1025,7 @@ public:
 };
 ```
 
-## (2双指针4)42.接雨水(q
+## (2 双指针 4)42.接雨水 (q
 
 [42. 接雨水 - 力扣（LeetCode）](https://leetcode.cn/problems/trapping-rain-water/?envType=study-plan-v2&envId=top-100-liked)
 
@@ -1037,11 +1037,11 @@ public:
 
 ### 解题
 
-这道题有四种解法，第一种暴力按下不表，第二种实际上就是利用动态规划，维护一个leftmax和rightmax数组（最大数组）。然后再遍历一次，取两个数组对应标签的最小值与本身标签对应的值相减即可
+这道题有四种解法，第一种暴力按下不表，第二种实际上就是利用动态规划，维护一个 leftmax 和 rightmax 数组（最大数组）。然后再遍历一次，取两个数组对应标签的最小值与本身标签对应的值相减即可
 
 第二种解法则是利用单调栈。单调栈维护的是当前位置向左的最近最大值，只从左往右算，依赖的是单调栈最近最大值的特性，可以知道什么时候结算
 
-第三种解法则是利用双指针，本质上也是为了确定什么时候开始计算ans，从左往右算的时候，依赖的是左侧最低，而从右往左算的时候，依赖的是右侧最低
+第三种解法则是利用双指针，本质上也是为了确定什么时候开始计算 ans，从左往右算的时候，依赖的是左侧最低，而从右往左算的时候，依赖的是右侧最低
 
 双指针的代码如下：
 
@@ -1080,7 +1080,7 @@ public:
 };
 ```
 
-## (3滑动窗口1)3.无重复字符的最长子串
+## (3 滑动窗口 1)3.无重复字符的最长子串
 
 [3. 无重复字符的最长子串 - 力扣（LeetCode）](https://leetcode.cn/problems/longest-substring-without-repeating-characters/description/?envType=study-plan-v2&envId=top-100-liked)
 
@@ -1151,11 +1151,11 @@ public:
 };
 ```
 
-答案其实跟我的想法差不多，但是区别是其利用的是set，也就是集合。其采用的是连续向右移动，然后在插入的时候判断是否原本的那个和现在的这个一样，如果一样，那么左侧向右移动一次，此时继续判断。
+答案其实跟我的想法差不多，但是区别是其利用的是 set，也就是集合。其采用的是连续向右移动，然后在插入的时候判断是否原本的那个和现在的这个一样，如果一样，那么左侧向右移动一次，此时继续判断。
 
 跟我的想法一样，不过我的是利用哈希表，他的是利用集合，本质思路都是一样的
 
-## (3滑动窗口2)438.找到字符串中所有字母异位词
+## (3 滑动窗口 2)438.找到字符串中所有字母异位词
 
 [438. 找到字符串中所有字母异位词 - 力扣（LeetCode）](https://leetcode.cn/problems/find-all-anagrams-in-a-string/description/?envType=study-plan-v2&envId=top-100-liked)
 
@@ -1202,9 +1202,9 @@ public:
 };
 ```
 
-能过，本来加了set优化，后来因为写不明白逻辑给删掉了
+能过，本来加了 set 优化，后来因为写不明白逻辑给删掉了
 
-全部并入同一个也可以，前者反复调用函数，对字符串操作太多了，以下是deepseek帮我优化的。
+全部并入同一个也可以，前者反复调用函数，对字符串操作太多了，以下是 deepseek 帮我优化的。
 
 ```cpp
 class Solution {
@@ -1246,7 +1246,7 @@ public:
 };
 ```
 
-## (4子串1)560.和为 K 的子数组
+## (4 子串 1)560.和为 K 的子数组
 
 我尝试的解法只能解决单调非负的情况
 
@@ -1294,7 +1294,7 @@ public:
 };
 ```
 
-前缀和+哈希优化
+前缀和 + 哈希优化
 
 ```cpp
 class Solution {
@@ -1319,11 +1319,11 @@ public:
 };
 ```
 
-## (4子串2)239. 滑动窗口最大值
+## (4 子串 2)239. 滑动窗口最大值
 
 [239. 滑动窗口最大值 - 力扣（LeetCode）](https://leetcode.cn/problems/sliding-window-maximum/description/?envType=study-plan-v2&envId=top-100-liked)
 
-下面是随便写的框架，其实大体正确，但是我忽略了一个很重要的东西，那就是得有记录，是的，其实我的代码加一个pair，所有问题就都迎刃而解了。
+下面是随便写的框架，其实大体正确，但是我忽略了一个很重要的东西，那就是得有记录，是的，其实我的代码加一个 pair，所有问题就都迎刃而解了。
 
 ```cpp
 class Solution {
@@ -1351,7 +1351,7 @@ public:
 };
 ```
 
-另外，emplace比push_back更快一点，以后就用emplace了，其不需要复制，所以更快，差不多是这个意思。
+另外，emplace 比 push_back 更快一点，以后就用 emplace 了，其不需要复制，所以更快，差不多是这个意思。
 
 思路其实就是用尽退废
 
@@ -1416,19 +1416,19 @@ public:
 };
 ```
 
-## (4子串3)76. 最小覆盖子串
+## (4 子串 3)76. 最小覆盖子串
 
 [76. 最小覆盖子串 - 力扣（LeetCode）](https://leetcode.cn/problems/minimum-window-substring/description/?envType=study-plan-v2&envId=top-100-liked)
 
-## (5普通数组1)53.最大子数组和(q
+## (5 普通数组 1)53.最大子数组和 (q
 
 [53. 最大子数组和 - 力扣（LeetCode）](https://leetcode.cn/problems/maximum-subarray/description/?envType=study-plan-v2&envId=top-100-liked)
 
 ### 基本
 
-这道题本来是做过的，但是后面忘记了。其实思路很简单，就是通过一次遍历一直更新sum和ans。用自然语言解释就是说，sum向后移动，并且当sum自己小于nums[i]的时候，就肯定说明前面的sum已经失效，应该抛弃，否则该sum就还是有用的，应该保留继续向后算。
+这道题本来是做过的，但是后面忘记了。其实思路很简单，就是通过一次遍历一直更新 sum 和 ans。用自然语言解释就是说，sum 向后移动，并且当 sum 自己小于 nums[i]的时候，就肯定说明前面的 sum 已经失效，应该抛弃，否则该 sum 就还是有用的，应该保留继续向后算。
 
-这里有个坑，和之前双指针的东西，以及没注意到pair差不多，只需要再来一个变量记录就行了。
+这里有个坑，和之前双指针的东西，以及没注意到 pair 差不多，只需要再来一个变量记录就行了。
 
 ```cpp
 class Solution {
@@ -1451,7 +1451,7 @@ public:
 
 暂时省略
 
-## (5普通数组2)56. 合并区间
+## (5 普通数组 2)56. 合并区间
 
 [56. 合并区间 - 力扣（LeetCode）](https://leetcode.cn/problems/merge-intervals/description/?envType=study-plan-v2&envId=top-100-liked)
 
@@ -1502,7 +1502,7 @@ public:
 
 这样，代码就能正确合并所有重叠的区间了。
 
-## (5普通数组3)189.轮转数组(q
+## (5 普通数组 3)189.轮转数组 (q
 
 [189. 轮转数组 - 力扣（LeetCode）](https://leetcode.cn/problems/rotate-array/description/?envType=study-plan-v2&envId=top-100-liked)
 
@@ -1530,7 +1530,7 @@ public:
 };
 ```
 
-使用O(n)的空间，没什么好说的其实
+使用 O(n) 的空间，没什么好说的其实
 
 #### 原地方法，翻转数组
 
@@ -1557,7 +1557,7 @@ public:
 
 ```
 
-## (5普通数组4)238. 除自身以外数组的乘积(q
+## (5 普通数组 4)238. 除自身以外数组的乘积 (q
 
 [238. 除自身以外数组的乘积 - 力扣（LeetCode）](https://leetcode.cn/problems/product-of-array-except-self/submissions/607526965/?envType=study-plan-v2&envId=top-100-liked)
 
@@ -1596,7 +1596,7 @@ public:
 
 然后的话还有一点就是，这题还有原地的做法，还没看。
 
-## (5普通数组5)41. 缺失的第一个正数（q）
+## (5 普通数组 5)41. 缺失的第一个正数（q）
 
 [41. 缺失的第一个正数 - 力扣（LeetCode）](https://leetcode.cn/problems/first-missing-positive/description/?envType=study-plan-v2&envId=top-100-liked)
 
@@ -1646,13 +1646,13 @@ public:
 
 ### 题解
 
-如果给定数组不可修改，那么不存在O(1)
+如果给定数组不可修改，那么不存在 O(1)
 
-## (6矩阵2)54.螺旋矩阵
+## (6 矩阵 2)54.螺旋矩阵
 
 [54. 螺旋矩阵 - 力扣（LeetCode）](https://leetcode.cn/problems/spiral-matrix/description/?envType=study-plan-v2&envId=top-100-liked)
 
-这道题初看上来像是刚学c时候的模拟题，实际上它就是一道模拟题
+这道题初看上来像是刚学 c 时候的模拟题，实际上它就是一道模拟题
 
 写起来感觉很奇怪
 
@@ -1721,7 +1721,7 @@ public:
 
 这种解法我的思路是对的，但是看起来很麻烦的样子，答案是有更好的解法，在这里先略去不表
 
-## (栈1)20.有效的括号
+## (栈 1)20.有效的括号
 
 [20. 有效的括号 - 力扣（LeetCode）](https://leetcode.cn/problems/valid-parentheses/description/?envType=study-plan-v2&envId=top-100-liked)
 
@@ -1807,7 +1807,7 @@ public:
 };
 ```
 
-## (贪心算法1)121.买卖股票的最佳时机
+## (贪心算法 1)121.买卖股票的最佳时机
 
 [121. 买卖股票的最佳时机 - 力扣（LeetCode）](https://leetcode.cn/problems/best-time-to-buy-and-sell-stock/solutions/136684/121-mai-mai-gu-piao-de-zui-jia-shi-ji-by-leetcode-/?envType=study-plan-v2&envId=top-100-liked)
 

@@ -363,7 +363,7 @@ func integerBreak(n int) int {
 }
 
 func main() {
-	fmt.Println(integerBreak(10)) // 输出: 36
+	fmt.Println(integerBreak(10)) // 输出：36
 }
 ```
 
@@ -842,7 +842,7 @@ func main() {
 	capacity := 4
 
 	maxValue := completeKnapsack2D(weights, values, capacity)
-	fmt.Printf("使用二维数组解决完全背包问题，最大价值是：%d\n", maxValue) // 输出: 60 (4 个物品 1)
+	fmt.Printf("使用二维数组解决完全背包问题，最大价值是：%d\n", maxValue) // 输出：60 (4 个物品 1)
 }
 ```
 
@@ -890,7 +890,7 @@ func main() {
 	capacity := 4
 
 	maxValue := completeKnapsack1D(weights, values, capacity)
-	fmt.Printf("使用一维数组解决完全背包问题，最大价值是：%d\n", maxValue) // 输出: 60 (4 个物品 1)
+	fmt.Printf("使用一维数组解决完全背包问题，最大价值是：%d\n", maxValue) // 输出：60 (4 个物品 1)
 }
 ```
 
@@ -1878,7 +1878,7 @@ func maxProfit_123_dp(prices []int) int {
 	if n == 0 {
 		return 0
 	}
-	// 0: 无操作, 1: 第一次买入, 2: 第一次卖出, 3: 第二次买入, 4: 第二次卖出
+	// 0: 无操作，1: 第一次买入，2: 第一次卖出，3: 第二次买入，4: 第二次卖出
 	dp := make([][5]int, n)
 	dp[0][1] = -prices[0]
 	dp[0][3] = -prices[0]
