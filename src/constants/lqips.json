@@ -219,5 +219,15 @@
   "src:content/posts/npee/wqmath/08-880-r1/assets/image796.png": "f4f4f5fefefef9faf9",
   "src:content/posts/npee/wqmath/08-880-r1/assets/image795.png": "f7f7f7f4f4f4f1f1f2",
   "src:content/posts/npee/wqmath/08-880-r1/assets/image794.png": "f3f4f4f6f6f6fdfdfc",
-  "src:content/posts/npee/wqmath/08-880-r1/assets/image793.png": "f6f7f7f9f8f9f9f9f9"
+  "src:content/posts/npee/wqmath/08-880-r1/assets/image793.png": "f6f7f7f9f8f9f9f9f9",
+  "src:content/posts/fzu/overview/assets/contribute-terminal.png": "05090e060a1002040b",
+  "src:content/posts/fzu/overview/assets/contribute-pr-preview.png": "272c320f12180d1117",
+  "src:content/posts/fzu/overview/assets/contribute-new-file.png": "2f353f2c323f1e2937",
+  "src:content/posts/fzu/overview/assets/contribute-mkdocs-yml.png": "0f121812181d11181b",
+  "src:content/posts/fzu/overview/assets/contribute-major-folders.png": "16191f0d11170c0f15",
+  "src:content/posts/fzu/overview/assets/contribute-forked-repo.png": "161a200d101612191e",
+  "src:content/posts/fzu/overview/assets/contribute-fork-button.png": "272a2f0f141b1c2229",
+  "src:content/posts/fzu/overview/assets/contribute-create-fork.png": "181c230f131910161b",
+  "src:content/posts/fzu/overview/assets/contribute-codespaces.png": "1014190e1a18080f12",
+  "src:content/posts/fzu/overview/assets/contribute-codespace-editor.png": "0b0d11090b0e090c0f"
 }
