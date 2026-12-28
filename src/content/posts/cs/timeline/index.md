@@ -16,4 +16,4 @@ draft: false
 ## 总览
 
 > [!NOTE] 施工中
-> 按周次把 ai / backend / frontend / design 四条线对齐，表格等有内容了再填。
+> 按周次记录 CS 学习进度，表格等有内容了再填。

@@ -229,5 +229,9 @@
   "src:content/posts/fzu/overview/assets/contribute-fork-button.png": "272a2f0f141b1c2229",
   "src:content/posts/fzu/overview/assets/contribute-create-fork.png": "181c230f131910161b",
   "src:content/posts/fzu/overview/assets/contribute-codespaces.png": "1014190e1a18080f12",
-  "src:content/posts/fzu/overview/assets/contribute-codespace-editor.png": "0b0d11090b0e090c0f"
+  "src:content/posts/fzu/overview/assets/contribute-codespace-editor.png": "0b0d11090b0e090c0f",
+  "src:content/posts/cs/openai/01-building-agents/00-translation/assets/04-layered-guardrails.png": "fafafaf5f5f5f8f8f8",
+  "src:content/posts/cs/openai/01-building-agents/00-translation/assets/03-decentralized-pattern.png": "fbfbfbf4f4f4f9f9f9",
+  "src:content/posts/cs/openai/01-building-agents/00-translation/assets/02-manager-pattern.png": "efefeff1f1f1f1f1f1",
+  "src:content/posts/cs/openai/01-building-agents/00-translation/assets/01-single-agent.png": "fbfbfbfbfbfbfdfdfd"
 }
