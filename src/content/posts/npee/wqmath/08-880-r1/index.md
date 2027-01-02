@@ -261,7 +261,7 @@ draft: false
 
 ![2.1.9](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBu9q0Z2Uz86LIn9lyByvTDEbE3jzFQACAxBrG6jnkFYMK3KC5brn-wEAAwIAA3gAAz0E)
 
-> 设 $y=f(x)$ 由 $\begin{cases}x=t|t|，\\ y=|t|\int_0^{|t|}e^{u^2}du\end{cases}$ 确定，则下列选项正确的是（ ）。
+> 设 $y=f(x)$ 由 $\begin{cases}x=t|t|,\\ y=|t|\int_0^{|t|}e^{u^2}du\end{cases}$ 确定，则下列选项正确的是（ ）。
 >
 > - A. $f'(x)$ 在 $x=0$ 处连续
 > - B. $f(x)$ 在 $x=0$ 处不连续

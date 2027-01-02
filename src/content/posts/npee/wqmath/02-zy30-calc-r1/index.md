@@ -1287,7 +1287,7 @@ $$
 
 ![9.2.9](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBZlq0Ic0km0v7toNS_9pxKUzgRJf6wAC2BJrG6jniFbLZUC_CoX5uAEAAwIAA20AAz0E)
 
-> 求 $\int\max\{1，|x|\}dx$。
+> 求 $\int\max\{1,|x|\}dx$。
 
 做的时候没处理好连续。
 

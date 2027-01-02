@@ -162,7 +162,7 @@ draft: false
 
 ![4.8](https://img.attilio.cc/api/cfile/AgACAgUAAyEGAAMBBU78tQACBkVq0KNZujK41kv2WJY8lzs1IPshuwACqxNrG6jniFb1NdZbjyvkwgEAAwIAA3gAAz0E)
 
-> 设函数 $y=f(x)$ 由 $\begin{cases}x=2t+|t|，\\ y=|t|\tan t\end{cases}$ 所确定，则在 $\left(-\frac{\pi}{2},\frac{\pi}{2}\right)$ 内（ ）。
+> 设函数 $y=f(x)$ 由 $\begin{cases}x=2t+|t|,\\ y=|t|\tan t\end{cases}$ 所确定，则在 $\left(-\frac{\pi}{2},\frac{\pi}{2}\right)$ 内（ ）。
 >
 > - A. $f(x)$ 连续，$f'(0)$ 不存在
 > - B. $f'(0)$ 存在，$f'(x)$ 在 $x=0$ 处不连续

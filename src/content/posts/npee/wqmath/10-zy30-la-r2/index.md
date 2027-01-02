@@ -131,7 +131,7 @@ draft: false
 
 > 设 $n$ 维向量组（Ⅰ）$\alpha_1,\alpha_2,\cdots,\alpha_s$，（Ⅱ）$\beta_1,\beta_2,\cdots,\beta_t$，记 $A=[\alpha_1,\alpha_2,\cdots,\alpha_s]$，$B=[\beta_1,\beta_2,\cdots,\beta_t]$。则下列结论正确的是（ ）。
 >
-> - A. 若 $r(\text{Ⅰ})=r(\text{Ⅱ})$，则 $A\cong B$
+> - A. 若 $r(\mathrm{I})=r(\mathrm{II})$，则 $A\cong B$
 > - B. 若（Ⅰ）可由（Ⅱ）线性表示，则（Ⅰ）$\cong$（Ⅱ）
 > - C. 若 $r(A)=r(B)$，且（Ⅱ）可由（Ⅰ）线性表示，则（Ⅰ）$\cong$（Ⅱ）
 > - D. 若 $r(A)=r(B)$，则（Ⅰ）$\cong$（Ⅱ）
