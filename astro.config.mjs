@@ -93,8 +93,6 @@ export default defineConfig({
 		"/posts/npee/wqmath/": "/posts/npee/wqmath/01-intro/",
 		// 早期目录改名
 		"/posts/alas/android-host/": "/posts/toss/pi5-android/",
-		"/posts/alas/debian-waydroid/": "/posts/toss/pi5-debian/",
-		"/posts/ai/learning-path-2025/": "/posts/ai/path-2025/",
 		"/posts/ai/how-to-use/": "/posts/ai/use-ai/",
 		"/posts/ai/thoughts-2026/": "/posts/ai/think-2026/",
 		"/posts/fzu/2023-vehicle-to-cs/": "/posts/fzu/vehicle-cs/",
@@ -103,11 +101,9 @@ export default defineConfig({
 		"/posts/transfer-major/2023-vehicle-to-cs/": "/posts/fzu/vehicle-cs/",
 		"/posts/transfer-major/overview/": "/posts/fzu/overview/",
 		"/posts/transfer-major/open-source-rant/": "/posts/fzu/oss-rant/",
-		// 最早期 post-1 ~ post-9 直指最终地址
+		// 最早期 post-N 直指最终地址（post-3、post-4 对应文章已归档）
 		"/posts/post-1/": "/posts/fzu/vehicle-cs/",
 		"/posts/post-2/": "/posts/fzu/overview/",
-		"/posts/post-3/": "/posts/ai/path-2025/",
-		"/posts/post-4/": "/posts/toss/pi5-debian/",
 		"/posts/post-5/": "/posts/ai/mcm-2025/",
 		"/posts/post-6/": "/posts/fzu/oss-rant/",
 		"/posts/post-7/": "/posts/ai/use-ai/",
