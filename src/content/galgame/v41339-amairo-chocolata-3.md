@@ -10,6 +10,7 @@ vndbRating: 77.1
 status: ""
 score: null
 hours: null
+started: ""
 finished: ""
 draft: false
 ---

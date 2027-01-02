@@ -97,6 +97,7 @@ type GalgameData = {
 	status: string;
 	score: number | null;
 	hours: number | null;
+	started: string;
 	finished: string;
 	draft: boolean;
 };
@@ -240,6 +241,8 @@ const galgameCollection: ContentCollection<GalgameData> = defineCollection({
 		status: z.string().optional().default(""),
 		score: z.number().nullable().optional().default(null),
 		hours: z.number().nullable().optional().default(null),
+		// 开坑日期，空表示还没记
+		started: z.string().optional().default(""),
 		// 通关日期，空表示还没记
 		finished: z.string().optional().default(""),
 		draft: z.boolean().optional().default(false),
