@@ -4,7 +4,7 @@ published: 2025-06-01
 description: "2025 年 6 月前的代码随想录 C++ 前期章节记录"
 category: 算法
 series: 算法
-seriesOrder: 4.04
+seriesOrder: 0.5
 track: 算法学习
 subject: 早期记录
 tags:

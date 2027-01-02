@@ -4,7 +4,7 @@ published: 2025-05-06
 description: "早期 Hot 100 C++ 刷题笔记（25 题）"
 category: 算法
 series: 算法
-seriesOrder: 4.03
+seriesOrder: 0.4
 track: 算法学习
 subject: 早期记录
 tags:

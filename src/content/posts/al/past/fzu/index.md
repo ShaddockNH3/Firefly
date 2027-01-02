@@ -4,7 +4,7 @@ published: 2025-05-06
 description: "大一/大二课程、校内 DS、自学、洛谷与课内纯 C 早期记录"
 category: 算法
 series: 算法
-seriesOrder: 4.02
+seriesOrder: 0.3
 track: 算法学习
 subject: 早期记录
 tags:
